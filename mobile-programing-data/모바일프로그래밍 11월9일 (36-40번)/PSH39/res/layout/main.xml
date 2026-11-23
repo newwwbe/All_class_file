@@ -1,0 +1,38 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:orientation="vertical" >
+
+    <!-- 제목 -->
+    <TextView
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="박상훈#39-switch~case문 ATM 메뉴" />
+
+    <!-- 안내 문구 -->
+    <TextView
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="1.입금 2.출금 3.이체 4.현금서비스 중 번호를 입력하세요" />
+
+    <!-- 입력: 메뉴 번호 (정수 1개). id 필수 -->
+    <EditText
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/a_edt" />
+
+    <!-- 버튼: height는 wrap! 실수로 fill로 하면 아래 위젯이 안 보인다 -->
+    <Button
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="메뉴 선택"
+        android:textSize="14pt"
+        android:id="@+id/b_btn" />
+
+    <!-- 출력: 선택된 메뉴를 보여줌. 맨 마지막이라 height를 fill로 해도 됨 -->
+    <TextView
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:id="@+id/c_txt" />
+
+</LinearLayout>

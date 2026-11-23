@@ -1,10 +1,12 @@
-# 모바일프로그래밍 11/9 — 8장 조건문 (예제 36~38)
+# 모바일프로그래밍 11/9 — 8장 조건문 (예제 36~40)
 
 | 번호 | 내용 | 위젯 |
 |---|---|---|
 | 36 | if문1: 홀수/짝수 구별 (작년 기말 시험 문제) | TextView 2, EditText, Button, TextView |
 | 37 | if~else문: 60점 이상 합격 / 불합격 | TextView 2, EditText, Button, TextView |
 | 38 | if~else문 + `String.format()`: 큰 수 / 작은 수 구별 | EditText 2, Button(구별), TextView(글자 크게) |
+| 39 | switch~case문: ATM 메뉴 번호 입력 → 입금/출금/이체/현금서비스 출력 | EditText, Button, TextView |
+| 40 | 버튼 2개(더하기·빼기) 간이 계산기, `arg0.getId()`로 버튼 구별 + `String.valueOf()` | EditText 2, Button 2, TextView |
 
 > 수업 중 번호 정정: 지난주 "34번"으로 적은 사칙연산 계산기가 실제로는 **35번**이라 오늘 예제가 **36번**.
 > 34번(덧셈) 개선은 건너뛰고, 나중에 37번 정도에서 같이 해설 예정.
@@ -75,3 +77,57 @@ d_T.setText(temp);
 - `findViewById`, `setOnClickListener`, `getText`, `toString` 등은 직접 타이핑하지 말고 **Ctrl+Space 목록에서 선택** (오타 방지)
 - 대소문자 구별 (`TextView`의 V 대문자)
 - 수요일 오후에 교수님 연구실 방문 / 이메일 질문 가능
+
+## switch~case문 (39번, 3·4교시)
+```java
+switch (정수값) {
+case 1:
+    실행문1;
+    break;
+case 2:
+    실행문2;
+    break;
+default:
+    실행문n;
+}
+```
+- **다중 선택(다중 분기)문**: 여러 개 중 하나를 고를 때 (자판기 메뉴, ATM 서비스). if~else보다 좋다
+- 괄호 안에는 조건식이 아니라 **정수값** → `temp`(문자열)가 아니라 변환한 `x`를 넣는다
+- **`case 1:` 옆은 콜론(:)** — 한 학기 자바 코드 중 유일하게 콜론. 실행문 끝은 세미콜론(;)
+- `default:` = 위 case 어디에도 해당 안 될 때 (예: 1~4 이외 입력 → "입력 오류")
+- **`break`** = 현재 실행 중인 블록 `{ }`을 빠져나간다
+  - break를 빼면 1을 넣어도 아래 case·default까지 계속 미끄러져 **항상 "입력 오류"** 출력 (눈썰매 비유)
+  - 각 case마다 반드시 break, **맨 마지막만 생략 가능**
+- 교수님 일화: 잘 짠 프로그램은 메인은 switch~case로 단순하게, 나머지는 함수(모듈)로 뺀다
+
+## 버튼이 여러 개일 때 (40번)
+- **모든 버튼에 대해** `setOnClickListener(this)` (계산기처럼 버튼 10개면 10개 모두)
+- 역할 분담: 클래스 밑 = 객체변수 선언, `onCreate` = 연결만, `onClick` = 모든 작업
+- **어느 버튼이 클릭됐는지는 `arg0`이 가지고 있다** → `arg0.getId()`로 클릭된 버튼의 id를 얻는다
+```java
+switch (arg0.getId()) {
+case R.id.c_btn:   // 더하기 (객체변수 c_B가 아니라 R.id.c_btn)
+    z = x + y;
+    break;
+case R.id.d_btn:   // 빼기
+    z = x - y;
+    break;
+}   // 버튼 2개뿐이라 default 생략 가능 (if~else로 써도 됨)
+```
+- 변수: `String temp = "";`(쓰레기값 방지로 초기화), `int x, y;`(나중에 값 넣으니 생략), `int z = 0;`(계산 결과)
+
+## 정수 ↔ 문자열 변환 (40번)
+- **`e_T.setText(z);` 금지** → 출력용 위젯(TextView)에 정수를 바로 전달하면 **형 불일치로 실행 오류**
+- TextView에 전달하기 전에 **계산된 정수값을 문자로 변환**
+```java
+temp = String.valueOf(z);                  // 정수 → 문자열 (v 소문자, O 대문자)
+e_T.setText("계산된 결과는 " + temp + "입니다.");
+```
+| 방향 | 방법 |
+|---|---|
+| 정수 → 문자열 | `String.valueOf(a)` |
+| 문자열 → 정수 | `Integer.parseInt(temp)` 또는 `Integer.valueOf(temp)` |
+- 헷갈리면: **결과가 문자열이면 `String.`**, **정수면 `Integer.`**
+- `"..." + z + "..."`처럼 문자열과 붙여도 되지만, 수업에선 valueOf를 처음 써 봄
+
+> 39번 안내 문구, 40번 출력 TextView 글자 크기(11pt)는 강의 내용을 바탕으로 임의 지정.
