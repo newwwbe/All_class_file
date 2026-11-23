@@ -26,7 +26,11 @@ train_indices <- createDataPartition(df$Churn, p = 0.8, list = FALSE)
 train_data <- df[train_indices, ]
 test_data  <- df[-train_indices, ]
 
+logit_null  <- glm(Churn ~ 1, data = train_data, family = "binomial")
 logit_model <- glm(Churn ~ ., data = train_data, family = "binomial")
+
+anova(logit_null, logit_model, test = "Chisq")
+
 summary(logit_model)
 
 logit_probs <- predict(logit_model, newdata = test_data, type = "response")
@@ -101,7 +105,11 @@ fix_no <- function(d) {
 train2 <- fix_no(train_data)
 test2  <- fix_no(test_data)
 
-result <- glm(Churn ~ ., data = train2, family = "binomial")
+result_null <- glm(Churn ~ 1, data = train2, family = "binomial")
+result      <- glm(Churn ~ ., data = train2, family = "binomial")
+
+anova(result_null, result, test = "Chisq")
+
 summary(result)
 
 vif(result)

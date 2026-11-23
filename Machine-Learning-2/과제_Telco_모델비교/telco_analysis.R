@@ -65,7 +65,14 @@ test_data  <- df[-train_indices, ]
 # =====================================================================
 # ※ 수식 왼쪽에 train_data$Churn 처럼 $를 쓰면 "."에 Churn 자체가
 #   독립변수로 들어가 버림 -> 반드시 열 이름만 (Churn ~ .)
-logit_model <- glm(Churn ~ ., data = train_data, family = "binomial")
+logit_null  <- glm(Churn ~ 1, data = train_data, family = "binomial")  # 독립변수 없는 모델(절편만)
+logit_model <- glm(Churn ~ ., data = train_data, family = "binomial")  # 전체 변수 모델
+
+# 모델 전체가 유의한가? (우도비 검정)
+#   H0: 독립변수를 넣어도 절편만 있는 모델과 차이가 없다
+#   Pr(>Chi) < 0.05 -> H0 기각 -> 변수를 넣은 모델이 유의미하게 더 좋음
+anova(logit_null, logit_model, test = "Chisq")
+
 summary(logit_model)
 # summary에 NA 계수가 몇 개 보임:
 #   InternetService = "No"인 고객은 OnlineSecurity, TechSupport 등이
@@ -178,7 +185,12 @@ train2 <- fix_no(train_data)
 test2  <- fix_no(test_data)
 
 # 2-1. 로지스틱 회귀 (전체 변수)
-result <- glm(Churn ~ ., data = train2, family = "binomial")
+result_null <- glm(Churn ~ 1, data = train2, family = "binomial")
+result      <- glm(Churn ~ ., data = train2, family = "binomial")
+
+# 모델 전체 유의성 검정 (Pr(>Chi) < 0.05 이면 모델이 유의)
+anova(result_null, result, test = "Chisq")
+
 summary(result)
 
 # 다중공선성 확인 (GVIF^(1/(2*Df))가 대략 2~3 이상이면 의심)
