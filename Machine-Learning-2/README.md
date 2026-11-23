@@ -22,3 +22,8 @@
 - [의사결정나무/decision_tree_exam.R](의사결정나무/decision_tree_exam.R): 시험 제출용 (주석 없음)
 - 강의자료: [강의자료/머신러닝2_지도학습(Decision Tree).pdf](<강의자료/머신러닝2_지도학습(Decision Tree).pdf>)
 - 데이터: [데이터자료/2class.csv](데이터자료/2class.csv), [데이터자료/3class.csv](데이터자료/3class.csv)
+
+## 과제: Telco Customer Churn 모델 비교 (로지스틱 · SVM · 의사결정나무)
+- [과제_Telco_모델비교/README.md](과제_Telco_모델비교/README.md): 과제 문제, 데이터 출처, 전처리, 주의할 점, 결과 양식
+- [과제_Telco_모델비교/telco_analysis.R](과제_Telco_모델비교/telco_analysis.R): 공부용 (주석)
+- [과제_Telco_모델비교/telco_analysis_exam.R](과제_Telco_모델비교/telco_analysis_exam.R): 제출용 (주석 없음)
