@@ -14,3 +14,11 @@
 - [로지스틱회귀분석/logistic_regression_exam.R](로지스틱회귀분석/logistic_regression_exam.R): 시험 제출용 (주석 없음)
 - 강의자료: [강의자료/4. 머신러닝2_로지스틱회귀분석.pdf](강의자료/4.%20머신러닝2_로지스틱회귀분석.pdf)
 - 데이터: [데이터자료/UniversalBank.csv](데이터자료/UniversalBank.csv), [데이터자료/UniversalBank_test.csv](데이터자료/UniversalBank_test.csv)
+
+## 의사결정나무 (Decision Tree)
+- [의사결정나무/README.md](의사결정나무/README.md): 개념(White box, 재귀적 분할, CART), 지니 계수 계산 예시, R 분석 흐름, 이분류 vs 다중분류, 강의자료 코드 수정할 곳, 과제 문제
+- [의사결정나무/decision_tree_2class.R](의사결정나무/decision_tree_2class.R): 이분류 공부용 (주석)
+- [의사결정나무/decision_tree_3class.R](의사결정나무/decision_tree_3class.R): 다중분류 공부용 (주석)
+- [의사결정나무/decision_tree_exam.R](의사결정나무/decision_tree_exam.R): 시험 제출용 (주석 없음)
+- 강의자료: [강의자료/머신러닝2_지도학습(Decision Tree).pdf](<강의자료/머신러닝2_지도학습(Decision Tree).pdf>)
+- 데이터: [데이터자료/2class.csv](데이터자료/2class.csv), [데이터자료/3class.csv](데이터자료/3class.csv)
