@@ -1,9 +1,11 @@
-# 모바일프로그래밍 11/16 — 9장 레이아웃 (예제 41~42)
+# 모바일프로그래밍 11/16 — 9장 레이아웃 (예제 41~44)
 
 | 번호 | 내용 | 위젯 |
 |---|---|---|
 | 41 | 리니어레이아웃1 안에 리니어레이아웃 3개 배치 (화면 3등분) | TextView, LinearLayout 3 |
 | 42 | 화면 분할 (작년 중간·기말 시험 문제) | TextView, LinearLayout 6 |
+| 43 | 프레임레이아웃 안에 리니어레이아웃 3개 중첩, XML에서 visibility로 화면 선택 | FrameLayout, LinearLayout 3, TextView 3 |
+| 44 | 버튼으로 3개의 화면 이동 (기말 고배점 문제) | FrameLayout, LinearLayout 3, TextView 3, Button 4 |
 
 ## 레이아웃이란
 - **위젯들을 배치해서 화면을 구성하는 틀** (위젯 = 화면을 구성하는 요소, 윈도우의 아이콘 같은 것)
@@ -92,3 +94,47 @@
 - 각 화면은 리니어, 테이블 등 **서로 다른 종류의 레이아웃**도 될 수 있음
 - 각 화면은 **독립적으로 실행**
 - 작년에는 5명 중 3명이 패스할 만큼 어려워한 부분
+
+## 43번 구조 (3·4교시)
+```
+프레임레이아웃 (바깥 틀, fill_parent, orientation 없음)
+├─ 리니어레이아웃 화면1 (하늘색, visible)   ─ TextView 20pt
+├─ 리니어레이아웃 화면2 (초록, invisible)   ─ TextView 18pt
+└─ 리니어레이아웃 화면3 (핑크, invisible)   ─ TextView 16pt
+```
+- 바깥 틀은 `<FrameLayout>` (F와 L만 대문자). **화면을 중첩하라고 하면 리니어 대신 프레임** (시험에서 따로 말 안 함)
+- 프레임레이아웃은 **orientation이 없다** → 수직/수평 분할이 아니라 화면을 겹칠 뿐
+- 화면1·2·3은 레벨이 같고, 각 화면은 width·height 모두 `fill_parent`
+- 아무 설정 없으면 **마지막 화면(화면3)이 맨 앞**에서 앞 화면들을 덮는다
+- `android:visibility` 속성 (v 치면 하나만 나옴)
+  - `visible`: 보이게, `invisible`: 안 보이게(숨기기)
+  - **텍스트뷰가 아니라 해당 화면의 리니어레이아웃에** 설정한다
+  - 화면1만 보려면 화면1 `visible`, 화면2·3 `invisible`
+- 원래는 파스텔 톤을 쓰고 글자 크기·폰트를 통일해야 눈이 덜 피곤함 (수업에선 구별하려고 일부러 다르게)
+
+## 44번 구조 (기말 고배점 문제)
+```
+프레임레이아웃
+├─ 화면1 view1 (핑크, visible, vertical)   : TextView "화면1",  Button a_btn "화면2로 가기"
+├─ 화면2 view2 (초록, invisible, vertical) : TextView "화면2",  Button b_btn "화면1로 가기", Button c_btn "화면3으로 가기"
+└─ 화면3 view3 (파랑, invisible, vertical) : TextView "화면3",  Button d_btn "화면1로 가기"
+```
+- 텍스트뷰 + 버튼을 위아래로 놓으니 각 화면은 `orientation="vertical"`
+- **레이아웃에도 id를 줄 수 있다** (view1~3). 자바에서 화면을 바꾸려면 화면에도 식별자가 필요
+- 앱 시작 시 화면1이 먼저 보이도록 view1만 `visible`
+
+### 자바 코드 포인트
+1. 객체변수 선언: 버튼 `Button a_B ...` + **레이아웃은 `View v1, v2, v3;`** (View 대문자)
+2. id 연결: 버튼은 `(Button)` 형변환 필요, **View는 형변환 필요 없음** (`v1 = findViewById(R.id.view1);`)
+3. 버튼마다 `setOnClickListener(this)`
+4. `onClick(View arg0)` → `switch (arg0.getId())` → `case R.id.a_btn:` ... `break;`
+5. 화면 전환
+   - `v2.setVisibility(View.VISIBLE);` 보여줌(활성화)
+   - `v1.setVisibility(View.INVISIBLE);` 숨김(비활성화)
+   - 갈 화면만 VISIBLE, **나머지 두 화면은 모두 INVISIBLE** (만약을 대비해 둘 다)
+   - `View.VISIBLE`/`View.INVISIBLE`은 타이핑하지 말고 Ctrl+Space로 고르기
+6. 버튼이 4개뿐이라 `default`는 생략 가능
+- 선배들이 많이 틀린 이유는 어려워서가 아니라 **시간 부족**. case끼리 코드가 비슷하니 복사 후 VISIBLE 위치만 바꾸면 시간 절약
+
+> 43·44번 색깔: 하늘색·초록·핑크·푸른색 계통으로만 언급되어 색상 코드는 임의 지정.
+> 수업 중 교수님 에뮬레이터 실행에서 오류가 났음. 교수님은 화면(레이아웃)에 식별자가 없어서인 것 같다고 하셨는데 원인은 확실히 말씀 안 하심.
