@@ -1,6 +1,6 @@
 # 의사결정나무 (Decision Tree)
 
-- 강의자료: [../강의자료/머신러닝2_지도학습(Decision Tree).pdf](<../강의자료/머신러닝2_지도학습(Decision Tree).pdf>)
+- 강의자료: [../강의자료/머신러닝2_지도학습(Decision Tree).pdf](<../강의자료/머신러닝2_지도학습(Decision Tree).pdf>) (2026-11-27 수정본으로 교체: 다중분류 코드 24·25쪽 수정)
 - 데이터: [../데이터자료/2class.csv](../데이터자료/2class.csv) (이분류 A/B, 1,000행), [../데이터자료/3class.csv](../데이터자료/3class.csv) (다중분류 A/B/C, 1,000행) — 원본 압축파일 [../데이터자료/의사결정나무.zip](../데이터자료/의사결정나무.zip)
   - 변수: `x1`, `x2`, `x3` (수치형) → `class` (범주형)
 - 코드
@@ -121,9 +121,11 @@ G_R  = 1 − (3/10)² − (7/10)² = 0.42        (10개)
 ---
 
 ## 4. 강의자료 코드에서 고쳐야 하는 부분
-1. `#ROC Curveroc_curve <- roc(...)` – 주석과 코드가 한 줄에 붙어 있어 **줄 전체가 주석** → `roc_curve`가 안 만들어져 `plot(roc_curve)`에서 에러. 줄을 나눌 것
-2. 다중분류의 `Predicted_probs` – 대문자 P 오타 (R은 대소문자 구분) → `predicted_probs`
-3. 다중분류에서 `roc(test_data$class, predicted_probs)` – 확률이 행렬이라 `roc()`로는 안 됨 → `multiclass.roc()` 사용
+> 수정본(2026-11-27)에서 **다중분류 슬라이드(24·25쪽)** 의 오타와 붙은 주석 줄은 고쳐짐. 아래는 수정본 기준
+
+1. **이분류 슬라이드(22쪽)** 의 `#ROC Curveroc_curve <- roc(...)` – 주석과 코드가 한 줄에 붙어 있어 **줄 전체가 주석** → `roc_curve`가 안 만들어져 `plot(roc_curve)`에서 에러. 줄을 나눌 것 (다중분류 25쪽은 수정본에서 고쳐짐)
+2. ~~다중분류의 `Predicted_probs` 대문자 P 오타~~ → 수정본에서 `predicted_probs`로 고쳐짐
+3. 다중분류 ROC – 수정본은 `roc(test_data$class, predicted_probs[, 2])`로 바뀌어 **에러 없이 돌아가지만**, B 확률 한 열만 쓰고 pROC가 **처음 두 클래스(A vs B)만 비교**함 (경고: `'response' has more than two levels`) → **C 데이터가 빠진 AUC**. 3개 클래스 전체 AUC는 `multiclass.roc(test_data$class, predicted_probs)` 사용 ([decision_tree_3class.R](decision_tree_3class.R) 참고)
 4. `read.csv("C:/Users/tiock/Desktop/...")` – 교수님 PC 경로. 본인 경로로 바꾸거나 `setwd()` 후 파일명만
 5. `createDataPartition`은 랜덤 → 결과를 매번 같게 하려면 앞에 `set.seed(123)`
 
