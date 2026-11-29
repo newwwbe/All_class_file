@@ -1,0 +1,28 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:orientation="vertical" >
+
+    <!-- 제목 -->
+    <TextView
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="박상훈#50-1부터 100까지 홀수합, 짝수합 (반복문 1번)" />
+
+    <!-- 버튼과 에디트텍스트는 항상 id가 필요하다 -->
+    <Button
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="확인"
+        android:id="@+id/a_btn" />
+
+    <!-- 이번엔 텍스트뷰 하나에 홀수합·짝수합을 같이 출력 → 끝까지(fill) 가도 됨 -->
+    <!-- 글자 크기와 글자색(textColor, 푸른색)도 바꿔 봄 (중간고사 때처럼) -->
+    <TextView
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:textSize="10pt"
+        android:textColor="#0000FF"
+        android:id="@+id/b_txt" />
+
+</LinearLayout>
