@@ -1,0 +1,52 @@
+<!-- 프레임레이아웃: 제일 바깥 틀. 화면을 "겹칠" 뿐이라 orientation이 없다 (입력해도 자동완성 안 나옴) -->
+<!-- 시험에서 "화면을 중첩해서(겹쳐서) 여러 개 쓰라"고 하면 리니어 대신 프레임레이아웃 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent" >
+
+    <!-- 화면1 (리니어레이아웃): visible → 이 화면만 보이게 -->
+    <!-- 화면1·2·3은 레벨이 같다. 중첩만 되어 있을 뿐, 뒤에 오는 화면이 앞 화면을 덮어버림 -->
+    <LinearLayout
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:background="#87CEEB"
+        android:visibility="visible" >
+
+        <TextView
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:text="박상훈#43-화면1"
+            android:textColor="#000000"
+            android:textSize="20pt" />
+    </LinearLayout>
+
+    <!-- 화면2 (리니어레이아웃): invisible → 숨기기 -->
+    <LinearLayout
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:background="#90EE90"
+        android:visibility="invisible" >
+
+        <TextView
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:text="화면2"
+            android:textSize="18pt" />
+    </LinearLayout>
+
+    <!-- 화면3 (리니어레이아웃): invisible → 숨기기 -->
+    <!-- visibility를 안 주면 제일 마지막인 화면3이 맨 앞에 나와서 화면1·2를 덮는다 -->
+    <LinearLayout
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:background="#FFC0CB"
+        android:visibility="invisible" >
+
+        <TextView
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:text="화면3"
+            android:textSize="16pt" />
+    </LinearLayout>
+
+</FrameLayout>

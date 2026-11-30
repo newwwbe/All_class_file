@@ -1,0 +1,54 @@
+<!-- 프레임레이아웃: 바깥 외곽선이라 fill_parent. orientation은 없다 -->
+<!-- 시험에 "프레임레이아웃을 쓰라"는 말은 없다. "독립된 화면 여러 개로 구성"이라고 하면 프레임레이아웃! -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent" >
+
+    <!-- 화면1: 레이아웃에도 식별자(view1) → 자바에서 화면1로 가려면 화면 이름이 필요 (책의 페이지 번호처럼) -->
+    <!-- 독립된 공간이라 width·height 모두 fill, 위젯이 2개라 orientation은 vertical -->
+    <!-- 프로그램 시작 시 첫 화면(로그인 화면처럼)이 보여야 하니 visible -->
+    <LinearLayout
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:background="#87CEEB"
+        android:orientation="vertical"
+        android:visibility="visible"
+        android:id="@+id/view1" >
+
+        <!-- 레이아웃에 배경색을 주면 텍스트뷰는 투명처럼 글자만 보인다 -->
+        <!-- 배경색 = background, 글자색 = textColor -->
+        <TextView
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:text="박상훈#45-화면1" />
+
+        <!-- 버튼은 이름표(text) + 식별자(id) -->
+        <Button
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:text="2번 화면으로"
+            android:id="@+id/a_btn" />
+    </LinearLayout>
+
+    <!-- 화면2: 화면1 위에 겹쳐 올라감. 처음엔 숨겨둔다 (invisible) -->
+    <LinearLayout
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:background="#FFC0CB"
+        android:orientation="vertical"
+        android:visibility="invisible"
+        android:id="@+id/view2" >
+
+        <TextView
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:text="화면2" />
+
+        <Button
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:text="화면1로"
+            android:id="@+id/b_btn" />
+    </LinearLayout>
+
+</FrameLayout>

@@ -1,0 +1,27 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:orientation="vertical" >
+
+    <!-- 제목 -->
+    <TextView
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="박상훈#48-for문 (1부터 100까지의 합)" />
+
+    <!-- 버튼은 무엇이든지 id가 필요하다 -->
+    <!-- 입력값이 없으니 EditText는 필요 없음 (1부터 100까지 고정) -->
+    <Button
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="확인"
+        android:id="@+id/a_btn" />
+
+    <!-- 출력: 맨 아래 텍스트뷰는 끝까지(fill) 가도 된다 -->
+    <!-- 자바에서 계산한 결과를 받아와야 하니 id 필요 -->
+    <TextView
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:id="@+id/b_txt" />
+
+</LinearLayout>

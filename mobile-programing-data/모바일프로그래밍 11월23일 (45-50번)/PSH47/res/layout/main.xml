@@ -1,0 +1,94 @@
+<!-- 바깥 테두리는 리니어레이아웃 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:orientation="vertical" >
+
+    <TextView
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="박상훈#47-테이블레이아웃2 (3행 4열 표)" />
+
+    <!-- 테이블레이아웃의 속성: stretchColumns="*" -->
+    <!--   → 표의 모든 셀(열)을 같은 크기로 늘려서(스트레칭) 화면 폭만큼 채운다 -->
+    <!--   (리니어에서 match_parent + weight 1:1:1 로 등분하던 것과 같은 효과) -->
+    <!-- 배경색(핑크)은 표 영역을 구별하려고 넣음 -->
+    <TableLayout
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFC0CB"
+        android:stretchColumns="*" >
+
+        <!-- 1행: 1 | 2(두 칸) | 3 -->
+        <!-- 위젯의 속성 3: gravity="center" → 숫자를 자기 칸의 정중앙에 (3교시에 7개 모두 추가) -->
+        <!--   layout_gravity가 아니라 그냥 gravity! (left = 좌측, right = 우측 정렬) -->
+        <TableRow>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1"
+                android:textSize="14pt"
+                android:gravity="center" />
+
+            <!-- 위젯의 속성 1 (TableRow 속에 포함된 위젯): layout_span -->
+            <!--   현재 칸부터 2칸만큼 자리를 차지 (자동완성에 안 보이니 외워서 입력) -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="2"
+                android:textSize="14pt"
+                android:gravity="center"
+                android:layout_span="2" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="3"
+                android:textSize="14pt"
+                android:gravity="center" />
+        </TableRow>
+
+        <!-- 2행: (빈칸) | 4 | 5 | 6 -->
+        <TableRow>
+
+            <!-- 위젯의 속성 2: layout_column = 내 위치가 몇 번째 열인지 (0부터 센다) -->
+            <!--   첫 번째 칸(0번 열)은 비워두고 4를 두 번째 칸(1번 열)에 놓는다 → "1" -->
+            <!--   이것도 자동완성에 안 나옴 → 오타 없이 외워서 입력 (3교시) -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="4"
+                android:textSize="14pt"
+                android:gravity="center"
+                android:layout_column="1" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="5"
+                android:textSize="14pt"
+                android:gravity="center" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="6"
+                android:textSize="14pt"
+                android:gravity="center" />
+        </TableRow>
+
+        <!-- 3행: 7(네 칸 전부) -->
+        <TableRow>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="7"
+                android:textSize="14pt"
+                android:gravity="center"
+                android:layout_span="4" />
+        </TableRow>
+    </TableLayout>
+
+</LinearLayout>
