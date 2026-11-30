@@ -31,7 +31,7 @@ public class PSH51 extends Activity implements OnClickListener {
 		a[2]=30;
 		a[3]=40;		//배열의 첨자는 0부터 크기 -1(4-1)까지 붙인다.
 		s=a[0]+a[1]+a[2]+a[3];
-		b_T.setText(s);		//출력용 위젯인 TextView는 문자열만 인식하므로 정수결과를 문자열로 변환해줘야한다.
+		//출력용 위젯인 TextView는 문자열만 인식하므로 정수결과를 문자열로 변환해줘야한다. (b_T.setText(s)는 실행 오류)
 		tmp=String.valueOf(s);	//정수=> 문자(변환)
 		b_T.setText(tmp);
 		
