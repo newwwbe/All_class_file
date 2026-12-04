@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모바일프로그래밍 기말 정리 (#31~#57)</title>
+<style>
+:root{
+  --bg:#F6F6F2; --card:#FFFFFF; --ink:#1C2233; --body:#3F4757; --muted:#5E6676; --line:#E2E4E9;
+  --accent:#2F55D4; --accent-soft:#E8EDFC; --warn:#B42318; --warn-soft:#FDECEA; --ok:#1F7A4D; --ok-soft:#E4F3EA;
+  --star:#9A6200; --code:#F0F2F6; --hl:#FFF3B0;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#12151C; --card:#1A1F29; --ink:#ECEFF5; --body:#C9CFDA; --muted:#9AA3B5; --line:#2E3542;
+    --accent:#8AA6FF; --accent-soft:#232C47; --warn:#FF8F85; --warn-soft:#3A1F1F; --ok:#73D6A4; --ok-soft:#1B3328;
+    --star:#E8B04B; --code:#232935; --hl:#4A4214;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.65 "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+a{color:var(--accent)}
+code,.mono{font-family:"D2Coding",Consolas,"Courier New",monospace;font-size:.92em}
+code{background:var(--code);padding:1px 6px;border-radius:5px}
+pre{background:var(--code);padding:12px 14px;border-radius:10px;overflow-x:auto;margin:10px 0;line-height:1.5;font-size:14px}
+pre code{background:none;padding:0}
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top-inner{max-width:980px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;align-items:center;overflow-x:auto;white-space:nowrap}
+.top-inner b{color:var(--ink);margin-right:6px}
+.chip{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--body);text-decoration:none;font-size:14px;background:var(--card)}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:32px;line-height:1.25;color:var(--ink);margin:8px 0 4px}
+h2{font-size:25px;color:var(--ink);margin:0 0 6px;line-height:1.3}
+h3{font-size:19px;color:var(--ink);margin:18px 0 6px}
+.sub{color:var(--muted);margin:0 0 20px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;margin:0 0 22px;scroll-margin-top:64px}
+.num{display:inline-block;font-weight:700;color:var(--accent);font-size:14px;letter-spacing:1px}
+.prof{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px;margin:12px 0;color:var(--ink)}
+.prof b.who{display:block;font-size:13px;color:var(--accent);margin-bottom:2px}
+.warn{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:8px;padding:10px 14px;margin:12px 0;color:var(--ink)}
+.ok{background:var(--ok-soft);border-left:4px solid var(--ok);border-radius:8px;padding:10px 14px;margin:12px 0;color:var(--ink)}
+.star{color:var(--star);font-weight:700;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.grid2{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.box h4{margin:0 0 4px;color:var(--ink);font-size:16px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--code);color:var(--ink)}
+.widget{border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;background:color-mix(in srgb,var(--card) 70%,var(--bg))}
+.widget-title{font-weight:700;color:var(--ink);margin:0 0 8px;font-size:16px}
+.widget-title::before{content:"▶ 직접 해 보기 · ";color:var(--accent);font-size:13px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0}
+.controls label{display:flex;align-items:center;gap:6px;font-size:15px}
+input[type=number],input[type=text]{width:90px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font-size:15px}
+input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
+select{padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:15px}
+button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+.readout{font-size:15px;line-height:1.7;margin-top:8px;color:var(--ink)}
+.readout .big{font-size:20px;font-weight:700}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px;align-items:start}
+@media (max-width:760px){.side{grid-template-columns:1fr}}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;background:var(--card)}
+details summary{cursor:pointer;color:var(--ink);font-weight:600}
+details[open] summary{margin-bottom:6px}
+.flow{counter-reset:f;list-style:none;padding:0;margin:8px 0}
+.flow li{counter-increment:f;position:relative;padding:6px 0 6px 40px;border-bottom:1px dashed var(--line)}
+.flow li::before{content:counter(f);position:absolute;left:0;top:7px;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;text-align:center;line-height:26px;font-size:14px}
+/* phone */
+.phone{width:240px;max-width:100%;border:10px solid #2A2F3A;border-radius:26px;background:#fff;color:#111;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.18);margin:0 auto}
+.phone .bar{background:#3B4252;color:#fff;font-size:12px;padding:4px 8px}
+.phone .scr{height:300px;position:relative;font-size:14px}
+.phone .w{display:block;width:100%;margin:0;padding:6px 8px;font:inherit;font-size:14px;color:#111;text-align:left}
+.phone input.w{border:0;border-bottom:2px solid #6D8BD8;background:#fff;border-radius:0}
+.phone button.w{background:#E4E6EB;border:1px solid #B9BDC6;border-radius:4px;text-align:center;color:#111}
+.phone .err{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:14px}
+.phone .err div{background:#fff;border-radius:6px;padding:12px;font-size:13px;color:#111;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+/* chain */
+.chain{display:grid;gap:6px;margin-top:6px}
+.chain .st{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card);font-size:14px}
+.chain .st.off{opacity:.45;text-decoration:line-through}
+.chain .st.bad{border-color:var(--warn);background:var(--warn-soft)}
+.chain .st b.n{color:var(--accent)}
+.tag{font-size:12px;font-weight:700;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.tag.s{background:#E8EDFC;color:#2F55D4}
+.tag.i{background:#FBE9DA;color:#B35211}
+@media (prefers-color-scheme: dark){.tag.s{background:#232C47;color:#8AA6FF}.tag.i{background:#3A2818;color:#F39A55}}
+/* code with highlighted lines */
+.codeview{background:var(--code);border-radius:10px;padding:8px 0;font-family:"D2Coding",Consolas,monospace;font-size:13.5px;overflow-x:auto}
+.codeview div{padding:0 14px;white-space:pre;line-height:1.55}
+.codeview div.on{background:var(--hl)}
+.codeview div.skip{opacity:.4}
+/* builder */
+.builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px}
+@media (max-width:760px){.builder{grid-template-columns:1fr}}
+.bscreen{border:10px solid #2A2F3A;border-radius:22px;background:#fff;height:340px;display:flex;flex-direction:column;overflow:hidden}
+.bscreen .ttl{font-size:12px;color:#111;padding:3px 6px;border-bottom:1px solid #ddd}
+.bnode{display:flex;flex:1;min-width:0;min-height:0}
+.bleaf{flex:1;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#111;cursor:pointer;border:1px solid rgba(0,0,0,.25);min-width:0;min-height:0;text-shadow:0 0 3px #fff}
+.bleaf.sel{outline:3px solid #111;outline-offset:-4px}
+pre.xml{max-height:340px;font-size:12.5px;margin:0}
+/* frame sim */
+.fsim{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.fsim{grid-template-columns:1fr}}
+.stack{position:relative;width:220px;height:300px;margin:0 auto;perspective:900px}
+.layer{position:absolute;inset:0;border:2px solid #555;border-radius:6px;padding:8px;color:#111;transition:transform .35s,opacity .35s;display:flex;flex-direction:column;gap:6px}
+.layer h5{margin:0;font-size:18px}
+.layer button{font-size:13px;padding:5px;color:#111;background:#f2f2f2;border:1px solid #888}
+.layer.hide{visibility:hidden}
+.stack.spread .layer{visibility:visible!important}
+.stack.spread .layer.hide{opacity:.35}
+.stack.spread .l1{transform:translate(-26px,26px)}
+.stack.spread .l2{transform:translate(0,0)}
+.stack.spread .l3{transform:translate(26px,-26px)}
+.vis{font-family:Consolas,monospace;font-size:14px}
+.vis .on{color:var(--ok);font-weight:700}
+.vis .offv{color:var(--muted)}
+/* table sim */
+.tsim{display:grid;gap:0;border:2px solid #555;background:#FFC0CB;color:#111;margin:8px 0;max-width:420px}
+.tsim div{padding:4px 6px;border:1px dashed rgba(0,0,0,.35);font-size:18px;font-weight:700}
+.tsim .empty{background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(0,0,0,.06) 6px 12px)}
+/* loop table */
+.ltab{font-family:Consolas,monospace;font-size:14px;width:auto;min-width:260px}
+.ltab td,.ltab th{text-align:right;padding:3px 10px}
+/* array grid */
+.agrid{display:inline-grid;grid-template-columns:auto repeat(3,74px);gap:4px;margin:8px 0}
+.agrid div{text-align:center;padding:6px 2px;border-radius:6px;font-family:Consolas,monospace}
+.agrid .h{color:var(--muted);font-size:13px}
+.agrid input{width:64px;text-align:center}
+.agrid .cell{border:2px solid var(--line);background:var(--card)}
+.agrid .cell.now{border-color:var(--accent);background:var(--accent-soft)}
+.agrid .cell.done{border-color:var(--ok)}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px dashed var(--line);padding:8px 0}
+.qrow .ins{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px}
+.qrow input{width:52px}
+.res-ok{color:var(--ok);font-weight:700}
+.res-no{color:var(--warn);font-weight:700}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
+#jserr{background:var(--warn-soft);color:var(--warn);padding:8px;border-radius:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <b>모바일 기말</b>
+  <a class="chip" href="#exam">시험 안내</a>
+  <a class="chip" href="#routine">기본 루틴</a>
+  <a class="chip" href="#pick">위젯 고르기</a>
+  <a class="chip" href="#if">조건문</a>
+  <a class="chip" href="#loop">반복문</a>
+  <a class="chip" href="#arr">배열</a>
+  <a class="chip" href="#method">메소드</a>
+  <a class="chip" href="#linear">리니어 분할</a>
+  <a class="chip" href="#frame">프레임 ★</a>
+  <a class="chip" href="#table">테이블</a>
+  <a class="chip" href="#memo">외울 코드</a>
+  <a class="chip" href="#mistake">실수 모음</a>
+  <a class="chip" href="#quiz">퀴즈</a>
+</div></header>
+<div id="jserr" hidden></div>
+<main>
+<h1>모바일프로그래밍 기말 정리</h1>
+<p class="sub">수업 예제 #31~#57 (이클립스, <code>com.knu.pshNN</code>, <code>main.xml</code>) + 11/9·11/16 강의에서 교수님이 하신 시험 말씀을 기준으로 정리했습니다. 헷갈리기 쉬운 곳에는 직접 눌러 보는 상자를 넣었습니다.</p>
+
+<section class="card" id="exam">
+<span class="num">00</span>
+<h2>시험 안내: 무엇이 나오나</h2>
+<div class="prof"><b class="who">교수님 (11/9)</b>기말고사는 질문이 딱 주어지면 위젯이 뭐가 필요한지 생각하고, <b>입력하고 버튼 눌러서 결과 보는 루틴</b>대로 계속 나온다. 이제부터는 <b>조건문, 반복문, 배열</b> 세 가지 파트로 시험 친다고 생각하면 된다. 기말은 코드 <b>3~5개 정도만 외우면</b> 된다.</div>
+<div class="prof"><b class="who">교수님 (11/16)</b>레이아웃 문제가 <b>1~3문제</b> 나온다. 그중 <b>프레임 레이아웃이 시험에서 배점이 제일 크다</b>(5명 중 3명이 패스할 만큼 어려워함). 렐러티브 레이아웃은 필기만, 시험에는 안 나온다.</div>
+<table>
+<tr><th>파트</th><th>수업 예제</th><th>작년 기출</th></tr>
+<tr><td>입력 → 버튼 → 출력 루틴</td><td>#32~#35</td><td></td></tr>
+<tr><td>조건문 (if, if~else, switch)</td><td>#35~#40</td><td><b>#36 홀짝 구별</b></td></tr>
+<tr><td>반복문 (for, while)</td><td>#48~#50</td><td></td></tr>
+<tr><td>배열 (1차원, 2차원)</td><td>#51~#54</td><td></td></tr>
+<tr><td>사용자 정의 메소드</td><td>#55~#57</td><td></td></tr>
+<tr><td>레이아웃: 리니어 분할 / 프레임 / 테이블</td><td>#41~#47</td><td><b>#42 화면 분할</b></td></tr>
+</table>
+<div class="warn"><b>⚠ 시험 날짜는 확인 필요.</b> 캘린더에는 12/7(월)로 "예상" 일정만 들어가 있습니다. 강의에서는 "15주차에 시험"이라고 하셨습니다.</div>
+</section>
+
+<section class="card" id="routine">
+<span class="num">01</span>
+<h2>모든 문제의 기본 루틴</h2>
+<h3>Java 4단계 (onCreate 쪽)</h3>
+<ol class="flow">
+<li><b>객체변수 선언</b> (클래스 안, 메소드 밖 = 멤버변수부): <code>EditText a_E; Button b_B; TextView c_T;</code><br>XML에서 <b>id를 준 위젯만</b> 선언한다. 이름 약속: a는 에디트, b는 버튼, c는 텍스트.</li>
+<li><b>id와 연결 + 형변환</b>: <code>a_E = (EditText) findViewById(R.id.a_edt);</code><br>그 전에 XML을 <b>Ctrl+S로 저장</b>해야 <code>R.id.a_edt</code>가 보인다.</li>
+<li><b>버튼이 있으면 클릭 리스너</b>: <code>b_B.setOnClickListener(this);</code><br>빨간 줄 → 풍선도움말 <b>맨 마지막</b>(implements OnClickListener) → 클래스 빨간 줄 → <b>1번</b>(Add unimplemented methods)으로 <code>onClick</code>이 생긴다.</li>
+<li><b>onClick() 안에 할 일</b>을 쓴다. onCreate는 연결만, 작업은 모두 onClick에서.</li>
+</ol>
+<h3>onClick 안의 "문자 ↔ 숫자" 4단계</h3>
+<p>EditText에 들어온 값은 숫자든 뭐든 <b>모두 문자열</b>이고, TextView는 <b>문자열만</b> 받는다. 그래서 계산하려면 바꿔야 한다.</p>
+<div class="widget" id="chainW">
+<div class="widget-title">단계를 하나씩 빼 보면서 무엇이 터지는지 보기</div>
+<div class="controls">
+<label>예제 <select id="chScen"><option value="37">#37 합격 여부 (60점 이상)</option><option value="36">#36 홀짝 구별</option><option value="33">#33 +10</option></select></label>
+<label><input type="checkbox" id="chParse" checked> ② Integer.parseInt()</label>
+<label><input type="checkbox" id="chValue" checked> ④ String.valueOf() / 문자열 붙이기</label>
+</div>
+<div class="side">
+<div class="phone"><div class="bar" id="chBar">PSH37</div><div class="scr" id="chScr">
+<div class="w" id="chT1">박상훈#37-if~else문 합격여부</div>
+<div class="w" id="chT2">당신의 점수를 입력하세요</div>
+<input class="w" id="chIn" value="79" aria-label="EditText 입력">
+<button class="w" id="chBtn">확인</button>
+<div class="w" id="chOut"></div>
+</div></div>
+<div><div class="chain" id="chSteps"></div><div class="readout" id="chMsg"></div></div>
+</div>
+</div>
+<div class="warn"><b>setText(숫자) 는 컴파일이 된다. 그래서 더 위험하다.</b> <code>setText(int)</code>는 "리소스 번호"로 받아들여지기 때문에 빨간 줄이 안 생기고, 실행해서 버튼을 누르는 순간 <i>Unfortunately, … has stopped</i>로 앱이 멈춘다. 숫자는 꼭 <code>String.valueOf()</code>로 바꾸거나 <code>"점수는 " + x</code>처럼 문자열과 붙여서 넣는다.</div>
+</section>
+
+<section class="card" id="pick">
+<span class="num">02</span>
+<h2>문제를 읽고 위젯 고르기</h2>
+<p>교수님 말씀대로 시험은 "질문 → 필요한 위젯 → 루틴"입니다. 아래 문제에서 각 위젯이 몇 개 필요한지 적고 채점해 보세요. 안내 문구용 TextView는 빼고, <b>id가 필요한 것만</b> 셉니다.</p>
+<div class="widget">
+<div class="widget-title">id가 필요한 위젯 개수 맞히기</div>
+<div id="pickList"></div>
+<button class="primary" id="pickCheck">채점</button> <span id="pickScore" class="readout"></span>
+</div>
+</section>
+
+<section class="card" id="if">
+<span class="num">03</span>
+<h2>조건문: if / if~else / switch~case</h2>
+<div class="grid2">
+<div class="box"><h4>if (#36 홀짝, 작년 기출)</h4>
+<pre><code>if (x % 2 == 1)
+    temp = "홀수";
+if (x % 2 == 0)
+    temp = "짝수";</code></pre>
+<p><code>%</code>는 나머지. 2로 나눈 나머지가 1이면 홀수.</p></div>
+<div class="box"><h4>if~else (#37 합격 여부)</h4>
+<pre><code>if (x &gt;= 60)
+    temp = "합격";
+else
+    temp = "불합격";</code></pre>
+<p><code>if ( )</code>와 <code>else</code> 바로 뒤에 <b>세미콜론 금지</b>. 실행할 문장이 2개 이상이면 <code>{ }</code>로 묶는다(#45).</p></div>
+</div>
+<h3>switch~case (#39 ATM 메뉴, #35·#40 계산기)</h3>
+<ul>
+<li>괄호 안에는 <b>조건식이 아니라 정수값</b>: <code>switch (x)</code> 또는 어느 버튼이 눌렸는지 <code>switch (arg0.getId())</code>.</li>
+<li><code>case 1<b>:</b></code> 는 <b>콜론</b>. 한 학기 코드 중 유일하게 콜론을 쓰는 곳. <code>default:</code>도 콜론.</li>
+<li>버튼 구별 case에는 객체변수 이름(<code>c_B</code>)이 아니라 <b><code>R.id.c_btn</code></b>.</li>
+<li><code>break</code>를 빼면 아래 case로 <b>미끄러진다</b>(눈썰매처럼). 아래 상자에서 직접 빼 보세요.</li>
+</ul>
+<div class="widget">
+<div class="widget-title">#39 ATM 메뉴: break를 빼면 어떻게 되나</div>
+<div class="controls">
+<label>입력값 x <input type="number" id="swX" value="1"></label>
+<label><input type="checkbox" class="swB" data-i="0" checked> case 1 break</label>
+<label><input type="checkbox" class="swB" data-i="1" checked> case 2 break</label>
+<label><input type="checkbox" class="swB" data-i="2" checked> case 3 break</label>
+<label><input type="checkbox" class="swB" data-i="3" checked> case 4 break</label>
+</div>
+<div class="side">
+<div class="codeview" id="swCode"></div>
+<div class="readout" id="swOut"></div>
+</div>
+</div>
+</section>
+
+<section class="card" id="loop">
+<span class="num">04</span>
+<h2>반복문: for / while</h2>
+<div class="grid2">
+<div class="box"><h4>for (#48: 1~100 합 = 5050)</h4>
+<pre><code>int x;
+int y = 0;
+for (x = 1; x &lt;= 100; x++) {
+    y = y + x;
+}</code></pre>
+<p><code>for (초기값<b>;</b> 조건식<b>;</b> 증감식)</code> → 세미콜론 2개. 누적합 변수는 <b>0으로 초기화</b>.</p></div>
+<div class="box"><h4>while (#49: 홀수합 2500, 짝수합 2550)</h4>
+<pre><code>x = 1;
+while (x &lt;= 100) {
+    y = y + x;
+    x = x + 2;
+}
+x = 0;
+while (x &lt; 101) {
+    z = z + x;
+    x = x + 2;
+}</code></pre>
+<p>while은 <b>시작값을 밖에서</b> 넣고, <b>증감식은 중괄호 안에</b> 쓴다.</p></div>
+</div>
+<div class="widget">
+<div class="widget-title">반복 과정을 한 줄씩 추적하기</div>
+<div class="controls">
+<label>예제 <select id="lpScen">
+<option value="48">#48 for: 1~100 합</option>
+<option value="49o">#49 while: 홀수합</option>
+<option value="49e">#49 while: 짝수합 (이어서)</option>
+<option value="c">직접 정하기</option>
+</select></label>
+<label id="lpResetL"><input type="checkbox" id="lpReset" checked> 짝수합 전에 <code>x = 0;</code> 다시 넣기</label>
+</div>
+<div class="controls" id="lpCustom">
+<label>시작 x <input type="number" id="lpS" value="1"></label>
+<label>x &lt;= <input type="number" id="lpE" value="10"></label>
+<label>증가 <input type="number" id="lpD" value="1" min="1"></label>
+</div>
+<div class="side"><div id="lpTable"></div><div class="readout" id="lpOut"></div></div>
+</div>
+<h3>for + if~else 함께 (#50)</h3>
+<pre><code>for (x = 1; x &lt;= 100; x++)
+    if (x % 2 == 1)
+        y = y + x;
+    else
+        z = z + x;
+tmp = String.format("1부터100까지의 홀수합=%d\n짝수합은=%d\n", y, z);</code></pre>
+<p><code>String.format()</code>은 printf처럼 모양을 맞추지만 <b>화면에 찍지 않고 문자열로 돌려준다</b>(#38). 그래서 바로 <code>setText(tmp)</code> 할 수 있다.</p>
+</section>
+
+<section class="card" id="arr">
+<span class="num">05</span>
+<h2>배열: 1차원, 2차원</h2>
+<div class="grid2">
+<div class="box"><h4>1차원 (#51, #52)</h4>
+<pre><code>int a[] = new int[4];   // 원소 4개
+a[0] = 10;              // 첨자는 0부터
+a[3] = 40;              // 마지막은 4-1 = 3
+for (x = 0; x &lt; 10; x++)   // #52: 10개
+    s = s + a[x];</code></pre>
+<p><code>int a[]</code>와 <code>int[] a</code>는 같은 뜻. 크기가 n이면 첨자는 <b>0 ~ n-1</b>.</p></div>
+<div class="box"><h4>2차원 (#53: 2행 3열, 합 210)</h4>
+<pre><code>int a[][] = new int[2][3];
+for (t = 0; t &lt;= 1; t++)       // 바깥: 행 0~1
+    for (y = 0; y &lt; 3; y++)    // 안쪽: 열 0~2
+        s = s + a[t][y];</code></pre>
+<p>#54 평균: <code>w = s / 2.0;</code> (double). <code>s / 2</code>로 쓰면 정수 나눗셈이라 소수점이 버려진다.</p></div>
+</div>
+<div class="widget">
+<div class="widget-title">#53 이중 for문이 칸을 도는 순서 보기</div>
+<div class="agrid" id="agrid"></div>
+<div class="controls"><button class="primary" id="arStep">한 칸 진행</button><button id="arAll">끝까지</button><button id="arReset">처음부터</button></div>
+<div class="readout" id="arOut"></div>
+</div>
+</section>
+
+<section class="card" id="method">
+<span class="num">06</span>
+<h2>사용자 정의 메소드 (#55~#57)</h2>
+<div class="grid2">
+<div class="box"><h4>호출부 (onClick 안)</h4>
+<pre><code>Print_Java();     // #55 매개변수 없음
+abc(10);          // #56 값 1개 전달
+abc(10, 20);      // #57 값 2개 전달</code></pre></div>
+<div class="box"><h4>정의부 (onClick 밖, 클래스 안)</h4>
+<pre><code>private void abc(int i) {      // 10이 i로 들어옴
+    for (x = 1; x &lt;= i; x++)
+        y = y + x;                 // 1~10 합 = 55
+    b_T.setText("1~" + i + "까지의 합=" + y + "입니다");
+}</code></pre></div>
+</div>
+<p>호출할 때 넘긴 값(10, 20)이 정의부의 변수(i, j)에 <b>순서대로</b> 들어간다. 정의부 안에서 선언한 변수는 <b>그 메소드 안에서만</b> 쓸 수 있다(지역변수). #57 결과: <code>10+20은 30입니다.</code></p>
+</section>
+
+<section class="card" id="linear">
+<span class="num">07</span>
+<h2>리니어 레이아웃 화면 분할 (#41, #42 작년 기출)</h2>
+<div class="prof"><b class="who">교수님 방식</b>전체를 한 번에 생각하지 말고 <b>한 단계씩 나눈다.</b> 위아래로 나누면 감싸는 레이아웃이 <b>vertical</b>, 옆으로 나누면 <b>horizontal</b>.</div>
+<ul>
+<li>등분하려면 나뉘는 방향의 크기를 <code>match_parent</code>로, <code>layout_weight="1"</code>을 똑같이 준다.<br>위아래 등분 → <code>layout_height="match_parent"</code> / 좌우 등분 → <code>layout_width="match_parent"</code></li>
+<li>감싸는 레이아웃의 배경색은 안쪽 레이아웃에 덮여서 보이지 않는다(#42의 노랑).</li>
+<li>헷갈리면 배경색을 칠하고 그래픽 레이아웃 탭으로 확인. 태그 왼쪽 <code>-</code>로 접어 두면 덜 헷갈린다.</li>
+</ul>
+<div class="widget">
+<div class="widget-title">칸을 눌러 나누고, 만들어지는 XML 보기</div>
+<div class="controls">
+<button id="bV" class="primary">선택한 칸 위아래로 나누기 (vertical)</button>
+<button id="bH" class="primary">선택한 칸 좌우로 나누기 (horizontal)</button>
+<label>몇 개로 <select id="bN"><option>2</option><option>3</option></select></label>
+<button id="bUndo">한 단계 되돌리기</button>
+<button id="bReset">처음부터</button>
+<button id="b42">#42 정답 구조 보기</button>
+</div>
+<div class="builder">
+<div><div class="bscreen"><div class="ttl">박상훈#42-레이아웃 분할</div><div class="bnode" id="bRoot"></div></div>
+<div class="readout" id="bInfo"></div></div>
+<pre class="xml"><code id="bXml"></code></pre>
+</div>
+</div>
+</section>
+
+<section class="card" id="frame">
+<span class="num">08</span>
+<h2>프레임 레이아웃 <span class="star">★ 배점 최대</span> (#43~#45)</h2>
+<p>화면을 여러 장 <b>겹쳐 두고</b> 한 번에 한 장만 보이게 한다(책장처럼). 안의 화면은 리니어든 테이블이든 상관없다.</p>
+<table>
+<tr><th>어디서</th><th>무엇을</th><th>코드</th></tr>
+<tr><td>XML</td><td>바깥은 <code>FrameLayout</code> (<b>orientation 없음</b>), 안에 화면 LinearLayout 여러 개. <b>화면에도 id</b>.</td><td><code>android:id="@+id/view1"</code></td></tr>
+<tr><td>XML</td><td>처음 보일 화면만 visible, 나머지 invisible</td><td><code>android:visibility="visible"</code> / <code>"invisible"</code></td></tr>
+<tr><td>Java 선언</td><td>레이아웃은 <b>View</b>로 선언 (대문자 V)</td><td><code>View v1, v2, v3;</code></td></tr>
+<tr><td>Java 연결</td><td>View는 <b>형변환이 필요 없다</b> (findViewById가 원래 View를 돌려줌)</td><td><code>v1 = findViewById(R.id.view1);</code></td></tr>
+<tr><td>Java 바꾸기</td><td>보여줄 화면은 VISIBLE, 나머지는 INVISIBLE</td><td><code>v2.setVisibility(View.VISIBLE);</code></td></tr>
+</table>
+<div class="widget">
+<div class="widget-title">#44 화면 3개를 버튼으로 이동해 보기</div>
+<div class="controls">
+<label><input type="checkbox" id="frNoVis"> XML에서 visibility를 하나도 안 주기 (실수)</label>
+<label><input type="checkbox" id="frSpread"> 겹친 화면 펼쳐 보기</label>
+<button id="frReset">앱 다시 실행</button>
+</div>
+<div class="fsim">
+<div>
+<div class="stack" id="frStack">
+<div class="layer l1" id="L1" style="background:#FFC0CB"><h5>화면1</h5><button data-b="a">화면2로 가기</button></div>
+<div class="layer l2" id="L2" style="background:#90EE90"><h5>화면2</h5><button data-b="b">화면1로 가기</button><button data-b="c">화면3으로 가기</button></div>
+<div class="layer l3" id="L3" style="background:#ADD8E6"><h5>화면3</h5><button data-b="d">화면1로 가기</button></div>
+</div>
+<div class="readout vis" id="frVis"></div>
+</div>
+<div><div class="codeview" id="frCode"></div><div class="readout" id="frMsg"></div></div>
+</div>
+</div>
+<div class="warn"><b>자주 틀리는 것.</b> ① visibility를 안 주면 XML에서 <b>제일 마지막 화면이 맨 위</b>에 올라와 앞 화면을 덮는다. ② <code>View</code>에 <code>(View)</code> 캐스트를 붙일 필요 없다(붙여도 오류는 아님). ③ 화면을 바꿀 때 보여줄 화면 하나만 VISIBLE로 하고 <b>나머지는 모두 INVISIBLE</b>로. ④ case마다 <code>break</code>.</div>
+<p>#45는 같은 일을 버튼 2개로 하면서 <code>switch</code> 대신 <code>if (arg0.getId() == R.id.a_btn) { ... } else { ... }</code>로 구별한 버전입니다. 문장이 2개 이상이라 중괄호가 꼭 필요합니다.</p>
+</section>
+
+<section class="card" id="table">
+<span class="num">09</span>
+<h2>테이블 레이아웃 (#46, #47)</h2>
+<ul>
+<li>바깥 테두리는 <b>리니어 레이아웃</b>. 테이블은 누군가가 감싸고 있어야 한다.</li>
+<li><code>TableLayout</code> 안에 행마다 <code>TableRow</code>. <b>TableRow에는 속성을 아무것도 안 준다.</b></li>
+<li>표 안의 위젯은 width·height 모두 <code>wrap_content</code>.</li>
+<li><code>stretchColumns="*"</code>(TableLayout 속성): 모든 열을 같은 폭으로 늘려 화면을 채운다.</li>
+<li><code>layout_span="2"</code>: 이 칸이 2칸을 차지. <code>layout_column="1"</code>: 이 칸을 1번 열에 놓는다(<b>0부터 셈</b>). 둘 다 <b>자동완성에 안 나와서 외워서 친다</b>.</li>
+<li><code>gravity="center"</code>: 글자를 자기 칸 가운데로. <code>layout_gravity</code>가 아니다.</li>
+</ul>
+<div class="widget">
+<div class="widget-title">#47 (3행 4열) 속성을 하나씩 꺼 보기</div>
+<div class="controls">
+<label><input type="checkbox" class="tb" id="tbStretch" checked> stretchColumns="*"</label>
+<label><input type="checkbox" class="tb" id="tbSpan2" checked> "2"에 layout_span="2"</label>
+<label><input type="checkbox" class="tb" id="tbCol" checked> "4"에 layout_column="1"</label>
+<label><input type="checkbox" class="tb" id="tbSpan4" checked> "7"에 layout_span="4"</label>
+<label><input type="checkbox" class="tb" id="tbGrav" checked> gravity="center"</label>
+</div>
+<div id="tbOut"></div>
+<div class="readout" id="tbMsg"></div>
+</div>
+</section>
+
+<section class="card" id="memo">
+<span class="num">10</span>
+<h2>외울 코드 5개</h2>
+<p>교수님 말씀대로 3~5개만 손에 익히면 나머지는 변형입니다. 파일 이름·패키지는 수업 방식(<code>PSH번호</code>, <code>com.knu.psh번호</code>, layout <code>main</code>) 그대로입니다.</p>
+<details open><summary>① 입력 → 버튼 → 출력 + if~else (#37). 모든 문제의 뼈대</summary>
+<script type="text/plain" class="code">&lt;LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:orientation="vertical" >
+    &lt;TextView
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="당신의 점수를 입력하세요" />
+    &lt;EditText
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/a_edt" />
+    &lt;Button
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:text="확인"
+        android:id="@+id/b_btn" />
+    &lt;TextView
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:id="@+id/c_txt" />
+&lt;/LinearLayout></script>
+<script type="text/plain" class="code">package com.knu.psh37;
+
+import android.os.Bundle;
+import android.app.Activity;
+import android.view.View;
+import android.view.View.OnClickListener;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+
+public class PSH37 extends Activity implements OnClickListener {
+    EditText a_E;
+    Button b_B;
+    TextView c_T;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.main);
+        a_E = (EditText) findViewById(R.id.a_edt);
+        b_B = (Button) findViewById(R.id.b_btn);
+        c_T = (TextView) findViewById(R.id.c_txt);
+        b_B.setOnClickListener(this);
+    }
+
+    public void onClick(View arg0) {
+        String temp = "";
+        int x = 0;
+        temp = a_E.getText().toString();
+        x = Integer.parseInt(temp);
+        if (x >= 60)
+            temp = "합격";
+        else
+            temp = "불합격";
+        c_T.setText("당신의 점수는 " + x + "점이고 " + temp + "입니다.");
+    }
+}</script>
+</details>
+<details><summary>② 버튼 여러 개 + switch(getId) (#40 더하기·빼기, #35는 버튼 4개)</summary>
+<script type="text/plain" class="code">public void onClick(View arg0) {
+    String temp = "";
+    int x, y;
+    int z = 0;
+    temp = a_E.getText().toString();
+    x = Integer.parseInt(temp);
+    temp = b_E.getText().toString();
+    y = Integer.parseInt(temp);
+    switch (arg0.getId()) {
+    case R.id.c_btn:
+        z = x + y;
+        break;
+    case R.id.d_btn:
+        z = x - y;
+        break;
+    }
+    temp = String.valueOf(z);
+    e_T.setText("계산된 결과는 " + temp + "입니다.");
+}</script>
+<p>onCreate에서 <b>버튼마다</b> <code>setOnClickListener(this)</code>를 해야 한다(#35는 4줄).</p>
+</details>
+<details><summary>③ 반복문 (#48 for, #49 while)</summary>
+<p>위 04 반복문 상자의 코드 그대로. 버튼 1개 + 출력 TextView만 있고 EditText가 없다.</p>
+</details>
+<details><summary>④ 배열 (#52 1차원 + for, #53 2차원 + 이중 for)</summary>
+<p>위 05 배열 상자의 코드 그대로. 결과 숫자는 <code>String.valueOf()</code>로 바꿔서 출력.</p>
+</details>
+<details><summary>⑤ 프레임 레이아웃 화면 이동 (#44)</summary>
+<script type="text/plain" class="code">&lt;FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent" >
+    &lt;LinearLayout
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:background="#FFC0CB"
+        android:orientation="vertical"
+        android:visibility="visible"
+        android:id="@+id/view1" >
+        &lt;TextView
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:text="화면1" />
+        &lt;Button
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:text="화면2로 가기"
+            android:id="@+id/a_btn" />
+    &lt;/LinearLayout>
+    &lt;LinearLayout
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:background="#90EE90"
+        android:orientation="vertical"
+        android:visibility="invisible"
+        android:id="@+id/view2" >
+        &lt;TextView
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:text="화면2" />
+        &lt;Button
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:text="화면1로 가기"
+            android:id="@+id/b_btn" />
+        &lt;Button
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:text="화면3으로 가기"
+            android:id="@+id/c_btn" />
+    &lt;/LinearLayout>
+    &lt;LinearLayout
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:background="#ADD8E6"
+        android:orientation="vertical"
+        android:visibility="invisible"
+        android:id="@+id/view3" >
+        &lt;TextView
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:text="화면3" />
+        &lt;Button
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:text="화면1로 가기"
+            android:id="@+id/d_btn" />
+    &lt;/LinearLayout>
+&lt;/FrameLayout></script>
+<script type="text/plain" class="code">public class PSH44 extends Activity implements OnClickListener {
+    Button a_B, b_B, c_B, d_B;
+    View v1, v2, v3;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.main);
+        a_B = (Button) findViewById(R.id.a_btn);
+        b_B = (Button) findViewById(R.id.b_btn);
+        c_B = (Button) findViewById(R.id.c_btn);
+        d_B = (Button) findViewById(R.id.d_btn);
+        v1 = findViewById(R.id.view1);
+        v2 = findViewById(R.id.view2);
+        v3 = findViewById(R.id.view3);
+        a_B.setOnClickListener(this);
+        b_B.setOnClickListener(this);
+        c_B.setOnClickListener(this);
+        d_B.setOnClickListener(this);
+    }
+
+    public void onClick(View arg0) {
+        switch (arg0.getId()) {
+        case R.id.a_btn:
+            v2.setVisibility(View.VISIBLE);
+            v1.setVisibility(View.INVISIBLE);
+            v3.setVisibility(View.INVISIBLE);
+            break;
+        case R.id.b_btn:
+        case R.id.d_btn:
+            v1.setVisibility(View.VISIBLE);
+            v2.setVisibility(View.INVISIBLE);
+            v3.setVisibility(View.INVISIBLE);
+            break;
+        case R.id.c_btn:
+            v3.setVisibility(View.VISIBLE);
+            v1.setVisibility(View.INVISIBLE);
+            v2.setVisibility(View.INVISIBLE);
+            break;
+        }
+    }
+}</script>
+<p>수업 코드(#44)는 <code>b_btn</code>과 <code>d_btn</code>을 case 2개로 따로 썼습니다. 둘 다 "화면1로 가기"라서 위처럼 case를 붙여 써도 결과가 같습니다. 시험에서는 수업 방식(따로)이 더 안전합니다.</p>
+</details>
+</section>
+
+<section class="card" id="mistake">
+<span class="num">11</span>
+<h2>실수 모음 (수업 중 나온 것)</h2>
+<table>
+<tr><th>증상</th><th>원인</th><th>고치기</th></tr>
+<tr><td>버튼 누르면 앱이 멈춤</td><td><code>setText(숫자)</code></td><td><code>String.valueOf()</code> 또는 문자열과 붙이기</td></tr>
+<tr><td>버튼 누르면 앱이 멈춤</td><td>EditText를 비우고 누름 / 글자 입력 → <code>parseInt</code> 실패</td><td>숫자를 넣고 누르기</td></tr>
+<tr><td><code>R.id.a_edt</code> 빨간 줄</td><td>XML 저장 안 함, id 오타</td><td>XML에서 Ctrl+S</td></tr>
+<tr><td><code>findViewById</code> 줄 빨간 줄</td><td>형변환 연산자 없음</td><td>풍선도움말 1번: <code>(EditText)</code> 추가</td></tr>
+<tr><td>객체변수 import 오류</td><td>풍선도움말에서 "클래스 창출"을 고름</td><td><code>android.widget.Button</code>처럼 위젯 쪽 import</td></tr>
+<tr><td>switch에서 항상 마지막 결과</td><td><code>break</code> 빠짐</td><td>case마다 break</td></tr>
+<tr><td>case 줄 오류</td><td><code>case 1;</code></td><td><code>case 1:</code> 콜론</td></tr>
+<tr><td>if가 항상 실행됨</td><td><code>if (x &gt;= 60);</code> 세미콜론</td><td>if 괄호 뒤 세미콜론 삭제</td></tr>
+<tr><td>짝수합이 0</td><td>while 전에 x를 다시 초기화 안 함</td><td><code>x = 0;</code></td></tr>
+<tr><td>프레임에서 엉뚱한 화면이 먼저 보임</td><td>visibility 속성 안 줌</td><td>첫 화면 visible, 나머지 invisible</td></tr>
+<tr><td>평균 소수점이 사라짐</td><td><code>s / 2</code> 정수 나눗셈</td><td><code>s / 2.0</code>, 변수는 double</td></tr>
+<tr><td>대소문자 오류</td><td><code>Edittext</code>, <code>textview</code>, <code>View.visible</code></td><td><code>EditText</code>, <code>TextView</code>, <code>View.VISIBLE</code>. Ctrl+Space로 고르기</td></tr>
+</table>
+</section>
+
+<section class="card" id="quiz">
+<span class="num">12</span>
+<h2>셀프 퀴즈</h2>
+<details><summary>1. EditText에 "79"를 넣었다. 바로 60과 비교할 수 없는 이유와 해결 코드는?</summary><p>EditText 값은 문자열이라 크기 비교가 안 된다. <code>x = Integer.parseInt(temp);</code>로 정수로 바꾼 뒤 <code>if (x &gt;= 60)</code>.</p></details>
+<details><summary>2. switch 괄호 안에 들어갈 수 있는 것은? 버튼을 구별할 때는?</summary><p>조건식이 아니라 정수값. 버튼 구별은 <code>switch (arg0.getId())</code>, case에는 <code>R.id.버튼id</code>.</p></details>
+<details><summary>3. #39에서 break를 모두 빼고 1을 넣으면 출력은?</summary><p>"입력 오류". case 1부터 default까지 미끄러지며 마지막 대입이 남는다.</p></details>
+<details><summary>4. 1부터 100까지 홀수합과 짝수합은?</summary><p>홀수합 2500, 짝수합 2550 (전체 5050).</p></details>
+<details><summary>5. <code>int a[] = new int[10];</code>에서 마지막 원소의 첨자는?</summary><p>9 (0부터 n-1).</p></details>
+<details><summary>6. 2행 3열 배열을 이중 for로 돌 때 바깥 for와 안쪽 for는 각각 무엇을 도나?</summary><p>바깥 = 행(t: 0~1), 안쪽 = 열(y: 0~2). a[0][0], a[0][1], a[0][2], a[1][0] … 순서.</p></details>
+<details><summary>7. 프레임 레이아웃의 화면을 Java에서 선언할 때 자료형과 연결 코드는?</summary><p><code>View v1;</code> / <code>v1 = findViewById(R.id.view1);</code> (형변환 필요 없음)</p></details>
+<details><summary>8. 프레임 레이아웃에 orientation을 주나?</summary><p>안 준다. 화면을 겹칠 뿐이라 방향이 없다. 안쪽 화면(LinearLayout)에는 위젯 배치용 orientation을 준다.</p></details>
+<details><summary>9. 화면을 위아래로 3등분하려면 바깥 레이아웃과 안쪽 레이아웃에 무엇을 주나?</summary><p>바깥: <code>orientation="vertical"</code>. 안쪽 3개: <code>layout_height="match_parent"</code> + <code>layout_weight="1"</code>.</p></details>
+<details><summary>10. 테이블에서 두 번째 칸부터 놓고 싶다. 속성은?</summary><p><code>android:layout_column="1"</code> (0부터 세므로 두 번째 칸은 1).</p></details>
+<details><summary>11. #56 <code>abc(10)</code>을 호출하면 화면에 나오는 글은?</summary><p>"1~10까지의 합=55입니다"</p></details>
+</section>
+<footer>자료: Android2025\(학번)_PSH31-57.zip (수업 예제), Class_study\mobile_programing 강의 녹취 (11/9, 11/16) · 1~28번(중간 범위)은 Class_study\모바일프로그래밍_정리.html</footer>
+</main>
+
+<script>
+window.addEventListener('error', function (e) {
+  var b = document.getElementById('jserr');
+  b.hidden = false;
+  b.textContent += 'JS 오류: ' + e.message + ' (' + e.lineno + ') ';
+});
+
+document.querySelectorAll('script.code').forEach(function (s) {
+  var pre = document.createElement('pre');
+  var code = document.createElement('code');
+  code.textContent = s.textContent.replace(/^\n/, '').replace(/&lt;/g, '<');
+  pre.appendChild(code);
+  s.parentNode.replaceChild(pre, s);
+});
+
+function $(id) { return document.getElementById(id); }
+function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+
+/* ---------- 01 chain ---------- */
+(function () {
+  var scen = {
+    '37': { bar: 'PSH37', t1: '박상훈#37-if~else문 합격여부', t2: '당신의 점수를 입력하세요', v: '79',
+      calc: function (x) { return x >= 60 ? '합격' : '불합격'; },
+      calcTxt: 'if (x >= 60) temp = "합격"; else temp = "불합격";',
+      out: function (x, r) { return '당신의 점수는 ' + x + '점이고 ' + r + '입니다.'; },
+      outTxt: 'c_T.setText("당신의 점수는 " + x + "점이고 " + temp + "입니다.");', bad: 'c_T.setText(x);' },
+    '36': { bar: 'PSH36', t1: '박상훈#36-if문1 홀짝수구별', t2: '정수값을 입력하세요', v: '123',
+      calc: function (x) { return ((x % 2) + 2) % 2 === 1 ? '홀수' : '짝수'; },
+      calcTxt: 'if (x % 2 == 1) temp = "홀수"; if (x % 2 == 0) temp = "짝수";',
+      out: function (x, r) { return x + r; }, outTxt: 'c_T.setText(x + temp);', bad: 'c_T.setText(x);' },
+    '33': { bar: 'PSH33', t1: '박상훈#33-버튼사용법3', t2: '정수를 입력하세요', v: '5',
+      calc: function (x) { return x + 10; }, calcTxt: 'd = d + 10;',
+      out: function (x, r) { return String(r); }, outTxt: 'temp = String.valueOf(d); c_T.setText(temp);', bad: 'c_T.setText(d);' }
+  };
+  function load() {
+    var s = scen[$('chScen').value];
+    $('chBar').textContent = s.bar; $('chT1').textContent = s.t1; $('chT2').textContent = s.t2;
+    $('chIn').value = s.v; $('chOut').textContent = ''; clearErr(); draw(null);
+  }
+  function clearErr() { var e = $('chScr').querySelector('.err'); if (e) e.remove(); }
+  function showErr(name, why) {
+    clearErr();
+    var d = document.createElement('div'); d.className = 'err';
+    d.innerHTML = '<div><b>Unfortunately, ' + name + ' has stopped.</b><br><br>' + why + '</div>';
+    d.addEventListener('click', function () { d.remove(); });
+    $('chScr').appendChild(d);
+  }
+  function draw(state) {
+    var s = scen[$('chScen').value], p = $('chParse').checked, v = $('chValue').checked;
+    var rows = [
+      ['①', 'temp = a_E.getText().toString();', state ? '"' + state.raw + '"' : '', 's', true],
+      ['②', 'x = Integer.parseInt(temp);', state && state.x !== undefined ? state.x : '', 'i', p],
+      ['③', s.calcTxt, state && state.r !== undefined ? state.r : '', typeof (state && state.r) === 'number' ? 'i' : 's', true],
+      ['④', v ? s.outTxt : s.bad + '   ← 숫자를 그대로', state && state.out !== undefined ? '"' + state.out + '"' : '', 's', true]
+    ];
+    $('chSteps').innerHTML = rows.map(function (r, i) {
+      var bad = state && state.badAt === i;
+      return '<div class="st' + (r[4] ? '' : ' off') + (bad ? ' bad' : '') + '"><b class="n">' + r[0] + '</b><code>' + esc(r[1]) + '</code>' +
+        (r[2] !== '' ? '<span class="tag ' + r[3] + '">' + esc(r[2]) + (r[3] === 's' ? ' 문자열' : ' 정수') + '</span>' : '<span></span>') + '</div>';
+    }).join('');
+  }
+  function run() {
+    var s = scen[$('chScen').value], raw = $('chIn').value, st = { raw: raw };
+    clearErr(); $('chOut').textContent = '';
+    if (!$('chParse').checked) {
+      st.badAt = 1; draw(st);
+      $('chMsg').innerHTML = '<b>컴파일 오류(빨간 줄).</b> 문자열 temp로는 <code>x &gt;= 60</code>, <code>%</code>, <code>+ 10</code> 같은 숫자 계산을 할 수 없다. ② <code>Integer.parseInt()</code>가 꼭 필요하다.';
+      return;
+    }
+    if (!/^\s*-?\d+\s*$/.test(raw)) {
+      st.badAt = 1; draw(st);
+      showErr(s.bar, 'NumberFormatException: "' + esc(raw) + '"는 정수가 아니라서 parseInt가 실패');
+      $('chMsg').innerHTML = '<b>실행 오류.</b> 빈칸이나 글자는 <code>parseInt</code>가 숫자로 못 바꾼다. 시험에서는 숫자를 넣고 실행하면 된다.';
+      return;
+    }
+    st.x = parseInt(raw, 10); st.r = s.calc(st.x);
+    if (!$('chValue').checked) {
+      st.badAt = 3; draw(st);
+      showErr(s.bar, 'setText(int)를 "리소스 번호"로 착각 → Resources$NotFoundException');
+      $('chMsg').innerHTML = '<b>실행 오류.</b> 빨간 줄 없이 실행은 되지만 버튼을 누르는 순간 멈춘다. TextView는 문자열만 받는다.';
+      return;
+    }
+    st.out = s.out(st.x, st.r); draw(st);
+    $('chOut').textContent = st.out;
+    $('chMsg').innerHTML = '<b>정상.</b> 문자열 → (parseInt) 정수 → 계산 → (valueOf / 문자열 붙이기) 문자열 → setText.';
+  }
+  $('chScen').addEventListener('change', load);
+  $('chParse').addEventListener('change', function () { draw(null); $('chMsg').textContent = '버튼(확인)을 눌러 보세요.'; clearErr(); });
+  $('chValue').addEventListener('change', function () { draw(null); $('chMsg').textContent = '버튼(확인)을 눌러 보세요.'; clearErr(); });
+  $('chBtn').addEventListener('click', run);
+  load(); run();
+})();
+
+/* ---------- 02 widget pick ---------- */
+(function () {
+  var qs = [
+    ['점수를 입력받아 60점 이상이면 합격, 아니면 불합격을 출력 (#37)', 1, 1, 1],
+    ['정수 2개를 입력받아 +, -, ×, ÷ 버튼 중 누른 것으로 계산해 출력 (#35)', 2, 4, 1],
+    ['버튼을 누르면 1부터 100까지의 합을 출력 (#48)', 0, 1, 1],
+    ['버튼을 누르면 1~100의 홀수합과 짝수합을 각각 다른 줄(TextView)에 출력 (#49)', 0, 1, 2],
+    ['정수 2개를 입력받아 큰 수와 작은 수를 구별해 출력 (#38)', 2, 1, 1]
+  ];
+  $('pickList').innerHTML = qs.map(function (q, i) {
+    return '<div class="qrow"><div>' + (i + 1) + '. ' + q[0] + '</div><div class="ins">' +
+      'EditText <input type="number" min="0" id="pe' + i + '"> Button <input type="number" min="0" id="pb' + i + '"> 출력 TextView <input type="number" min="0" id="pt' + i + '"> <span id="pr' + i + '"></span></div></div>';
+  }).join('');
+  $('pickCheck').addEventListener('click', function () {
+    var ok = 0;
+    qs.forEach(function (q, i) {
+      var a = [$('pe' + i).value, $('pb' + i).value, $('pt' + i).value].map(Number);
+      var good = a[0] === q[1] && a[1] === q[2] && a[2] === q[3];
+      if (good) ok++;
+      $('pr' + i).innerHTML = good ? '<span class="res-ok">맞음</span>' : '<span class="res-no">정답 ' + q[1] + ' / ' + q[2] + ' / ' + q[3] + '</span>';
+    });
+    $('pickScore').textContent = ok + ' / ' + qs.length + ' 맞음';
+  });
+})();
+
+/* ---------- 03 switch ---------- */
+(function () {
+  var cases = [['case 1:', '입금'], ['case 2:', '출금'], ['case 3:', '이체'], ['case 4:', '현금서비스']];
+  function run() {
+    var x = parseInt($('swX').value, 10), br = [].map.call(document.querySelectorAll('.swB'), function (c) { return c.checked; });
+    var start = (x >= 1 && x <= 4) ? x - 1 : 4, lines = [], temp = '', trace = [], running = false, stopped = false;
+    lines.push({ t: 'switch (x) {', on: true });
+    for (var i = 0; i < 4; i++) {
+      if (i === start) running = true;
+      var on = running && !stopped;
+      lines.push({ t: cases[i][0], on: on });
+      lines.push({ t: '    temp = "' + cases[i][1] + '";', on: on });
+      if (on) { temp = cases[i][1]; trace.push(cases[i][1]); }
+      if (br[i]) { lines.push({ t: '    break;', on: on }); if (on) stopped = true; }
+    }
+    if (start === 4) running = true;
+    var onD = running && !stopped;
+    lines.push({ t: 'default:', on: onD });
+    lines.push({ t: '    temp = "입력 오류";', on: onD });
+    if (onD) { temp = '입력 오류'; trace.push('입력 오류'); }
+    lines.push({ t: '}', on: true });
+    lines.push({ t: 'c_T.setText(temp);', on: true });
+    $('swCode').innerHTML = lines.map(function (l) { return '<div class="' + (l.on ? 'on' : 'skip') + '">' + esc(l.t) + '</div>'; }).join('');
+    $('swOut').innerHTML = '대입된 순서: ' + trace.map(function (t) { return '"' + t + '"'; }).join(' → ') +
+      '<br>화면 출력: <span class="big">' + esc(temp) + '</span>' +
+      (trace.length > 1 ? '<br><b>break가 없어서 아래 case로 미끄러졌다.</b> 마지막에 대입된 값만 남는다.' : '');
+  }
+  $('swX').addEventListener('input', run);
+  document.querySelectorAll('.swB').forEach(function (c) { c.addEventListener('change', run); });
+  run();
+})();
+
+/* ---------- 04 loop ---------- */
+(function () {
+  function sim(kind) {
+    var s, e, d, x, y = 0, rows = [], note = '', code;
+    if (kind === '48') { s = 1; e = 100; d = 1; code = 'for (x = 1; x <= 100; x++) y = y + x;'; }
+    else if (kind === '49o') { s = 1; e = 100; d = 2; code = 'x = 1; while (x <= 100) { y = y + x; x = x + 2; }'; }
+    else if (kind === '49e') {
+      d = 2; e = 100;
+      if ($('lpReset').checked) { s = 0; code = 'x = 0; while (x < 101) { z = z + x; x = x + 2; }'; }
+      else { s = 101; code = '(x = 0; 없음) while (x < 101) { z = z + x; x = x + 2; }'; note = '홀수합 반복이 끝나면 x는 <b>101</b>. 다시 0으로 안 넣으면 조건 <code>101 &lt; 101</code>이 처음부터 거짓이라 한 번도 안 돌고 <b>짝수합이 0</b>이 된다 (논리 오류).'; }
+    } else { s = Number($('lpS').value); e = Number($('lpE').value); d = Math.max(1, Number($('lpD').value) || 1); code = 'for (x = ' + s + '; x <= ' + e + '; x = x + ' + d + ') y = y + x;'; }
+    x = s; var n = 0;
+    while (x <= e && n < 100000) { y += x; n++; rows.push([n, x, y]); x += d; }
+    var show = rows.length <= 8 ? rows : rows.slice(0, 5).concat([['…', '…', '…']]).concat(rows.slice(-2));
+    var acc = kind === '49e' ? 'z' : 'y';
+    $('lpTable').innerHTML = '<table class="ltab"><tr><th>회차</th><th>x</th><th>' + acc + ' = ' + acc + ' + x</th></tr>' +
+      (show.length ? show.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') : '<tr><td colspan="3">한 번도 안 돎</td></tr>') + '</table>';
+    $('lpOut').innerHTML = '<code>' + esc(code) + '</code><br>반복 ' + n + '번, 끝난 뒤 x = ' + x + '<br>결과 ' + acc + ' = <span class="big">' + y + '</span>' + (note ? '<br>' + note : '');
+  }
+  function upd() {
+    var k = $('lpScen').value;
+    $('lpCustom').style.display = k === 'c' ? '' : 'none';
+    $('lpResetL').style.display = k === '49e' ? '' : 'none';
+    sim(k);
+  }
+  ['lpScen', 'lpReset', 'lpS', 'lpE', 'lpD'].forEach(function (id) { $(id).addEventListener('input', upd); $(id).addEventListener('change', upd); });
+  upd();
+})();
+
+/* ---------- 05 array ---------- */
+(function () {
+  var vals = [[10, 20, 30], [40, 50, 60]], k = 0, s = 0;
+  function build() {
+    var h = '<div class="h"></div><div class="h">y=0</div><div class="h">y=1</div><div class="h">y=2</div>';
+    for (var t = 0; t < 2; t++) {
+      h += '<div class="h">t=' + t + '</div>';
+      for (var y = 0; y < 3; y++) h += '<div class="cell" id="c' + t + y + '">a[' + t + '][' + y + ']<br><input type="number" data-t="' + t + '" data-y="' + y + '" value="' + vals[t][y] + '"></div>';
+    }
+    $('agrid').innerHTML = h;
+    $('agrid').querySelectorAll('input').forEach(function (i) {
+      i.addEventListener('input', function () { vals[i.dataset.t][i.dataset.y] = Number(i.value) || 0; reset(); });
+    });
+  }
+  function paint() {
+    for (var i = 0; i < 6; i++) {
+      $('c' + Math.floor(i / 3) + (i % 3)).className = 'cell' + (i === k - 1 ? ' now' : i < k - 1 ? ' done' : '');
+    }
+  }
+  function step() {
+    if (k >= 6) return;
+    var t = Math.floor(k / 3), y = k % 3; s += vals[t][y]; k++;
+    paint();
+    $('arOut').innerHTML = '바깥 for t = ' + t + ', 안쪽 for y = ' + y + ' → <code>s = s + a[' + t + '][' + y + ']</code> = <b>' + s + '</b>' +
+      (k === 6 ? '<br>끝. 합 <span class="big">' + s + '</span>, 평균 s / 6.0 = ' + (s / 6).toFixed(1) + ' (2.0이 아니라 원소 수로 나눔. #54는 원소가 2개라 2.0)' : '');
+  }
+  function reset() { k = 0; s = 0; paint(); $('arOut').textContent = '"한 칸 진행"을 누르면 이중 for문이 도는 순서대로 칸이 켜집니다.'; }
+  $('arStep').addEventListener('click', step);
+  $('arAll').addEventListener('click', function () { while (k < 6) step(); });
+  $('arReset').addEventListener('click', reset);
+  build(); reset();
+})();
+
+/* ---------- 07 linear builder ---------- */
+(function () {
+  var palette = ['#FFFF00', '#FF0000', '#0000FF', '#00FF00', '#FF99CC', '#C0C0C0', '#FFA500', '#87CEEB', '#90EE90', '#DDA0DD', '#F0E68C', '#40E0D0'];
+  var names = { '#FFFF00': '노랑', '#FF0000': '빨강', '#0000FF': '파랑', '#00FF00': '초록', '#FF99CC': '핑크', '#C0C0C0': '회색', '#FFA500': '주황', '#87CEEB': '하늘', '#90EE90': '연두', '#DDA0DD': '보라', '#F0E68C': '카키', '#40E0D0': '청록' };
+  var root, sel, hist = [], ci = 0;
+  function leaf() { var c = palette[ci % palette.length]; ci++; return { color: c, dir: null, kids: [] }; }
+  function clone(n) { return JSON.parse(JSON.stringify(n)); }
+  function reset() { ci = 0; root = { color: '#FFFFFF', dir: null, kids: [], root: true }; sel = root; hist = []; draw(); }
+  function pathOf(n, target, p) { if (n === target) return p; for (var i = 0; i < n.kids.length; i++) { var r = pathOf(n.kids[i], target, p.concat(i)); if (r) return r; } return null; }
+  function byPath(p) { var n = root; p.forEach(function (i) { n = n.kids[i]; }); return n; }
+  function split(dir) {
+    if (!sel || sel.dir) return;
+    hist.push({ root: clone(root), path: pathOf(root, sel, []), ci: ci });
+    var k = Number($('bN').value); sel.dir = dir;
+    for (var i = 0; i < k; i++) sel.kids.push(leaf());
+    sel = sel.kids[0]; draw();
+  }
+  function undo() { var h = hist.pop(); if (!h) return; root = h.root; ci = h.ci; sel = byPath(h.path); sel.dir = null; sel.kids = []; draw(); }
+  function render(n, el) {
+    if (!n.dir) {
+      var d = document.createElement('div'); d.className = 'bleaf' + (n === sel ? ' sel' : '');
+      d.style.background = n.color; d.textContent = n.root ? '눌러서 선택' : (names[n.color] || n.color);
+      d.addEventListener('click', function (e) { e.stopPropagation(); sel = n; draw(); });
+      el.appendChild(d); return;
+    }
+    var box = document.createElement('div'); box.className = 'bnode';
+    box.style.flexDirection = n.dir === 'v' ? 'column' : 'row'; box.style.background = n.color;
+    n.kids.forEach(function (k) { render(k, box); });
+    el.appendChild(box);
+  }
+  function xml(n, pdir, ind) {
+    var I = '    '.repeat(ind), w = pdir === 'h' ? 'match_parent' : 'fill_parent';
+    var s = I + '<LinearLayout\n' + I + '    android:layout_width="' + w + '"\n' + I + '    android:layout_height="match_parent"\n' + I + '    android:layout_weight="1"\n';
+    if (n.dir) s += I + '    android:orientation="' + (n.dir === 'v' ? 'vertical' : 'horizontal') + '"\n';
+    s += I + '    android:background="' + n.color + '" >\n';
+    n.kids.forEach(function (k) { s += xml(k, n.dir, ind + 1); });
+    return s + I + '</LinearLayout>\n';
+  }
+  function outline(n, ind) {
+    var s = '  '.repeat(ind) + (ind ? '└ ' : '') + (n.root ? '리니어레이아웃1 (vertical, 제목 TextView 아래)' : (names[n.color] || n.color)) + (n.dir ? ' [' + (n.dir === 'v' ? 'vertical' : 'horizontal') + ']' : '') + '\n';
+    n.kids.forEach(function (k) { s += outline(k, ind + 1); }); return s;
+  }
+  function draw() {
+    var r = $('bRoot'); r.innerHTML = ''; render(root, r);
+    var s = '<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"\n    android:layout_width="fill_parent"\n    android:layout_height="fill_parent"\n    android:orientation="vertical" >\n    <TextView\n        android:layout_width="fill_parent"\n        android:layout_height="wrap_content"\n        android:text="박상훈#42-레이아웃 분할" />\n';
+    if (root.dir === 'v') root.kids.forEach(function (k) { s += xml(k, 'v', 1); });
+    else if (root.dir === 'h') s += xml({ color: '#FFFFFF', dir: 'h', kids: root.kids }, 'v', 1);
+    s += '</LinearLayout>';
+    $('bXml').textContent = s;
+    $('bInfo').innerHTML = '<pre style="margin:6px 0;font-size:13px">' + esc(outline(root, 0)) + '</pre>' +
+      (sel && sel.dir === null ? '선택: <b>' + (sel.root ? '전체 화면' : (names[sel.color] || sel.color)) + '</b>. 위 버튼으로 나누세요.' : '나눌 칸(색)을 눌러 선택하세요.') +
+      (root.dir === 'h' ? '<br>전체를 처음부터 좌우로 나누면, 제목 TextView 아래에 horizontal 레이아웃 하나를 먼저 두고 그 안을 나눈다.' : '');
+    $('bUndo').disabled = !hist.length;
+  }
+  function ans42() {
+    reset(); root.dir = 'v';
+    root.kids = [{ color: '#FFFF00', dir: 'h', kids: [{ color: '#FF0000', dir: null, kids: [] }, { color: '#0000FF', dir: 'v', kids: [{ color: '#00FF00', dir: null, kids: [] }, { color: '#FF99CC', dir: null, kids: [] }] }] }, { color: '#C0C0C0', dir: null, kids: [] }];
+    ci = 6; sel = null; draw();
+  }
+  $('bV').addEventListener('click', function () { split('v'); });
+  $('bH').addEventListener('click', function () { split('h'); });
+  $('bUndo').addEventListener('click', undo);
+  $('bReset').addEventListener('click', reset);
+  $('b42').addEventListener('click', ans42);
+  reset();
+})();
+
+/* ---------- 08 frame ---------- */
+(function () {
+  var vis, cur = null;
+  var code = [
+    'public void onClick(View arg0) {',
+    '    switch (arg0.getId()) {',
+    '    case R.id.a_btn:',
+    '        v2.setVisibility(View.VISIBLE);',
+    '        v1.setVisibility(View.INVISIBLE);',
+    '        v3.setVisibility(View.INVISIBLE);',
+    '        break;',
+    '    case R.id.b_btn:',
+    '        v1.setVisibility(View.VISIBLE);',
+    '        v2.setVisibility(View.INVISIBLE);',
+    '        v3.setVisibility(View.INVISIBLE);',
+    '        break;',
+    '    case R.id.c_btn:',
+    '        v3.setVisibility(View.VISIBLE);',
+    '        v1.setVisibility(View.INVISIBLE);',
+    '        v2.setVisibility(View.INVISIBLE);',
+    '        break;',
+    '    case R.id.d_btn:',
+    '        v1.setVisibility(View.VISIBLE);',
+    '        v2.setVisibility(View.INVISIBLE);',
+    '        v3.setVisibility(View.INVISIBLE);',
+    '        break;',
+    '    }',
+    '}'];
+  var range = { a: [2, 6], b: [7, 11], c: [12, 16], d: [17, 21] };
+  var target = { a: [0, 1, 0], b: [1, 0, 0], c: [0, 0, 1], d: [1, 0, 0] };
+  function paint() {
+    [1, 2, 3].forEach(function (i) { $('L' + i).classList.toggle('hide', !vis[i - 1]); });
+    var top = vis[2] ? 3 : vis[1] ? 2 : vis[0] ? 1 : 0;
+    [1, 2, 3].forEach(function (i) { $('L' + i).querySelectorAll('button').forEach(function (b) { b.disabled = i !== top; }); });
+    $('frVis').innerHTML = ['v1', 'v2', 'v3'].map(function (n, i) { return n + ': <span class="' + (vis[i] ? 'on">VISIBLE' : 'offv">INVISIBLE') + '</span>'; }).join('<br>') +
+      '<br>지금 화면에 보이는 것: <b>' + (top ? '화면' + top : '없음') + '</b>';
+    $('frCode').innerHTML = code.map(function (t, i) {
+      var on = cur && i >= range[cur][0] && i <= range[cur][1];
+      return '<div class="' + (on ? 'on' : '') + '">' + esc(t) + '</div>';
+    }).join('');
+  }
+  function start() {
+    cur = null;
+    vis = $('frNoVis').checked ? [1, 1, 1] : [1, 0, 0];
+    $('frMsg').innerHTML = $('frNoVis').checked
+      ? '<b>실수 재현.</b> visibility를 안 주면 셋 다 보이는 상태라 XML에서 <b>마지막에 쓴 화면3이 맨 위</b>에 올라와 화면1·2를 덮는다. 앱이 화면3부터 시작한다.'
+      : '앱 시작: 화면1만 visible. 화면 안의 버튼을 눌러 보세요.';
+    paint();
+  }
+  document.querySelectorAll('#frStack button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      cur = b.dataset.b; vis = target[cur].slice();
+      $('frMsg').innerHTML = '<code>R.id.' + cur + '_btn</code>이 눌림 → 왼쪽 노란 줄이 실행됨. 보여줄 화면 하나만 VISIBLE, 나머지는 INVISIBLE.';
+      paint();
+    });
+  });
+  $('frNoVis').addEventListener('change', start);
+  $('frSpread').addEventListener('change', function () { $('frStack').classList.toggle('spread', $('frSpread').checked); paint(); });
+  $('frReset').addEventListener('click', start);
+  start();
+})();
+
+/* ---------- 09 table ---------- */
+(function () {
+  function run() {
+    var st = $('tbStretch').checked, sp2 = $('tbSpan2').checked, col = $('tbCol').checked, sp4 = $('tbSpan4').checked, gr = $('tbGrav').checked;
+    var rows = [
+      [{ t: '1' }, { t: '2', span: sp2 ? 2 : 1 }, { t: '3' }],
+      [{ t: '4', col: col ? 1 : null }, { t: '5' }, { t: '6' }],
+      [{ t: '7', span: sp4 ? 4 : 1 }]
+    ];
+    var cells = [], ncol = 0;
+    rows.forEach(function (r, ri) {
+      var pos = 0;
+      r.forEach(function (c) {
+        if (c.col !== null && c.col !== undefined) pos = c.col;
+        var span = c.span || 1;
+        cells.push({ t: c.t, r: ri, c: pos, s: span });
+        pos += span; ncol = Math.max(ncol, pos);
+      });
+    });
+    var h = '<div class="tsim" style="grid-template-columns:' + (st ? 'repeat(' + ncol + ',1fr)' : 'repeat(' + ncol + ',max-content)') + ';' + (st ? '' : 'justify-content:start;') + '">';
+    for (var r = 0; r < 3; r++) {
+      for (var c = 0; c < ncol; c++) {
+        var cell = cells.filter(function (x) { return x.r === r && x.c === c; })[0];
+        var covered = cells.some(function (x) { return x.r === r && c > x.c && c < x.c + x.s; });
+        if (covered) continue;
+        if (cell) h += '<div style="grid-row:' + (r + 1) + ';grid-column:' + (c + 1) + ' / span ' + cell.s + ';text-align:' + (gr ? 'center' : 'left') + '">' + cell.t + '</div>';
+        else h += '<div class="empty" style="grid-row:' + (r + 1) + ';grid-column:' + (c + 1) + '"></div>';
+      }
+    }
+    $('tbOut').innerHTML = h + '</div>';
+    var m = [];
+    if (!st) m.push('stretchColumns가 없으면 열이 <b>내용만큼만</b> 좁아져서 화면 폭을 다 채우지 않는다.');
+    if (!sp2) m.push('"2"가 1칸만 차지해서 "3"이 한 칸 당겨지고 마지막 열이 빈다.');
+    if (!col) m.push('layout_column이 없으면 "4"가 0번 열(첫 칸)부터 들어간다.');
+    if (!sp4) m.push('"7"이 첫 칸만 차지한다.');
+    if (!gr) m.push('gravity가 없으면 글자가 칸의 왼쪽에 붙는다.');
+    $('tbMsg').innerHTML = m.length ? m.join('<br>') : '수업 #47 그대로: 1행 [1][2 2칸][3], 2행 [빈칸][4][5][6], 3행 [7 4칸].';
+  }
+  document.querySelectorAll('.tb').forEach(function (c) { c.addEventListener('change', run); });
+  run();
+})();
+</script>
+</body>
+</html>

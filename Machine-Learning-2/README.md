@@ -30,3 +30,9 @@
 - [과제_Telco_모델비교/README.md](과제_Telco_모델비교/README.md): 과제 문제, 데이터 출처, 전처리, 주의할 점, 결과 양식
 - [과제_Telco_모델비교/telco_analysis.R](과제_Telco_모델비교/telco_analysis.R): 공부용 (주석)
 - [과제_Telco_모델비교/telco_analysis_exam.R](과제_Telco_모델비교/telco_analysis_exam.R): 제출용 (주석 없음)
+
+## 기말 정리
+- [기말대비/머신러닝2_기말정리.html](기말대비/머신러닝2_기말정리.html): 기말 범위(회귀·로지스틱·SVM·의사결정나무·Telco), 교수님 기말 말씀, 퀴즈
+- 브라우저로 바로 보기: https://htmlpreview.github.io/?https://github.com/newwwbe/All_class_file/blob/main/Machine-Learning-2/기말대비/머신러닝2_기말정리.html
+- [기말대비/머신러닝2_공부용.R](기말대비/머신러닝2_공부용.R): 기말 범위 전체, 단계별 주석이 달린 공부용
+- [기말대비/머신러닝2_시험용.R](기말대비/머신러닝2_시험용.R): 시험 제출용 (주석 없음)
