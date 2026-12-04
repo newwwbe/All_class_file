@@ -1,0 +1,3882 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>안드로이드 오픈북 기말 코드 (9~13장)</title>
+<style>
+  :root { --bg:#fbfaf7; --fg:#1f2328; --muted:#5b6470; --card:#fff; --line:#e3e0d8; --accent:#2f6f4f; --code:#f3f1ec; --warn:#9a3b1b; --hl:#fff3b0; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#16181b; --fg:#e6e6e3; --muted:#a3a9b1; --card:#1e2125; --line:#33373d; --accent:#7cc39b; --code:#23272c; --warn:#f0a07f; --hl:#4a4214; } }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.6 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif; }
+  nav { position:fixed; top:0; left:0; bottom:0; width:200px; overflow:auto; padding:14px 12px; background:var(--card); border-right:1px solid var(--line); font-size:13.5px; }
+  nav b { display:block; margin:12px 0 4px; color:var(--muted); font-size:12px; }
+  nav a { display:block; padding:3px 6px; border-radius:5px; color:var(--fg); text-decoration:none; }
+  nav a:hover, nav a.on { background:var(--code); color:var(--accent); font-weight:700; }
+  main { margin-left:200px; padding:20px 28px 80px; max-width:1100px; }
+  h1 { font-size:21px; margin:0 0 4px; }
+  h2 { font-size:19px; margin:34px 0 6px; padding-bottom:5px; border-bottom:2px solid var(--accent); scroll-margin-top:10px; }
+  h3 { font-size:15px; margin:18px 0 6px; color:var(--accent); scroll-margin-top:10px; }
+  .lead { color:var(--muted); font-size:13.5px; margin:0 0 8px; }
+  .box { position:relative; background:var(--code); border:1px solid var(--line); border-radius:8px; margin:10px 0; }
+  .box .fn { font:600 12.5px Consolas,monospace; color:var(--accent); padding:7px 12px 0; }
+  pre { margin:0; padding:6px 12px 12px; overflow:auto; font:13px/1.5 Consolas,"D2Coding",monospace; }
+  .copy { position:absolute; top:6px; right:8px; font-size:12px; padding:3px 10px; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--fg); cursor:pointer; }
+  .warn { border-left:4px solid var(--warn); background:var(--card); padding:6px 12px; margin:8px 0; font-size:13.5px; }
+  .tip { border-left:4px solid var(--accent); background:var(--card); padding:6px 12px; margin:8px 0; font-size:13.5px; }
+  table { border-collapse:collapse; width:100%; background:var(--card); font-size:13.5px; margin:8px 0; }
+  th, td { border:1px solid var(--line); padding:5px 8px; text-align:left; vertical-align:top; }
+  th { background:var(--code); }
+  code { font-family:Consolas,monospace; font-size:12.5px; background:var(--code); padding:1px 4px; border-radius:4px; }
+  ol, ul { padding-left:22px; }
+  li { margin:2px 0; }
+  .src { display:inline-block; font-size:12px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:0 8px; margin-left:6px; vertical-align:middle; font-weight:400; }
+  #q { width:100%; padding:7px 10px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--fg); font:inherit; margin:6px 0 4px; }
+  tr.hide { display:none; }
+  @media (max-width:760px) { nav { position:static; width:auto; border-right:0; border-bottom:1px solid var(--line); } main { margin-left:0; padding:16px; } }
+  @media print { nav, .copy, #q { display:none; } main { margin:0; } pre { white-space:pre-wrap; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <b>시작</b>
+  <a href="#find">상황별 찾기</a>
+  <a href="#steps">새 액티비티 추가 순서</a>
+  <a href="#imports">import 모음</a>
+  <b>9장 그래픽·이미지</b>
+  <a href="#s0901">9-1 도형 그리기</a>
+  <a href="#s0902">9-2 간단 그림판</a>
+  <a href="#s0903">9-3 그림·회전·블러·밝기</a>
+  <a href="#s0904">9-4 미니 포토샵</a>
+  <b>10장 액티비티·인텐트</b>
+  <a href="#s1001">10-1 화면 고르기 + 가수 그룹</a>
+  <a href="#s1002">10-2 명화 투표 (동률)</a>
+  <a href="#s1003">10-3 계산 결과 돌려받기</a>
+  <a href="#s1004">10-4 암시적 인텐트</a>
+  <a href="#s1005">10-5 생명주기 로그</a>
+  <a href="#s1006">10-6 RatingBar</a>
+  <b>11장 어댑터뷰</b>
+  <a href="#s1101">11-1 ListView 기본</a>
+  <a href="#s1102">11-2 여러 개 선택</a>
+  <a href="#s1103">11-3 항목 추가·삭제</a>
+  <a href="#s1104">11-4 GridView + 대화상자</a>
+  <a href="#s1105">11-5 Gallery + 토스트</a>
+  <a href="#s1106">11-6 Spinner</a>
+  <b>12장 SQLite</b>
+  <a href="#s1201">12-1 SQL·adb</a>
+  <a href="#s1202">12-2 가수 그룹 DB 앱</a>
+  <a href="#s1203">12-3 변형 대비 SQL</a>
+  <b>13장 멀티미디어·지도</b>
+  <a href="#s1301">13-1 음악 재생</a>
+  <a href="#s1302">13-2 MP3 플레이어</a>
+  <a href="#s1303">13-3 프로그레스바·시크바</a>
+  <a href="#s1304">13-4 스레드</a>
+  <a href="#s1305">13-5 구글 지도</a>
+  <b>사전</b>
+  <a href="#dict">메서드 사전</a>
+  <a href="#err">오류 해결</a>
+</nav>
+
+<main>
+<h1>안드로이드 오픈북 기말 코드 (9~13장)</h1>
+<p class="lead">코드 상자 오른쪽 위 <b>복사</b>를 누르고 붙여 넣은 뒤, <code>// ← 바꾸기</code> 표시가 있는 줄만 내 프로젝트에 맞게 고치세요.</p>
+<p class="lead"><code>안드로이드_강의정리_9-13장.html</code>(강의 영상·슬라이드 정리)에 나온 교재 예제·실습을 그대로 옮기고, 수업 폴더에 있는 내 풀이(9장 <code>Self0901</code>·<code>Self0902</code>, 10장 1·2번)를 넣었습니다. 11·12장의 직접풀어보기형 코드와 <code>(덧붙임)</code> 줄은 교재에 없는 것을 제가 더한 것입니다.</p>
+<div class="warn">문제 자료가 없어서 못 넣은 것: 9장 직접풀어보기 3·연습문제 5·6, 10장 연습문제 5·6, 13장 직접풀어보기 1~3·연습문제 6·7 (수업 프로젝트에 이름만 있음). 13장은 대신 나올 만한 변형(일시정지, 시크바로 위치 옮기기, 지도 메뉴 추가)을 넣었습니다.</div>
+
+<h2 id="find">상황별 찾기</h2>
+<input id="q" type="search" placeholder="문제에 나온 낱말로 찾기 (예: 동률, 삭제, 검색, 토스트)" aria-label="상황별 찾기">
+<table id="findTab">
+<tr><th>문제에 이런 말이 있으면</th><th>여기</th></tr>
+<tr><td>선, 원, 사각형, 둥근 사각형, 타원, 부채꼴, 꺾은선, 글자 그리기, 그림처럼 변경</td><td><a href="#s0901">9-1</a></td></tr>
+<tr><td>터치, 드래그, 그림판, 옵션 메뉴, 하위 메뉴, 색상 변경, 곡선, 반지름</td><td><a href="#s0902">9-2</a></td></tr>
+<tr><td>그림 파일 출력, 가운데, 회전, 이동, 확대, 기울이기, 블러, 엠보싱, 색 대비, 밝기</td><td><a href="#s0903">9-3</a></td></tr>
+<tr><td>아이콘 눌러 확대·축소·회전·밝게·어둡게·회색, 미니 포토샵</td><td><a href="#s0904">9-4</a></td></tr>
+<tr><td>라디오버튼으로 열 화면 고르기, 새 화면 열기, 돌아가기</td><td><a href="#s1001">10-1</a></td></tr>
+<tr><td>선택한 라디오버튼의 글자 출력, 결과창</td><td><a href="#s1001">10-1 SecondActivity1001</a></td></tr>
+<tr><td>이미지 누르면 투표, 배열 넘기기, 최댓값, 1등, 동률, 몇 명</td><td><a href="#s1002">10-2</a></td></tr>
+<tr><td>숫자 2개와 연산 보내기, 결과를 돌려받아 Toast, 양방향</td><td><a href="#s1003">10-3</a></td></tr>
+<tr><td>전화, 홈페이지, 지도, 검색, 문자, 사진 찍기</td><td><a href="#s1004">10-4</a></td></tr>
+<tr><td>Logcat, onPause, onStop, onDestroy, 생명주기</td><td><a href="#s1005">10-5</a></td></tr>
+<tr><td>별점, 증가, 감소</td><td><a href="#s1006">10-6</a></td></tr>
+<tr><td>목록, 항목 클릭하면 Toast</td><td><a href="#s1101">11-1</a></td></tr>
+<tr><td>체크박스 목록, 여러 개 선택, 라디오 목록, 선택 확인</td><td><a href="#s1102">11-2</a></td></tr>
+<tr><td>항목 추가, 길게 눌러 삭제, ArrayList, 목록 갱신</td><td><a href="#s1103">11-3</a></td></tr>
+<tr><td>격자, 포스터, 누르면 대화상자, 큰 그림, 제목, 아이콘</td><td><a href="#s1104">11-4</a></td></tr>
+<tr><td>가로로 넘기는 그림, 아래 큰 그림, 토스트에 제목, 사용자 토스트</td><td><a href="#s1105">11-5</a></td></tr>
+<tr><td>드롭다운, 선택하면 포스터</td><td><a href="#s1106">11-6</a></td></tr>
+<tr><td>테이블 만들기, CREATE, INSERT, adb, sqlite3</td><td><a href="#s1201">12-1</a></td></tr>
+<tr><td>DB 앱, 초기화, 입력, 수정, 삭제, 조회</td><td><a href="#s1202">12-2</a></td></tr>
+<tr><td>이름으로 검색, 정렬, 개수, 합계, 포함된 글자</td><td><a href="#s1203">12-3</a></td></tr>
+<tr><td>음악 재생, 스위치, raw 폴더, MediaPlayer</td><td><a href="#s1301">13-1</a></td></tr>
+<tr><td>mp3 목록, 듣기, 중지, 일시정지, 이어듣기, 진행 시간, 재생 위치</td><td><a href="#s1302">13-2</a></td></tr>
+<tr><td>프로그레스바, 시크바, 10씩 증가, 진행률</td><td><a href="#s1303">13-3</a></td></tr>
+<tr><td>스레드, 동시에, runOnUiThread, 진행률 글자</td><td><a href="#s1304">13-4</a></td></tr>
+<tr><td>구글 지도, 위성 지도, 지도 메뉴, 바로가기, 아이콘 표시, 마커, API 키, SHA1</td><td><a href="#s1305">13-5</a></td></tr>
+<tr><td>앱이 멈춤, 빨간 줄, 목록이 안 바뀜, 아무것도 안 보임</td><td><a href="#err">오류 해결</a></td></tr>
+</table>
+
+<h2 id="steps">새 액티비티 추가 순서</h2>
+<ol>
+<li><b>Java</b>: <code>java/com.example.chapter10</code> 폴더 오른쪽 클릭 → New → Java Class → 이름 입력 (예: <code>Self1003</code>). 아래 코드를 통째로 붙여 넣기.</li>
+<li><b>XML</b>: <code>res/layout</code> 오른쪽 클릭 → New → Layout Resource File → 이름 입력 (예: <code>self1003_main</code>, <b>소문자</b>). Code 탭에 붙여 넣기.</li>
+<li><b>Manifest</b>: <code>&lt;application&gt;</code> 안에 <code>&lt;activity .../&gt;</code> 한 줄. <b>빠지면 버튼 누를 때 앱이 멈춤</b>.</li>
+<li><b>메뉴 버튼</b>: 수업 프로젝트처럼 MainActivity의 버튼에서 연다.</li>
+<li>그림이 필요하면 png를 <code>res/drawable</code>에 복사 (파일 이름은 소문자·숫자·밑줄만).</li>
+</ol>
+<div class="warn">붙여 넣은 뒤 꼭 고칠 3곳: ① 맨 위 <code>package</code> 줄(내 프로젝트 이름), ② <code>public class</code> 이름 = 파일 이름, ③ <code>setContentView(R.layout.○○)</code> = 내 XML 파일 이름.</div>
+<script type="text/plain" data-file="AndroidManifest.xml (application 안에 추가)">
+<activity android:name=".Self1003" android:exported="true"/>
+<activity android:name=".SecondActivity1003" android:label="Second 액티비티" android:exported="true"/>
+</script>
+<script type="text/plain" data-file="MainActivity.java (메뉴 버튼 하나 추가)">
+        Button button3 = (Button) findViewById(R.id.button3);
+        button3.setOnClickListener(new Button.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(MainActivity.this, Self1003.class);   // ← 바꾸기: 열 클래스
+                startActivity(intent);
+            }
+        });
+</script>
+<h3>빈 뼈대</h3>
+<script type="text/plain" data-file="Java 뼈대">
+package com.example.chapter10;   // ← 바꾸기: 내 프로젝트 패키지
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class Self1003 extends AppCompatActivity {   // ← 바꾸기: 파일 이름과 같게
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.self1003_main);   // ← 바꾸기: XML 파일 이름
+        setTitle("제목");
+
+        Button btn1 = (Button) findViewById(R.id.btn1);
+        btn1.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+
+            }
+        });
+    }
+}
+</script>
+<script type="text/plain" data-file="XML 뼈대">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical" >
+
+    <Button
+        android:id="@+id/btn1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="버튼" />
+
+</LinearLayout>
+</script>
+
+<h2 id="imports">import 모음</h2>
+<p class="lead">빨간 줄이 생기면 그 낱말에 커서를 두고 <b>Alt+Enter</b>. 그래도 안 되면 아래에서 필요한 줄을 복사.</p>
+<script type="text/plain" data-file="import (10~12장에서 쓰는 것 전부)">
+import android.app.AlertDialog;
+import android.app.SearchManager;
+import android.content.Context;
+import android.content.Intent;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+import android.net.Uri;
+import android.os.Bundle;
+import android.provider.MediaStore;
+import android.util.SparseBooleanArray;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.BaseAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Gallery;
+import android.widget.GridView;
+import android.widget.ImageView;
+import android.widget.ListView;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
+import android.widget.RatingBar;
+import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+import java.util.ArrayList;
+import java.util.Vector;
+</script>
+<script type="text/plain" data-file="import (9장 그래픽)">
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.BlurMaskFilter;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.EmbossMaskFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.MotionEvent;
+import android.view.SubMenu;
+import android.view.View;
+import android.widget.ImageButton;
+import android.widget.LinearLayout;
+</script>
+<script type="text/plain" data-file="import (13장 멀티미디어·스레드·지도)">
+import android.media.MediaPlayer;
+import android.os.Environment;
+import android.os.SystemClock;
+import android.widget.ProgressBar;
+import android.widget.SeekBar;
+import android.widget.Switch;
+import androidx.core.app.ActivityCompat;
+import java.io.File;
+import java.io.IOException;
+import java.text.SimpleDateFormat;
+import com.google.android.gms.maps.CameraUpdateFactory;
+import com.google.android.gms.maps.GoogleMap;
+import com.google.android.gms.maps.MapFragment;
+import com.google.android.gms.maps.OnMapReadyCallback;
+import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.google.android.gms.maps.model.GroundOverlayOptions;
+import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.MarkerOptions;
+</script>
+
+<!-- ===================== 9장 ===================== -->
+
+<h2 id="s0901">9-1 도형 그리기 <span class="src">교재 예제 9-1 · 직접풀어보기 9-1 내 풀이</span></h2>
+<p class="lead">XML 파일 없이 <code>setContentView(new MyGraphicView(this))</code>. 그리는 코드는 전부 <b><code>onDraw(Canvas canvas)</code></b> 안. Canvas = 도화지, Paint = 붓. 수업 프로젝트는 <code>chapter09</code>, 패키지 <code>com.example.chapter09</code>.</p>
+<script type="text/plain" data-file="AndroidManifest.xml (9장 전부, application 안에 추가)">
+<activity android:name=".Ex0901" android:exported="true"/>
+<activity android:name=".Self0901" android:exported="true"/>
+<activity android:name=".Prac0901" android:exported="true"/>
+<activity android:name=".Self0902" android:exported="true"/>
+<activity android:name=".Ex0906" android:exported="true"/>
+<activity android:name=".Prac0902" android:exported="true"/>
+</script>
+<div class="warn">블러·엠보싱·미니 포토샵은 <code>&lt;application</code> 태그 속성에 <code>android:hardwareAccelerated="false"</code>가 있어야 제대로 보인다. 수업 <code>chapter09</code> 프로젝트 Manifest에는 이미 있다.</div>
+<script type="text/plain" data-file="Ex0901.java" data-mod="09">
+package com.example.chapter09;   // ← 바꾸기: 내 프로젝트 패키지
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Bundle;
+import android.view.View;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class Ex0901 extends AppCompatActivity {
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(new MyGraphicView(this));   // XML 대신 내가 만든 View
+    }
+
+    private static class MyGraphicView extends View {
+        public MyGraphicView(Context context) {
+            super(context);
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            Paint paint = new Paint();
+            paint.setAntiAlias(true);                 // 끝을 부드럽게
+            paint.setColor(Color.GREEN);
+            canvas.drawLine(20, 20, 600, 20, paint);  // (20,20) → (600,20) 직선
+
+            paint.setColor(Color.BLUE);
+            paint.setStrokeWidth(10);                 // 선 두께
+            canvas.drawLine(20, 60, 600, 60, paint);
+
+            paint.setColor(Color.RED);
+            paint.setStrokeWidth(0);                  // 0 = 1픽셀
+
+            paint.setStyle(Paint.Style.FILL);         // 안을 채움
+            Rect rect1 = new Rect(20, 100, 20 + 200, 100 + 200);   // (왼, 위, 오른, 아래)
+            canvas.drawRect(rect1, paint);
+
+            paint.setStyle(Paint.Style.STROKE);       // 안이 빔 (테두리만)
+            Rect rect2 = new Rect(260, 100, 260 + 200, 100 + 200);
+            canvas.drawRect(rect2, paint);
+
+            RectF rect3 = new RectF(500, 100, 500 + 200, 100 + 200);
+            canvas.drawRoundRect(rect3, 40, 40, paint);   // 모서리 둥근 사각형
+
+            canvas.drawCircle(120, 440, 100, paint);  // 중심 (120,440), 반지름 100
+
+            paint.setStrokeWidth(10);
+            Path path1 = new Path();
+            path1.moveTo(20, 580);                    // 시작점
+            path1.lineTo(20 + 100, 580 + 100);        // 선으로 잇기
+            path1.lineTo(20 + 200, 580);
+            path1.lineTo(20 + 300, 580 + 100);
+            path1.lineTo(20 + 400, 580);
+            canvas.drawPath(path1, paint);            // W 모양 꺾은선
+
+            paint.setStrokeWidth(0);
+            paint.setTextSize(60);                    // 글자 크기
+            canvas.drawText("안드로이드", 20, 780, paint);
+        }
+    }
+}
+</script>
+<p class="lead">아래는 직접풀어보기 9-1(그림처럼 바꾸기) <b>내 풀이</b> 그대로. X자 굵은 선, 타원, 부채꼴, 사각형들.</p>
+<script type="text/plain" data-file="Self0901.java" data-mod="09">
+package com.example.chapter09;   // ← 바꾸기: 내 프로젝트 패키지
+
+import androidx.appcompat.app.AppCompatActivity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.Bundle;
+import android.view.View;
+
+public class Self0901 extends AppCompatActivity {
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(new MyGraphicView(this));
+    }
+
+    private static class MyGraphicView extends View {
+        public MyGraphicView(Context context) {
+            super(context);
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            Paint paint = new Paint();
+            paint.setAntiAlias(true);
+
+            paint.setStrokeWidth(30);
+            paint.setColor(Color.RED);
+            canvas.drawLine(50, 50, 900, 900, paint);
+
+            paint.setStrokeWidth(30);
+            paint.setColor(Color.GREEN);
+            paint.setStrokeCap(Paint.Cap.ROUND);      // 선 끝을 둥글게
+            canvas.drawLine(50, 900, 900, 50, paint);
+
+            paint.setColor(Color.BLACK);
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(10);
+
+            RectF rectF = new RectF();
+
+            rectF.set(50, 900, 50 + 900, 900 + 300);
+            canvas.drawOval(rectF, paint);            // 사각형 안에 꽉 차는 타원
+
+            paint.setColor(Color.BLACK);
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(10);
+            rectF.set(475, 950, 475 + 100, 950 + 100);
+            canvas.drawArc(rectF, 40, 110, true, paint);   // 40도부터 110도만큼, true = 중심까지 이어 부채꼴
+
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor(Color.BLACK);
+            rectF.set(100, 375, 100 + 200, 375 + 200);
+            canvas.drawRect(rectF, paint);
+
+            paint.setColor(Color.BLUE);
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(10);
+            rectF.set(425, 200, 425 + 100, 200 + 100);
+            canvas.drawRect(rectF, paint);
+
+            paint.setColor(Color.LTGRAY);
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(2);
+            RectF rect3 = new RectF(650, 375, 650 + 200, 375 + 200);
+            canvas.drawRoundRect(rect3, 40, 40, paint);
+
+            paint.setColor(Color.RED);
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(10);
+            rectF.set(425, 700, 425 + 100, 700 + 100);
+            canvas.drawRect(rectF, paint);
+        }
+    }
+}
+</script>
+
+<h2 id="s0902">9-2 간단 그림판 (터치 + 옵션 메뉴) <span class="src">교재 실습 9-1 · 직접풀어보기 9-2 내 풀이</span></h2>
+<p class="lead">오른쪽 위 ⋮ 메뉴에서 모양을 고르고 화면을 끌면 그려진다. 순서: 누를 때(<code>ACTION_DOWN</code>) 시작점 → 움직일 때·뗄 때(<code>MOVE</code>/<code>UP</code>) 끝점 + <b><code>invalidate()</code></b> → <code>onDraw()</code>가 다시 그림. 반지름 = √((끝x−시작x)² + (끝y−시작y)²).</p>
+<script type="text/plain" data-file="Prac0901.java" data-mod="09">
+package com.example.chapter09;   // ← 바꾸기: 내 프로젝트 패키지
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.MotionEvent;
+import android.view.View;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class Prac0901 extends AppCompatActivity {
+
+    final static int LINE = 1, CIRCLE = 2;
+    static int curShape = LINE;
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(new MyGraphicView(this));
+        setTitle("간단 그림판");
+    }
+
+    // onCreate와 같은 높이에 (Code → Override Methods)
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        super.onCreateOptionsMenu(menu);
+        menu.add(0, 1, 0, "선 그리기");     // (그룹 id, 항목 id, 순번, 제목)
+        menu.add(0, 2, 0, "원 그리기");
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        switch (item.getItemId()) {          // 누른 메뉴의 항목 id
+            case 1:
+                curShape = LINE;
+                return true;
+            case 2:
+                curShape = CIRCLE;
+                return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    private static class MyGraphicView extends View {
+        int startX = -1, startY = -1, stopX = -1, stopY = -1;
+
+        public MyGraphicView(Context context) {
+            super(context);
+        }
+
+        @Override
+        public boolean onTouchEvent(MotionEvent event) {
+            switch (event.getAction()) {
+                case MotionEvent.ACTION_DOWN:        // 누르기 시작 = 시작점
+                    startX = (int) event.getX();
+                    startY = (int) event.getY();
+                    break;
+                case MotionEvent.ACTION_MOVE:        // 끄는 중·뗐을 때 = 끝점
+                case MotionEvent.ACTION_UP:
+                    stopX = (int) event.getX();
+                    stopY = (int) event.getY();
+                    this.invalidate();               // → onDraw() 자동 호출
+                    break;
+            }
+            return true;
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            Paint paint = new Paint();
+            paint.setAntiAlias(true);
+            paint.setStrokeWidth(5);
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setColor(Color.RED);
+
+            switch (curShape) {
+                case LINE:
+                    canvas.drawLine(startX, startY, stopX, stopY, paint);
+                    break;
+                case CIRCLE:
+                    int radius = (int) Math.sqrt(Math.pow(stopX - startX, 2)
+                            + Math.pow(stopY - startY, 2));
+                    canvas.drawCircle(startX, startY, radius, paint);
+                    break;
+            }
+        }
+    }
+}
+</script>
+<p class="lead">아래는 직접풀어보기 9-2 <b>내 풀이</b>(수업 폴더의 <code>Self0902.java(2).java</code>). 위 그림판에 사각형·곡선(<code>cubicTo</code>)·둥근사각형(안 채움 → <code>FILL</code>)과 <b>색상 변경 하위 메뉴</b>를 더했다.</p>
+<script type="text/plain" data-file="Self0902.java" data-mod="09">
+package com.example.chapter09;   // ← 바꾸기: 내 프로젝트 패키지
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.MotionEvent;
+import android.view.SubMenu;
+import android.view.View;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class Self0902 extends AppCompatActivity {
+
+    final static int LINE = 1, CIRCLE = 2, RECTANGLE = 3, CUBICTO = 4, RECTANGLEround = 5;
+    static int curShape = LINE;
+    static int curColor = Color.DKGRAY;
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(new MyGraphicView(this));
+        setTitle("간단 그림판 (개선)");
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        super.onCreateOptionsMenu(menu);
+        menu.add(0, 1, 0, "선 그리기");
+        menu.add(0, 2, 0, "원 그리기");
+        menu.add(0, 3, 0, "사각형 그리기");
+        menu.add(0, 4, 0, "곡선 그리기");
+        menu.add(0, 5, 0, "둥근사각형 그리기");
+
+        SubMenu sMenu = menu.addSubMenu("색상 변경 >>");   // 하위 메뉴
+        sMenu.add(0, 6, 0, "빨강");
+        sMenu.add(0, 7, 0, "초록");
+        sMenu.add(0, 8, 0, "파랑");
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        switch (item.getItemId()) {
+            case 1:
+                curShape = LINE;
+                return true;
+            case 2:
+                curShape = CIRCLE;
+                return true;
+            case 3:
+                curShape = RECTANGLE;
+                return true;
+            case 4:
+                curShape = CUBICTO;
+                return true;
+            case 5:
+                curShape = RECTANGLEround;
+                return true;
+            case 6:
+                curColor = Color.RED;
+                return true;
+            case 7:
+                curColor = Color.GREEN;
+                return true;
+            case 8:
+                curColor = Color.BLUE;
+                return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    private static class MyGraphicView extends View {
+        int startX = -1, startY = -1, stopX = -1, stopY = -1;
+
+        public MyGraphicView(Context context) {
+            super(context);
+        }
+
+        @Override
+        public boolean onTouchEvent(MotionEvent event) {
+            switch (event.getAction()) {
+                case MotionEvent.ACTION_DOWN:
+                    startX = (int) event.getX();
+                    startY = (int) event.getY();
+                    break;
+                case MotionEvent.ACTION_MOVE:
+                case MotionEvent.ACTION_UP:
+                    stopX = (int) event.getX();
+                    stopY = (int) event.getY();
+                    this.invalidate();
+                    break;
+            }
+            return true;
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            Paint paint = new Paint();
+            paint.setAntiAlias(true);
+            paint.setStrokeWidth(5);
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setColor(curColor);
+
+            switch (curShape) {
+                case LINE:
+                    canvas.drawLine(startX, startY, stopX, stopY, paint);
+                    break;
+                case CIRCLE:
+                    int radius = (int) Math.sqrt(Math.pow(stopX - startX, 2)
+                            + Math.pow(stopY - startY, 2));
+                    canvas.drawCircle(startX, startY, radius, paint);
+                    break;
+                case RECTANGLE:
+                    Rect rect = new Rect(startX, startY, stopX, stopY);
+                    canvas.drawRect(rect, paint);
+                    break;
+                case CUBICTO:
+                    Path path = new Path();
+                    path.moveTo(startX, startY);
+                    float controlX1 = startX + (stopX - startX) / 3f;     // 조절점 2개를 위로 500 올림
+                    float controlY1 = Math.min(startY, stopY) - 500f;
+                    float controlX2 = startX + (stopX - startX) * 2 / 3f;
+                    float controlY2 = Math.min(startY, stopY) - 500f;
+                    path.cubicTo(controlX1, controlY1, controlX2, controlY2, stopX, stopY);
+                    canvas.drawPath(path, paint);
+                    break;
+                case RECTANGLEround:
+                    RectF rectF = new RectF(startX, startY, stopX, stopY);
+                    paint.setStyle(Paint.Style.FILL);                     // 안쪽을 채움
+                    canvas.drawRoundRect(rectF, 40, 40, paint);
+                    break;
+            }
+        }
+    }
+}
+</script>
+<div class="tip"><b>변형:</b> 메뉴 하나 더 = <code>menu.add(0, 9, 0, "제목");</code> + <code>case 9:</code>. 굵기 바꾸기 = <code>paint.setStrokeWidth(15);</code>. 그린 게 지워지지 않고 남게 하려면 그릴 때마다 지우지 말고 <code>Path</code>에 계속 <code>lineTo</code>로 이어 그리기. 메뉴가 안 보이면 아래 <a href="#err">오류 해결</a>의 액션바 줄.</div>
+
+<h2 id="s0903">9-3 그림 파일 출력 · 회전 · 블러 · 엠보싱 · 밝기 <span class="src">교재 예제 9-6~9-10</span></h2>
+<p class="lead">그림(jpg·png)을 <code>res/drawable</code>에 복사하고(이름은 소문자), <code>Ex0906</code>의 <code>onDraw</code> 안(▼~▲)을 아래 상자 중 하나로 통째로 바꾼다. 가운데 = (View 크기 − 그림 크기) / 2.</p>
+<script type="text/plain" data-file="Ex0906.java" data-mod="09">
+package com.example.chapter09;   // ← 바꾸기: 내 프로젝트 패키지
+
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.BlurMaskFilter;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.EmbossMaskFilter;
+import android.graphics.Paint;
+import android.os.Bundle;
+import android.view.View;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+// 아래 상자 코드를 넣어도 빨간 줄이 안 나게 import를 미리 다 넣어 둠
+public class Ex0906 extends AppCompatActivity {
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(new MyGraphicView(this));
+        setTitle("그림 출력");
+    }
+
+    private static class MyGraphicView extends View {
+        public MyGraphicView(Context context) {
+            super(context);
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            // ▼ 여기부터
+            Bitmap picture = BitmapFactory.decodeResource(getResources(),
+                    R.drawable.jeju14);                     // ← 바꾸기: drawable에 넣은 그림 이름
+            int picX = (this.getWidth() - picture.getWidth()) / 2;
+            int picY = (this.getHeight() - picture.getHeight()) / 2;
+            canvas.drawBitmap(picture, picX, picY, null);   // 가운데에 출력
+            picture.recycle();                              // 비트맵 해제
+            // ▲ 여기까지
+        }
+    }
+}
+</script>
+<script type="text/plain" data-file="▼~▲ 자리: 회전 · 이동 · 확대 · 기울이기 (예제 9-7)" data-snip="09">
+            Bitmap picture = BitmapFactory.decodeResource(getResources(), R.drawable.small);   // ← 바꾸기
+            int cenX = this.getWidth() / 2;          // 화면 중심 (회전·확대 기준)
+            int cenY = this.getHeight() / 2;
+            int picX = (this.getWidth() - picture.getWidth()) / 2;
+            int picY = (this.getHeight() - picture.getHeight()) / 2;
+
+            canvas.rotate(45, cenX, cenY);           // 45도 회전
+            canvas.drawBitmap(picture, picX, picY, null);
+
+            canvas.translate(-150, 200);             // 이동
+            canvas.drawBitmap(picture, picX, picY, null);
+
+            canvas.scale(2, 2, cenX, cenY);          // 2배 확대 (0.5면 축소)
+            canvas.drawBitmap(picture, picX, picY, null);
+
+            canvas.skew(0.3f, 0.3f);                 // 기울이기
+            canvas.drawBitmap(picture, picX, picY, null);
+
+            picture.recycle();
+</script>
+<script type="text/plain" data-file="▼~▲ 자리: 블러링 (예제 9-8)" data-snip="09">
+            Bitmap picture = BitmapFactory.decodeResource(getResources(), R.drawable.lena256);   // ← 바꾸기
+            int picX = (this.getWidth() - picture.getWidth()) / 2;
+            int picY = (this.getHeight() - picture.getHeight()) / 2;
+
+            Paint paint = new Paint();
+            BlurMaskFilter bMask;
+            bMask = new BlurMaskFilter(30, BlurMaskFilter.Blur.NORMAL);   // (반지름: 클수록 많이 흐림, NORMAL·INNER·OUTER·SOLID)
+            paint.setMaskFilter(bMask);
+            canvas.drawBitmap(picture, picX, picY, paint);   // null 대신 paint
+            picture.recycle();
+</script>
+<script type="text/plain" data-file="▼~▲ 자리: 엠보싱 (예제 9-9)" data-snip="09">
+            int cenX = this.getWidth() / 2;
+            int cenY = this.getHeight() / 2;
+            Paint paint = new Paint();
+            paint.setColor(Color.GRAY);
+            EmbossMaskFilter eMask;
+            eMask = new EmbossMaskFilter(new float[] { 3, 3, 3 }, 0.5f, 5, 10);   // (빛 방향 xyz, 밝기 0~1, 반사 5~8, 블러 크기)
+            paint.setMaskFilter(eMask);
+            canvas.drawCircle(cenX, cenY, 150, paint);
+</script>
+<script type="text/plain" data-file="▼~▲ 자리: 컬러매트릭스 = 색 대비·밝기 (예제 9-10)" data-snip="09">
+            Bitmap picture = BitmapFactory.decodeResource(getResources(), R.drawable.lena256);   // ← 바꾸기
+            int picX = (this.getWidth() - picture.getWidth()) / 2;
+            int picY = (this.getHeight() - picture.getHeight()) / 2;
+
+            Paint paint = new Paint();
+            float[] array = { 2, 0, 0, 0, -25,       // R  (2배 = 대비 커짐, 마지막 = 밝기: +밝게 / −어둡게)
+                              0, 2, 0, 0, -25,       // G
+                              0, 0, 2, 0, -25,       // B
+                              0, 0, 0, 1,   0 };     // 투명도
+            ColorMatrix cm = new ColorMatrix(array);
+            // cm.setSaturation(0);                  // 이 줄을 켜면 회색(흑백)
+            paint.setColorFilter(new ColorMatrixColorFilter(cm));
+            canvas.drawBitmap(picture, picX, picY, paint);
+            picture.recycle();
+</script>
+
+<h2 id="s0904">9-4 미니 포토샵 (아이콘 6개) <span class="src">교재 실습 9-2 (예제 9-11~9-16)</span></h2>
+<p class="lead">위 1칸: 아이콘 6개, 아래 9칸: 그림(<code>layout_weight</code> 1:9). 아이콘을 누르면 값만 바꾸고 <code>graphicView.invalidate()</code> → <code>onDraw()</code>가 그 값으로 다시 그림. 확대 +0.2, 회전 +20도, 밝게 +0.2, 어둡게 −0.2, 회색 = 채도 0과 1 번갈아.</p>
+<script type="text/plain" data-file="res/layout/prac0902_main.xml" data-mod="09">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical" >
+
+    <!-- 아이콘 그림: 교재 그림이 있으면 @drawable/zoom_in 처럼 바꾸기. 지금은 안드로이드 기본 그림 -->
+    <LinearLayout
+        android:id="@+id/iconLayout"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="horizontal" >
+
+        <ImageButton
+            android:id="@+id/ibZoomin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@android:drawable/btn_plus" />
+
+        <ImageButton
+            android:id="@+id/ibZoomout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@android:drawable/btn_minus" />
+
+        <ImageButton
+            android:id="@+id/ibRotate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@android:drawable/ic_menu_rotate" />
+
+        <ImageButton
+            android:id="@+id/ibBright"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@android:drawable/star_big_on" />
+
+        <ImageButton
+            android:id="@+id/ibDark"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@android:drawable/star_big_off" />
+
+        <ImageButton
+            android:id="@+id/ibGray"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@android:drawable/ic_menu_gallery" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/pictureLayout"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="9"
+        android:gravity="center"
+        android:orientation="vertical" >
+    </LinearLayout>
+
+</LinearLayout>
+</script>
+<script type="text/plain" data-file="Prac0902.java" data-mod="09">
+package com.example.chapter09;   // ← 바꾸기: 내 프로젝트 패키지
+
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.ImageButton;
+import android.widget.LinearLayout;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class Prac0902 extends AppCompatActivity {
+    ImageButton ibZoomin, ibZoomout, ibRotate, ibBright, ibDark, ibGray;
+    MyGraphicView graphicView;
+    static float scaleX = 1, scaleY = 1;   // 확대·축소 배율
+    static float angle = 0;                // 회전 각도
+    static float color = 1;                // 밝기 (1 = 원래)
+    static float satur = 1;                // 채도 (0 = 회색)
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.prac0902_main);
+        setTitle("미니 포토샵");
+
+        LinearLayout pictureLayout = (LinearLayout) findViewById(R.id.pictureLayout);
+        graphicView = (MyGraphicView) new MyGraphicView(this);
+        pictureLayout.addView(graphicView);      // 아래 9칸에 그림 View를 붙임
+
+        clickIcons();
+    }
+
+    private void clickIcons() {
+        ibZoomin = (ImageButton) findViewById(R.id.ibZoomin);
+        ibZoomin.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                scaleX = scaleX + 0.2f;
+                scaleY = scaleY + 0.2f;
+                graphicView.invalidate();        // → onDraw()
+            }
+        });
+
+        ibZoomout = (ImageButton) findViewById(R.id.ibZoomout);
+        ibZoomout.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                scaleX = scaleX - 0.2f;
+                scaleY = scaleY - 0.2f;
+                graphicView.invalidate();
+            }
+        });
+
+        ibRotate = (ImageButton) findViewById(R.id.ibRotate);
+        ibRotate.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                angle = angle + 20;
+                graphicView.invalidate();
+            }
+        });
+
+        ibBright = (ImageButton) findViewById(R.id.ibBright);
+        ibBright.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                color = color + 0.2f;
+                graphicView.invalidate();
+            }
+        });
+
+        ibDark = (ImageButton) findViewById(R.id.ibDark);
+        ibDark.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                color = color - 0.2f;
+                graphicView.invalidate();
+            }
+        });
+
+        ibGray = (ImageButton) findViewById(R.id.ibGray);
+        ibGray.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (satur == 0)
+                    satur = 1;
+                else
+                    satur = 0;
+                graphicView.invalidate();
+            }
+        });
+    }
+
+    private static class MyGraphicView extends View {
+        public MyGraphicView(Context context) {
+            super(context);
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            int cenX = this.getWidth() / 2;
+            int cenY = this.getHeight() / 2;
+            canvas.scale(scaleX, scaleY, cenX, cenY);   // 확대·축소
+            canvas.rotate(angle, cenX, cenY);           // 회전
+
+            Paint paint = new Paint();
+            float[] array = { color, 0, 0, 0, 0,
+                              0, color, 0, 0, 0,
+                              0, 0, color, 0, 0,
+                              0, 0, 0, 1, 0 };
+            ColorMatrix cm = new ColorMatrix(array);    // 밝게·어둡게
+            if (satur == 0)
+                cm.setSaturation(satur);                // 회색
+            paint.setColorFilter(new ColorMatrixColorFilter(cm));
+
+            Bitmap picture = BitmapFactory.decodeResource(getResources(),
+                    R.drawable.lena256);                // ← 바꾸기: drawable에 넣은 그림 이름
+            int picX = (this.getWidth() - picture.getWidth()) / 2;
+            int picY = (this.getHeight() - picture.getHeight()) / 2;
+            canvas.drawBitmap(picture, picX, picY, paint);
+            picture.recycle();
+        }
+    }
+}
+</script>
+<div class="tip"><b>변형 (아이콘 하나 더, 예: 블러):</b> XML에 <code>ImageButton</code> 하나(id <code>ibBlur</code>) → 위에 <code>static boolean blur = false;</code> → <code>clickIcons()</code>에 리스너(<code>blur = !blur; graphicView.invalidate();</code>) → <code>onDraw</code>의 <code>drawBitmap</code> 바로 앞에 <code>if (blur) paint.setMaskFilter(new BlurMaskFilter(30, BlurMaskFilter.Blur.NORMAL));</code> (import <code>android.graphics.BlurMaskFilter</code>). 반대로 돌리기는 <code>angle - 20</code>, 처음으로는 네 값을 1·0·1·1로.</div>
+
+<!-- ===================== 10장 ===================== -->
+
+<h2 id="s1001">10-1 화면 고르기 + 가수 그룹 <span class="src">수업 1번 문제 · 내 풀이</span></h2>
+<p class="lead">메인에서 라디오버튼으로 Second/Third를 골라 연다. Second: 좋아하는 가수 그룹을 골라 "선택완료" → <code>결과: 소녀시대</code>. Third: "선택완료" → Toast. 둘 다 "돌아가기" = <code>finish()</code>.</p>
+<script type="text/plain" data-file="AndroidManifest.xml (application 안에 추가)">
+<activity android:name=".Self1001" android:exported="true"/>
+<activity android:name=".SecondActivity1001" android:label="Second 액티비티" android:exported="true"/>
+<activity android:name=".ThirdActivity1001" android:label="Third 액티비티" android:exported="true"/>
+</script>
+<script type="text/plain" data-file="res/layout/self1001_main.xml" data-mod="10">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical" >
+
+    <RadioGroup
+        android:id="@+id/radioGroup1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" >
+
+        <RadioButton
+            android:id="@+id/rdoSecond"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="Second 액티비티" />
+
+        <RadioButton
+            android:id="@+id/rdoThird"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Third 액티비티" />
+    </RadioGroup>
+
+    <Button
+        android:id="@+id/btnNewActivity"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="새 화면 열기" />
+
+</LinearLayout>
+</script>
+<script type="text/plain" data-file="Self1001.java" data-mod="10">
+package com.example.chapter10;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.RadioButton;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+// 직접 풀어보기 10-1
+public class Self1001 extends AppCompatActivity {
+
+	@Override
+	public void onCreate(Bundle savedInstanceState) {
+		super.onCreate(savedInstanceState);
+		setContentView(R.layout.self1001_main);
+		setTitle("메인 액티비티 (수정)");
+
+		final RadioButton rdoSecond = (RadioButton) findViewById(R.id.rdoSecond);
+
+		Button btnNewActivity = (Button) findViewById(R.id.btnNewActivity);
+		btnNewActivity.setOnClickListener(new View.OnClickListener() {
+			public void onClick(View v) {
+				Intent intent;
+
+				if (rdoSecond.isChecked() == true)
+					intent = new Intent(getApplicationContext(),
+							SecondActivity1001.class);
+				else
+					intent = new Intent(getApplicationContext(),
+							ThirdActivity1001.class);
+
+				startActivity(intent);
+			}
+		});
+	}
+
+}
+</script>
+<script type="text/plain" data-file="res/layout/second1001.xml" data-mod="10">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="#00FF00"
+    android:orientation="vertical" >
+
+    <Button
+        android:id="@+id/btnReturn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="돌아가기" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="좋아하는 가수 그룹은?" />
+
+    <RadioGroup
+        android:id="@+id/rGroupSinger"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" >
+
+        <RadioButton
+            android:id="@+id/rdoBts"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="방탄소년단" />
+
+        <RadioButton
+            android:id="@+id/rdoSechs"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="젝스키스" />
+
+        <RadioButton
+            android:id="@+id/rdoSnsd"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="소녀시대" />
+
+        <RadioButton
+            android:id="@+id/rdoApink"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="에이핑크" />
+    </RadioGroup>
+
+    <Button
+        android:id="@+id/btnSelect"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="선택완료" />
+
+    <TextView
+        android:id="@+id/tvResult"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="결과창" />
+
+</LinearLayout>
+</script>
+<script type="text/plain" data-file="SecondActivity1001.java" data-mod="10">
+package com.example.chapter10;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+// 직접 풀어보기 10-1 (수정): 좋아하는 가수 그룹 선택 추가
+public class SecondActivity1001 extends AppCompatActivity {
+
+	@Override
+	protected void onCreate(Bundle savedInstanceState) {
+
+		super.onCreate(savedInstanceState);
+		setContentView(R.layout.second1001);
+		setTitle("Second 액티비티");
+
+		Button btnReturn = (Button) findViewById(R.id.btnReturn);
+		btnReturn.setOnClickListener(new View.OnClickListener() {
+			public void onClick(View v) {
+				finish();
+			}
+		});
+
+		final RadioGroup rGroupSinger = (RadioGroup) findViewById(R.id.rGroupSinger);
+		final TextView tvResult = (TextView) findViewById(R.id.tvResult);
+
+		Button btnSelect = (Button) findViewById(R.id.btnSelect);
+		btnSelect.setOnClickListener(new View.OnClickListener() {
+			public void onClick(View v) {
+				// 선택된 라디오버튼의 글자를 그대로 결과로 표시
+				RadioButton checked = (RadioButton) findViewById(rGroupSinger.getCheckedRadioButtonId());
+				tvResult.setText("결과: " + checked.getText());
+			}
+		});
+
+	}
+
+}
+</script>
+<script type="text/plain" data-file="res/layout/third1001.xml" data-mod="10">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="#00FFFF"
+    android:orientation="vertical" >
+
+    <Button
+        android:id="@+id/btnReturn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="돌아가기" />
+
+    <Button
+        android:id="@+id/btnSelect"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="선택완료" />
+
+</LinearLayout>
+</script>
+<script type="text/plain" data-file="ThirdActivity1001.java" data-mod="10">
+package com.example.chapter10;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+// 직접 풀어보기 10-1 (수정): 선택완료 버튼을 누르면 Toast 메시지
+public class ThirdActivity1001 extends AppCompatActivity {
+
+	@Override
+	protected void onCreate(Bundle savedInstanceState) {
+
+		super.onCreate(savedInstanceState);
+		setContentView(R.layout.third1001);
+
+		Button btnReturn = (Button) findViewById(R.id.btnReturn);
+		btnReturn.setOnClickListener(new View.OnClickListener() {
+			public void onClick(View v) {
+				finish();
+			}
+		});
+
+		Button btnSelect = (Button) findViewById(R.id.btnSelect);
+		btnSelect.setOnClickListener(new View.OnClickListener() {
+			public void onClick(View v) {
+				Toast.makeText(getApplicationContext(), "버튼 눌렸습니다.",
+						Toast.LENGTH_SHORT).show();
+			}
+		});
+
+	}
+}
+</script>
+<div class="tip"><b>변형:</b> 라디오버튼 대신 체크박스라면 <code>chk.isChecked()</code>. 선택한 그룹을 Toast로 띄우려면 <code>Toast.makeText(getApplicationContext(), checked.getText(), Toast.LENGTH_SHORT).show();</code></div>
+
+<h2 id="s1002">10-2 명화 투표 + 동률 <span class="src">수업 2번 문제 · 내 풀이</span></h2>
+<p class="lead">그림 9개를 누르면 투표, "투표 종료"를 누르면 결과 화면. 최대 득표가 동률이면 <b>몇 명인지와 동률인 명화 제목</b>을 출력. 그림 <code>pic1</code>~<code>pic9</code>를 <code>res/drawable</code>에 복사.</p>
+<script type="text/plain" data-file="AndroidManifest.xml (application 안에 추가)">
+<activity android:name=".Self1002" android:exported="true"/>
+<activity android:name=".ResultActivity1002" android:label="투표 결과" android:exported="true"/>
+</script>
+<script type="text/plain" data-file="res/layout/self1002_main.xml" data-mod="10">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="3" >
+
+        <ImageView
+            android:id="@+id/iv1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:layout_weight="1"
+            android:src="@drawable/pic1" />
+
+        <ImageView
+            android:id="@+id/iv2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:layout_weight="1"
+            android:src="@drawable/pic2" />
+
+        <ImageView
+            android:id="@+id/iv3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:layout_weight="1"
+            android:src="@drawable/pic3" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="3" >
+
+        <ImageView
+            android:id="@+id/iv4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:layout_weight="1"
+            android:src="@drawable/pic4" />
+
+        <ImageView
+            android:id="@+id/iv5"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:layout_weight="1"
+            android:src="@drawable/pic5" />
+
+        <ImageView
+            android:id="@+id/iv6"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:layout_weight="1"
+            android:src="@drawable/pic6" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="3" >
+
+        <ImageView
+            android:id="@+id/iv7"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:layout_weight="1"
+            android:src="@drawable/pic7" />
+
+        <ImageView
+            android:id="@+id/iv8"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:layout_weight="1"
+            android:src="@drawable/pic8" />
+
+        <ImageView
+            android:id="@+id/iv9"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:layout_weight="1"
+            android:src="@drawable/pic9" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnResult"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:text="투표 종료" />
+
+</LinearLayout>
+</script>
+<script type="text/plain" data-file="Self1002.java" data-mod="10">
+package com.example.chapter10;
+
+import androidx.appcompat.app.AppCompatActivity;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.Toast;
+
+public class Self1002 extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.self1002_main);
+        setTitle("명화 선호도 투표 (개선)");
+
+        final int voteCount[] = new int[9];
+        for (int i = 0; i < 9; i++)
+            voteCount[i] = 0;
+        // 9개의 이미지 버튼 객체배열
+        ImageView image[] = new ImageView[9];
+        // 9개의 이미지버튼 ID 배열
+        Integer imageId[] = { R.id.iv1, R.id.iv2, R.id.iv3, R.id.iv4, R.id.iv5,
+                R.id.iv6, R.id.iv7, R.id.iv8, R.id.iv9 };
+
+        final String imgName[] = { "독서하는 소녀", "꽃장식 모자 소녀", "부채를 든 소녀",
+                "이레느깡 단 베르양", "잠자는 소녀", "테라스의 두 자매", "피아노 레슨", "피아노 앞의 소녀들",
+                "해변에서" };
+
+        for (int i = 0; i < imageId.length; i++) {
+            final int index; // 주의! 꼭 필요함..
+            index = i;
+            image[index] = (ImageView) findViewById(imageId[index]);
+            image[index].setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    // 투표수 증가.
+                    voteCount[index]++;
+                    Toast.makeText(getApplicationContext(),
+                            imgName[index] + ": 총 " + voteCount[index] + " 표",
+                            Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
+
+        Button btnFinish = (Button) findViewById(R.id.btnResult);
+        btnFinish.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                Intent intent = new Intent(getApplicationContext(),
+                        ResultActivity1002.class);
+                intent.putExtra("VoteCount", voteCount);
+                intent.putExtra("ImageName", imgName);
+                startActivity(intent);
+            }
+        });
+
+    }
+
+}
+</script>
+<script type="text/plain" data-file="res/layout/result1002_main.xml" data-mod="10">
+<TableLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:gravity="center_vertical"
+    android:stretchColumns="0" >
+
+    <TableRow>
+        <TextView
+            android:id="@+id/tvTop"
+            android:layout_gravity="center"
+            android:layout_span="2"
+            android:text="## 우승 그림 : "
+            android:textSize="15dp" />
+    </TableRow>
+
+    <TableRow>
+        <ImageView
+            android:id="@+id/ivTop"
+            android:scaleType="fitCenter"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_margin="10dp"
+            android:layout_span="2"
+            android:src="@drawable/pic1" />
+    </TableRow>
+
+    <TableRow>
+        <TextView android:id="@+id/tv1" android:layout_gravity="center_vertical" android:text="그림1" android:textSize="15dp" />
+        <RatingBar android:id="@+id/rbar1" style="?android:attr/ratingBarStyleSmall" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="right" />
+    </TableRow>
+    <TableRow>
+        <TextView android:id="@+id/tv2" android:layout_gravity="center_vertical" android:text="그림2" android:textSize="15dp" />
+        <RatingBar android:id="@+id/rbar2" style="?android:attr/ratingBarStyleSmall" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="right" />
+    </TableRow>
+    <TableRow>
+        <TextView android:id="@+id/tv3" android:layout_gravity="center_vertical" android:text="그림3" android:textSize="15dp" />
+        <RatingBar android:id="@+id/rbar3" style="?android:attr/ratingBarStyleSmall" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="right" />
+    </TableRow>
+    <TableRow>
+        <TextView android:id="@+id/tv4" android:layout_gravity="center_vertical" android:text="그림4" android:textSize="15dp" />
+        <RatingBar android:id="@+id/rbar4" style="?android:attr/ratingBarStyleSmall" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="right" />
+    </TableRow>
+    <TableRow>
+        <TextView android:id="@+id/tv5" android:layout_gravity="center_vertical" android:text="그림5" android:textSize="15dp" />
+        <RatingBar android:id="@+id/rbar5" style="?android:attr/ratingBarStyleSmall" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="right" />
+    </TableRow>
+    <TableRow>
+        <TextView android:id="@+id/tv6" android:layout_gravity="center_vertical" android:text="그림6" android:textSize="15dp" />
+        <RatingBar android:id="@+id/rbar6" style="?android:attr/ratingBarStyleSmall" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="right" />
+    </TableRow>
+    <TableRow>
+        <TextView android:id="@+id/tv7" android:layout_gravity="center_vertical" android:text="그림7" android:textSize="15dp" />
+        <RatingBar android:id="@+id/rbar7" style="?android:attr/ratingBarStyleSmall" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="right" />
+    </TableRow>
+    <TableRow>
+        <TextView android:id="@+id/tv8" android:layout_gravity="center_vertical" android:text="그림8" android:textSize="15dp" />
+        <RatingBar android:id="@+id/rbar8" style="?android:attr/ratingBarStyleSmall" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="right" />
+    </TableRow>
+    <TableRow>
+        <TextView android:id="@+id/tv9" android:layout_gravity="center_vertical" android:text="그림9" android:textSize="15dp" />
+        <RatingBar android:id="@+id/rbar9" style="?android:attr/ratingBarStyleSmall" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="right" />
+    </TableRow>
+
+    <TableRow>
+        <Button
+            android:id="@+id/btnReturn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_span="2"
+            android:text="돌아가기" />
+    </TableRow>
+
+</TableLayout>
+</script>
+<script type="text/plain" data-file="ResultActivity1002.java" data-mod="10">
+package com.example.chapter10;
+
+import androidx.appcompat.app.AppCompatActivity;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.RatingBar;
+import android.widget.TextView;
+
+import java.util.Vector;
+
+public class ResultActivity1002 extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.result1002_main);
+        setTitle("투표 결과");
+
+        // 앞 화면에서 보낸 투표 결과 값을 받는다.
+        Intent intent = getIntent();
+        int[] voteResult = intent.getIntArrayExtra("VoteCount");
+        String[] imageName = intent.getStringArrayExtra("ImageName");
+
+        Integer imageFileId[] = { R.drawable.pic1, R.drawable.pic2,
+                R.drawable.pic3, R.drawable.pic4, R.drawable.pic5,
+                R.drawable.pic6, R.drawable.pic7, R.drawable.pic8,
+                R.drawable.pic9 };
+
+        // 1등 그림 이름과 그림 파일을 보여준다.
+        TextView tvTop = (TextView) findViewById(R.id.tvTop);
+        ImageView ivTop = (ImageView) findViewById(R.id.ivTop);
+        int maxEntry = 0;
+        for (int i = 1; i < voteResult.length; i++) {
+            if (voteResult[maxEntry] < voteResult[i])
+                maxEntry = i;
+        }
+
+        // add: 최대 득표와 같은 표를 받은 그림을 모두 모은다 (동률)
+        Vector<String> v = new Vector<String>();
+        for (int i = 0; i < voteResult.length; i++) {
+            if (voteResult[maxEntry] == voteResult[i]) {
+                v.add(imageName[i]);
+            }
+        }
+
+        // add
+        if (v.size() == 1) {
+            tvTop.setText("최대투표 1명: " + imageName[maxEntry]);
+        } else {
+            tvTop.setText("최대투표 " + v.size() + "명: " + v);
+        }
+        ivTop.setImageResource(imageFileId[maxEntry]);
+
+        // 9개의 TextView, RatingBar 객체배열
+        TextView tv[] = new TextView[imageName.length];
+        RatingBar rbar[] = new RatingBar[imageName.length];
+
+        // 9개의 TextView, RatingBar ID 배열
+        Integer tvID[] = { R.id.tv1, R.id.tv2, R.id.tv3, R.id.tv4, R.id.tv5,
+                R.id.tv6, R.id.tv7, R.id.tv8, R.id.tv9 };
+        Integer rbarID[] = { R.id.rbar1, R.id.rbar2, R.id.rbar3, R.id.rbar4,
+                R.id.rbar5, R.id.rbar6, R.id.rbar7, R.id.rbar8, R.id.rbar9 };
+
+        // TextView, RatingBar 개체 찾기.
+        for (int i = 0; i < voteResult.length; i++) {
+            tv[i] = (TextView) findViewById(tvID[i]);
+            rbar[i] = (RatingBar) findViewById(rbarID[i]);
+        }
+
+        // 각 TextView 및 RatingBar에 넘겨 받은 값을 반영.
+        for (int i = 0; i < voteResult.length; i++) {
+            tv[i].setText(imageName[i]);
+            rbar[i].setRating((float) voteResult[i]);
+        }
+
+        Button btnReturn = (Button) findViewById(R.id.btnReturn);
+        btnReturn.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                finish();
+            }
+        });
+
+    }
+
+}
+</script>
+<div class="tip"><b>변형:</b> 동률 처리 없이 1등만이면 <code>tvTop.setText(imageName[maxEntry]);</code> 한 줄. 표 수까지 쓰려면 <code>imageName[maxEntry] + " (" + voteResult[maxEntry] + "표)"</code>. 꼴찌는 <code>&lt;</code>를 <code>&gt;</code>로 바꾼 같은 for문.</div>
+<div class="warn"><code>final int index; index = i;</code>를 빼고 리스너 안에서 <code>i</code>를 쓰면 빨간 줄. 리스너 안에서는 바뀌지 않는(final) 변수만 쓸 수 있다.</div>
+
+<h2 id="s1003">10-3 계산 결과 돌려받기 <span class="src">교재 직접풀어보기 10-3 · 이름만 수업 방식으로</span></h2>
+<p class="lead">메인에서 숫자 2개와 연산(라디오버튼)을 Second로 보내고, Second가 계산한 값을 돌려주면 메인이 Toast로 보여 준다. 교재 파일의 <code>MainActivity</code> → <code>Self1003</code>, <code>SecondActivity</code> → <code>SecondActivity1003</code>로 이름만 바꿨다.</p>
+<script type="text/plain" data-file="AndroidManifest.xml (application 안에 추가)">
+<activity android:name=".Self1003" android:exported="true"/>
+<activity android:name=".SecondActivity1003" android:label="Second 액티비티" android:exported="true"/>
+</script>
+<script type="text/plain" data-file="res/layout/self1003_main.xml" data-mod="10">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical" >
+
+    <EditText
+        android:id="@+id/edtNum1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="number" />
+
+    <EditText
+        android:id="@+id/edtNum2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="number" />
+
+    <RadioGroup
+        android:id="@+id/rdoGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" >
+
+        <RadioButton
+            android:id="@+id/rdoAdd"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="더하기" />
+
+        <RadioButton
+            android:id="@+id/rdoSub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="빼기" />
+
+        <RadioButton
+            android:id="@+id/rdoMul"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="곱하기" />
+
+        <RadioButton
+            android:id="@+id/rdoDiv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="나누기" />
+    </RadioGroup>
+
+    <Button
+        android:id="@+id/btnNewActivity"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="계산하기" />
+
+</LinearLayout>
+</script>
+<script type="text/plain" data-file="Self1003.java" data-mod="10">
+package com.example.chapter10;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.RadioGroup;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+// 직접 풀어보기 10-3 (교재 MainActivity)
+public class Self1003 extends AppCompatActivity {
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.self1003_main);
+        setTitle("메인 액티비티");
+
+        final EditText edtNum1 = (EditText) findViewById(R.id.edtNum1);
+        final EditText edtNum2 = (EditText) findViewById(R.id.edtNum2);
+        final RadioGroup rdoGroup = (RadioGroup) findViewById(R.id.rdoGroup);
+
+        Button btnNewActivity = (Button) findViewById(R.id.btnNewActivity);
+        btnNewActivity.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+
+                Intent intent = new Intent(getApplicationContext(),
+                        SecondActivity1003.class);
+
+                if (rdoGroup.getCheckedRadioButtonId() == R.id.rdoAdd)
+                    intent.putExtra("Calc", "+");
+                else if (rdoGroup.getCheckedRadioButtonId() == R.id.rdoSub)
+                    intent.putExtra("Calc", "-");
+                else if (rdoGroup.getCheckedRadioButtonId() == R.id.rdoMul)
+                    intent.putExtra("Calc", "*");
+                else if (rdoGroup.getCheckedRadioButtonId() == R.id.rdoDiv)
+                    intent.putExtra("Calc", "/");
+
+                intent.putExtra("Num1",
+                        Integer.parseInt(edtNum1.getText().toString()));
+                intent.putExtra("Num2",
+                        Integer.parseInt(edtNum2.getText().toString()));
+
+                startActivityForResult(intent, 0);
+            }
+        });
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (resultCode == RESULT_OK) {
+            int hap = data.getIntExtra("Hap", 0);
+            Toast.makeText(getApplicationContext(), "결과 :" + hap,
+                    Toast.LENGTH_SHORT).show();
+        }
+    }
+
+}
+</script>
+<script type="text/plain" data-file="res/layout/second1003.xml" data-mod="10">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical" >
+
+    <Button
+        android:id="@+id/btnReturn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="돌아가기" />
+
+</LinearLayout>
+</script>
+<script type="text/plain" data-file="SecondActivity1003.java" data-mod="10">
+package com.example.chapter10;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+// 직접 풀어보기 10-3 (교재 SecondActivity)
+public class SecondActivity1003 extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.second1003);
+        setTitle("Second 액티비티");
+
+        Intent inIntent = getIntent();
+        String calc = (inIntent.getStringExtra("Calc"));
+
+        int calValue = 0;
+        if (calc.equals("+")) {
+            calValue = inIntent.getIntExtra("Num1", 0)
+                    + inIntent.getIntExtra("Num2", 0);
+        } else if (calc.equals("-")) {
+            calValue = inIntent.getIntExtra("Num1", 0)
+                    - inIntent.getIntExtra("Num2", 0);
+        } else if (calc.equals("*")) {
+            calValue = inIntent.getIntExtra("Num1", 0)
+                    * inIntent.getIntExtra("Num2", 0);
+        } else {
+            calValue = inIntent.getIntExtra("Num1", 0)
+                    / inIntent.getIntExtra("Num2", 0);
+        }
+
+        final int retValue = calValue;
+
+        Button btnReturn = (Button) findViewById(R.id.btnReturn);
+        btnReturn.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                Intent outIntent = new Intent(getApplicationContext(),
+                        Self1003.class);
+                outIntent.putExtra("Hap", retValue);
+                setResult(RESULT_OK, outIntent);
+                finish();
+            }
+        });
+    }
+
+}
+</script>
+<div class="warn">① 숫자 칸을 비우고 누르면 <code>parseInt</code>에서 멈춘다. ② 나누기에서 두 번째 수가 0이면 멈춘다(<code>ArithmeticException</code>). ③ 문자열 비교는 <code>==</code> 말고 <code>calc.equals("+")</code>. ④ <code>startActivityForResult</code>에 줄이 그어져도(deprecated) 실행은 된다.</div>
+
+<h2 id="s1004">10-4 암시적 인텐트 <span class="src">교재 예제 10-19·10-20</span></h2>
+<script type="text/plain" data-file="res/layout/ex1020_main.xml" data-mod="10">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical" >
+
+    <Button
+        android:id="@+id/btnDial"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="전화 걸기" />
+
+    <Button
+        android:id="@+id/btnWeb"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="홈 페이지 열기" />
+
+    <Button
+        android:id="@+id/btnGoogle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="구글 맵 열기" />
+
+    <Button
+        android:id="@+id/btnSearch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="구글 검색하기" />
+
+    <Button
+        android:id="@+id/btnSms"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="문자 보내기" />
+
+    <Button
+        android:id="@+id/btnPhoto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="사진 찍기" />
+
+</LinearLayout>
+</script>
+<script type="text/plain" data-file="Ex1020.java" data-mod="10">
+package com.example.chapter10;
+
+import android.app.SearchManager;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.provider.MediaStore;
+import android.view.View;
+import android.widget.Button;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class Ex1020 extends AppCompatActivity {
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.ex1020_main);
+        setTitle("암시적 인텐트 예제");
+
+        Button btnDial = (Button) findViewById(R.id.btnDial);
+        Button btnWeb = (Button) findViewById(R.id.btnWeb);
+        Button btnGoogle = (Button) findViewById(R.id.btnGoogle);
+        Button btnSearch = (Button) findViewById(R.id.btnSearch);
+        Button btnSms = (Button) findViewById(R.id.btnSms);
+        Button btnPhoto = (Button) findViewById(R.id.btnPhoto);
+
+        btnDial.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                Uri uri = Uri.parse("tel:010-1234-5678");
+                Intent intent = new Intent(Intent.ACTION_DIAL, uri);
+                startActivity(intent);
+            }
+        });
+
+        btnWeb.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                Uri uri = Uri.parse("http://m.hanbit.co.kr");
+                Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+                startActivity(intent);
+            }
+        });
+
+        btnGoogle.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                Uri uri = Uri.parse("https://maps.google.co.kr/maps?q="
+                        + 37.559133 + "," + 126.927824);
+                Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+                startActivity(intent);
+            }
+        });
+
+        btnSearch.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                Intent intent = new Intent(Intent.ACTION_WEB_SEARCH);
+                intent.putExtra(SearchManager.QUERY, "안드로이드");
+                startActivity(intent);
+            }
+        });
+
+        btnSms.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                Intent intent = new Intent(Intent.ACTION_SENDTO);
+                intent.putExtra("sms_body", "안녕하세요?");
+                intent.setData(Uri.parse("smsto:" + Uri.encode("010-1234-4567")));
+                startActivity(intent);
+            }
+        });
+
+        btnPhoto.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+                startActivity(intent);
+            }
+        });
+    }
+
+}
+</script>
+<script type="text/plain" data-file="AndroidManifest.xml (전화·지도용 권한, <application 위에)">
+<uses-permission android:name="android.permission.CALL_PHONE"/>
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+</script>
+<div class="tip">강의 강조: 전화 걸기·구글 맵을 쓰려면 위 권한 3줄을 <code>&lt;application</code> <b>위</b>에 먼저. 119 전화 = <code>new Intent(Intent.ACTION_DIAL, Uri.parse("tel:/119"))</code>. 명시적 = 갈 화면(<code>X.class</code>)을 직접 씀, 암시적 = 약속된 액션(<code>ACTION_DIAL</code>, <code>ACTION_VIEW</code>, <code>ACTION_SENDTO</code> …)만 지정.</div>
+<div class="warn">에뮬레이터에 그 일을 할 앱이 없으면(예: 검색) <code>ActivityNotFoundException</code>으로 멈춘다. 전화는 <code>ACTION_DIAL</code>(다이얼 화면만, 권한 필요 없음). <code>ACTION_CALL</code>은 권한이 필요하니 쓰지 않는다.</div>
+
+<h2 id="s1005">10-5 생명주기 로그 <span class="src">교재 예제 10-21·10-23</span></h2>
+<p class="lead">Logcat 검색창에 <code>액티비티 테스트</code>를 넣고 본다. 실행: Create → Start → Resume. 전화 걸기(가려짐): Pause → Stop. 돌아옴: Restart → Start → Resume. 끝내기: Pause → Stop → Destroy.</p>
+<script type="text/plain" data-file="res/layout/ex1023_main.xml" data-mod="10">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical" >
+
+    <Button
+        android:id="@+id/btnDial"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="전화걸기" />
+
+    <Button
+        android:id="@+id/btnFinish"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="끝내기" />
+
+</LinearLayout>
+</script>
+<script type="text/plain" data-file="Ex1023.java" data-mod="10">
+package com.example.chapter10;
+
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class Ex1023 extends AppCompatActivity {
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.ex1023_main);
+        setTitle("액티비티 테스트 예제");
+        android.util.Log.i("액티비티 테스트", "onCreate()");
+
+        Button btnDial = (Button) findViewById(R.id.btnDial);
+        btnDial.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                Uri uri = Uri.parse("tel:010-1234-5678");
+                Intent intent = new Intent(Intent.ACTION_DIAL, uri);
+                startActivity(intent);
+            }
+        });
+
+        Button btnFinish = (Button) findViewById(R.id.btnFinish);
+        btnFinish.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                finish();
+            }
+        });
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        android.util.Log.i("액티비티 테스트", "onDestroy()");
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        android.util.Log.i("액티비티 테스트", "onPause()");
+    }
+
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        android.util.Log.i("액티비티 테스트", "onRestart()");
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        android.util.Log.i("액티비티 테스트", "onResume()");
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        android.util.Log.i("액티비티 테스트", "onStart()");
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        android.util.Log.i("액티비티 테스트", "onStop()");
+    }
+
+}
+</script>
+
+<h2 id="s1006">10-6 RatingBar <span class="src">교재 예제 10-6·10-7</span></h2>
+<script type="text/plain" data-file="res/layout/ex1007_main.xml" data-mod="10">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical" >
+
+    <RatingBar
+        android:id="@+id/ratingBar1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+    <RatingBar
+        android:id="@+id/ratingBar2"
+        style="?android:attr/ratingBarStyleSmall"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:numStars="10"
+        android:stepSize="1" />
+
+    <RatingBar
+        android:id="@+id/ratingBar3"
+        style="?android:attr/ratingBarStyleIndicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:rating="1.5" />
+
+    <Button
+        android:id="@+id/btnInc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="증가시키기" />
+
+    <Button
+        android:id="@+id/btnDec"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="감소시키기" />
+
+</LinearLayout>
+</script>
+<script type="text/plain" data-file="Ex1007.java" data-mod="10">
+package com.example.chapter10;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.RatingBar;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class Ex1007 extends AppCompatActivity {
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.ex1007_main);
+        final RatingBar rating1, rating2, rating3;
+        Button btnInc, btnDec;
+
+        rating1 = (RatingBar) findViewById(R.id.ratingBar1);
+        rating2 = (RatingBar) findViewById(R.id.ratingBar2);
+        rating3 = (RatingBar) findViewById(R.id.ratingBar3);
+        btnInc = (Button) findViewById(R.id.btnInc);
+        btnDec = (Button) findViewById(R.id.btnDec);
+
+        btnInc.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                rating1.setRating(rating1.getRating() + rating1.getStepSize());
+                rating2.setRating(rating2.getRating() + rating2.getStepSize());
+                rating3.setRating(rating3.getRating() + rating3.getStepSize());
+            }
+        });
+
+        btnDec.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                rating1.setRating(rating1.getRating() - rating1.getStepSize());
+                rating2.setRating(rating2.getRating() - rating2.getStepSize());
+                rating3.setRating(rating3.getRating() - rating3.getStepSize());
+            }
+        });
+    }
+
+}
+</script>
+
+<!-- ===================== 11장 ===================== -->
+
+<h2 id="s1101">11-1 ListView 기본 <span class="src">교재 예제 11-2 방식</span></h2>
+<p class="lead">데이터(배열) → 어댑터 → <code>setAdapter</code>. 항목을 누르면 Toast. <code>arg2</code> = 누른 항목 위치(0부터).</p>
+<script type="text/plain" data-file="AndroidManifest.xml (11장 전부, application 안에 추가)">
+<activity android:name=".Ex1102" android:exported="true"/>
+<activity android:name=".Ex1103" android:exported="true"/>
+<activity android:name=".Ex1105" android:exported="true"/>
+<activity android:name=".Self1101" android:exported="true"/>
+<activity android:name=".Self1102" android:exported="true"/>
+<activity android:name=".Self1103" android:exported="true"/>
+</script>
+<script type="text/plain" data-file="res/layout/ex1102_main.xml" data-mod="11">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical" >
+
+    <ListView
+        android:id="@+id/listView1"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</LinearLayout>
+</script>
+<script type="text/plain" data-file="Ex1102.java" data-mod="11">
+package com.example.chapter11;   // ← 바꾸기: 내 프로젝트 패키지
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.ListView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class Ex1102 extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.ex1102_main);
+        setTitle("리스트뷰 테스트");
+
+        final String[] mid = { "히어로즈", "24시", "로스트", "로스트룸", "스몰빌", "탐정몽크",
+                "빅뱅이론", "프렌즈", "덱스터", "글리", "가쉽걸", "테이큰", "슈퍼내추럴", "브이" };
+
+        ListView list = (ListView) findViewById(R.id.listView1);
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(this,
+                android.R.layout.simple_list_item_1, mid);
+        list.setAdapter(adapter);
+
+        list.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            public void onItemClick(AdapterView<?> arg0, View arg1, int arg2, long arg3) {
+                Toast.makeText(getApplicationContext(), mid[arg2],
+                        Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+}
+</script>
+
+<h2 id="s1102">11-2 여러 개 선택 <span class="src">교재 예제 11-3 + 선택 확인 버튼</span></h2>
+<p class="lead">체크박스 목록 = <code>simple_list_item_multiple_choice</code> + <code>CHOICE_MODE_MULTIPLE</code> <b>둘 다</b>. 하나만 고르는 라디오 목록은 아래 "변형".</p>
+<script type="text/plain" data-file="res/layout/ex1103_main.xml" data-mod="11">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical" >
+
+    <Button
+        android:id="@+id/btnCheck"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="선택 확인" />
+
+    <ListView
+        android:id="@+id/listView1"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</LinearLayout>
+</script>
+<script type="text/plain" data-file="Ex1103.java" data-mod="11">
+package com.example.chapter11;   // ← 바꾸기: 내 프로젝트 패키지
+
+import android.os.Bundle;
+import android.util.SparseBooleanArray;
+import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.ListView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class Ex1103 extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.ex1103_main);
+        setTitle("리스트뷰 여러 개 선택");
+
+        final String[] mid = { "히어로즈", "24시", "로스트", "로스트룸", "스몰빌", "탐정몽크",
+                "빅뱅이론", "프렌즈", "덱스터", "글리", "가쉽걸", "테이큰", "슈퍼내추럴", "브이" };
+
+        final ListView list = (ListView) findViewById(R.id.listView1);
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(this,
+                android.R.layout.simple_list_item_multiple_choice, mid);
+        list.setChoiceMode(ListView.CHOICE_MODE_MULTIPLE);
+        list.setAdapter(adapter);
+
+        // 체크된 항목 이름을 모아서 Toast
+        Button btnCheck = (Button) findViewById(R.id.btnCheck);
+        btnCheck.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                SparseBooleanArray checked = list.getCheckedItemPositions();
+                String result = "";
+                for (int i = 0; i < mid.length; i++) {
+                    if (checked.get(i))
+                        result += mid[i] + " ";
+                }
+                Toast.makeText(getApplicationContext(), "선택: " + result,
+                        Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+}
+</script>
+<script type="text/plain" data-file="변형: 하나만 고르기 (라디오 목록)">
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(this,
+                android.R.layout.simple_list_item_single_choice, mid);
+        list.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
+        list.setAdapter(adapter);
+
+        // 확인 버튼 안에서: 고른 위치 하나 (안 골랐으면 -1)
+        int pos = list.getCheckedItemPosition();
+        if (pos != -1)
+            Toast.makeText(getApplicationContext(), mid[pos], Toast.LENGTH_SHORT).show();
+</script>
+
+<h2 id="s1103">11-3 항목 추가·삭제 <span class="src">교재 예제 11-5 방식</span></h2>
+<p class="lead">배열 대신 <code>ArrayList</code>. <code>add</code>/<code>remove</code> 뒤에 <b><code>adapter.notifyDataSetChanged()</code></b>를 해야 화면이 바뀐다. 길게 누르면 삭제.</p>
+<script type="text/plain" data-file="res/layout/ex1105_main.xml" data-mod="11">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical" >
+
+    <EditText
+        android:id="@+id/edtItem"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <Button
+        android:id="@+id/btnAdd"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="항목 추가" />
+
+    <ListView
+        android:id="@+id/listView1"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</LinearLayout>
+</script>
+<script type="text/plain" data-file="Ex1105.java" data-mod="11">
+package com.example.chapter11;   // ← 바꾸기: 내 프로젝트 패키지
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ListView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.util.ArrayList;
+
+public class Ex1105 extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.ex1105_main);
+        setTitle("리스트뷰 항목 추가·삭제");
+
+        final ArrayList<String> midList = new ArrayList<String>();
+        ListView list = (ListView) findViewById(R.id.listView1);
+
+        final ArrayAdapter<String> adapter = new ArrayAdapter<String>(this,
+                android.R.layout.simple_list_item_1, midList);
+        list.setAdapter(adapter);
+
+        final EditText edtItem = (EditText) findViewById(R.id.edtItem);
+        Button btnAdd = (Button) findViewById(R.id.btnAdd);
+
+        btnAdd.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                midList.add(edtItem.getText().toString());
+                adapter.notifyDataSetChanged();
+            }
+        });
+
+        list.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
+            public boolean onItemLongClick(AdapterView<?> parent, View view,
+                                           int position, long id) {
+                Toast.makeText(getApplicationContext(), midList.get(position) + " 삭제",
+                        Toast.LENGTH_SHORT).show();
+                midList.remove(position);
+                adapter.notifyDataSetChanged();
+                return false;
+            }
+        });
+    }
+}
+</script>
+<div class="tip"><b>변형:</b> 빈칸은 안 넣으려면 add 앞에 <code>if (edtItem.getText().toString().equals("")) return;</code>. 넣은 뒤 칸 비우기는 <code>edtItem.setText("");</code>. 짧게 눌러 삭제는 <code>setOnItemClickListener</code> 안에 같은 두 줄.</div>
+
+<h2 id="s1104">11-4 GridView + 대화상자 <span class="src">교재 예제 11-8~11-11 · 직접풀어보기 11-1 방식</span></h2>
+<p class="lead">포스터 격자. 포스터를 누르면 대화상자에 큰 포스터, 제목에 영화 이름. 그림 <code>mov01</code>~<code>mov10</code>을 <code>res/drawable</code>에 복사 (이름이 다르면 <code>posterID</code>만 바꾸기).</p>
+<script type="text/plain" data-file="res/layout/self1101_main.xml" data-mod="11">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical" >
+
+    <GridView
+        android:id="@+id/gridView1"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:numColumns="4" />
+
+</LinearLayout>
+</script>
+<script type="text/plain" data-file="res/layout/dialog1101.xml" data-mod="11">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical" >
+
+    <ImageView
+        android:id="@+id/ivPoster"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+</LinearLayout>
+</script>
+<script type="text/plain" data-file="Self1101.java" data-mod="11">
+package com.example.chapter11;   // ← 바꾸기: 내 프로젝트 패키지
+
+import android.app.AlertDialog;
+import android.content.Context;
+import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import android.widget.GridView;
+import android.widget.ImageView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class Self1101 extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.self1101_main);
+        setTitle("그리드뷰 영화 포스터");
+
+        // 직접 풀어보기 11-1: 액션바에 아이콘 (테마에 액션바가 없으면 그냥 넘어감)
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayShowHomeEnabled(true);
+            getSupportActionBar().setIcon(R.mipmap.ic_launcher);
+        }
+
+        final GridView gv = (GridView) findViewById(R.id.gridView1);
+        MyGridAdapter gAdapter = new MyGridAdapter(this);
+        gv.setAdapter(gAdapter);
+    }
+
+    public class MyGridAdapter extends BaseAdapter {
+        Context context;
+
+        public MyGridAdapter(Context c) {
+            context = c;
+        }
+
+        Integer[] posterID = { R.drawable.mov01, R.drawable.mov02,     // ← 바꾸기: 내 그림 이름
+                R.drawable.mov03, R.drawable.mov04, R.drawable.mov05,
+                R.drawable.mov06, R.drawable.mov07, R.drawable.mov08,
+                R.drawable.mov09, R.drawable.mov10 };
+
+        String[] posterTitle = { "써니", "완득이", "괴물", "라디오스타", "비열한 거리",
+                "왕의 남자", "아일랜드", "웰컴투 동막골", "헬보이", "백 투 더 퓨처" };
+
+        public int getCount() {
+            return posterID.length;          // 0이면 아무것도 안 보임
+        }
+
+        public Object getItem(int position) {
+            return null;
+        }
+
+        public long getItemId(int position) {
+            return 0;
+        }
+
+        public View getView(int position, View convertView, ViewGroup parent) {
+            ImageView imageview = new ImageView(context);
+            imageview.setLayoutParams(new GridView.LayoutParams(200, 300));
+            imageview.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            imageview.setPadding(5, 5, 5, 5);
+            imageview.setImageResource(posterID[position]);
+
+            final int pos = position;
+            imageview.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    View dialogView = (View) View.inflate(Self1101.this,
+                            R.layout.dialog1101, null);
+                    AlertDialog.Builder dlg = new AlertDialog.Builder(Self1101.this);
+                    ImageView ivPoster = (ImageView) dialogView.findViewById(R.id.ivPoster);
+                    ivPoster.setImageResource(posterID[pos]);
+                    dlg.setTitle(posterTitle[pos]);
+                    dlg.setIcon(R.mipmap.ic_launcher);       // 교재: R.drawable.movie_icon
+                    dlg.setView(dialogView);
+                    dlg.setNegativeButton("닫기", null);
+                    dlg.show();
+                }
+            });
+
+            return imageview;                // null이면 앱이 멈춤
+        }
+    }
+}
+</script>
+<div class="warn">대화상자 안의 ImageView는 <b><code>dialogView.findViewById</code></b>로 찾는다. 그냥 <code>findViewById</code>면 null이 나와 다음 줄에서 멈춘다.</div>
+<div class="tip"><b>교재 실습 11-1(강의) 원형으로 바꾸려면:</b> ① <code>posterID</code>의 10개 줄을 세 번 더 붙여 <b>40개</b> (<code>getCount()</code> = 40) ② <code>dlg.setTitle("큰 포스터");</code> ③ <code>posterTitle</code>과 액션바 아이콘 줄은 지우기. 레이아웃 이름은 교재 <code>dialog.xml</code> = 여기 <code>dialog1101.xml</code>. <code>numColumns</code>는 꼭 지정(실습은 4), 칸 크기 <code>GridView.LayoutParams(200, 300)</code>, <code>setPadding(왼, 위, 오른, 아래)</code>. BaseAdapter 메서드 4개는 클래스 이름에 커서 두고 <b>Ctrl+I</b>.</div>
+
+<h2 id="s1105">11-5 Gallery + 사용자 토스트 <span class="src">교재 예제 11-12~11-15 · 직접풀어보기 11-2 방식</span></h2>
+<p class="lead">가로로 넘기는 포스터. 누르면 아래 큰 ImageView에 포스터, 내가 만든 레이아웃의 Toast에 영화 제목. Gallery에 줄이 그어져도(deprecated) 실행된다.</p>
+<script type="text/plain" data-file="res/layout/self1102_main.xml" data-mod="11">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical" >
+
+    <Gallery
+        android:id="@+id/gallery1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:spacing="5dp" />
+
+    <ImageView
+        android:id="@+id/ivPoster"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="20dp" />
+
+</LinearLayout>
+</script>
+<script type="text/plain" data-file="res/layout/toast1102.xml" data-mod="11">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="#FFFF00"
+    android:orientation="vertical"
+    android:padding="10dp" >
+
+    <TextView
+        android:id="@+id/tvToast"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="#000000"
+        android:textSize="20dp" />
+
+</LinearLayout>
+</script>
+<script type="text/plain" data-file="Self1102.java" data-mod="11">
+package com.example.chapter11;   // ← 바꾸기: 내 프로젝트 패키지
+
+import android.content.Context;
+import android.os.Bundle;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import android.widget.Gallery;
+import android.widget.ImageView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+@SuppressWarnings("deprecation")
+public class Self1102 extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.self1102_main);
+        setTitle("갤러리 영화 포스터");
+
+        Gallery gallery = (Gallery) findViewById(R.id.gallery1);
+        MyGalleryAdapter galAdapter = new MyGalleryAdapter(this);
+        gallery.setAdapter(galAdapter);
+    }
+
+    public class MyGalleryAdapter extends BaseAdapter {
+        Context context;
+
+        Integer[] posterID = { R.drawable.mov01, R.drawable.mov02,     // ← 바꾸기: 내 그림 이름
+                R.drawable.mov03, R.drawable.mov04, R.drawable.mov05,
+                R.drawable.mov06, R.drawable.mov07, R.drawable.mov08,
+                R.drawable.mov09, R.drawable.mov10 };
+
+        String[] posterTitle = { "써니", "완득이", "괴물", "라디오스타", "비열한 거리",
+                "왕의 남자", "아일랜드", "웰컴투 동막골", "헬보이", "백 투 더 퓨처" };
+
+        public MyGalleryAdapter(Context c) {
+            context = c;
+        }
+
+        public int getCount() {
+            return posterID.length;
+        }
+
+        public Object getItem(int position) {
+            return null;
+        }
+
+        public long getItemId(int position) {
+            return 0;
+        }
+
+        public View getView(int position, View convertView, ViewGroup parent) {
+            ImageView imageview = new ImageView(context);
+            imageview.setLayoutParams(new Gallery.LayoutParams(200, 300));
+            imageview.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            imageview.setPadding(5, 5, 5, 5);
+            imageview.setImageResource(posterID[position]);
+
+            final int pos = position;
+            imageview.setOnTouchListener(new View.OnTouchListener() {
+                public boolean onTouch(View v, MotionEvent event) {
+                    // 메인 화면의 큰 ImageView (메인 레이아웃이라 그냥 findViewById)
+                    ImageView ivPoster = (ImageView) findViewById(R.id.ivPoster);
+                    ivPoster.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                    ivPoster.setImageResource(posterID[pos]);
+
+                    // 직접 풀어보기 11-2: 내가 만든 레이아웃으로 Toast
+                    Toast toast = new Toast(getApplicationContext());
+                    View toastView = (View) View.inflate(Self1102.this,
+                            R.layout.toast1102, null);
+                    TextView tvToast = (TextView) toastView.findViewById(R.id.tvToast);
+                    tvToast.setText(posterTitle[pos]);
+                    toast.setView(toastView);
+                    toast.show();
+                    return false;
+                }
+            });
+
+            return imageview;
+        }
+    }
+}
+</script>
+<div class="tip"><b>교재 실습 11-2(강의) 원형:</b> 포스터는 <code>mov11</code>~<code>mov20</code>(그리드뷰와 다른 10장), Toast 부분 없이 아래 ImageView에만 출력. 갤러리 <code>spacing="5dp"</code>, 큰 ImageView <code>padding="20dp"</code>. 그리드뷰는 <code>setOnClickListener</code>, 갤러리는 <b><code>setOnTouchListener</code></b>(<code>onTouch</code>, boolean 반환).</div>
+<div class="tip"><b>변형:</b> 사용자 토스트가 아니라 그냥 제목만이면 Toast 부분을 <code>Toast.makeText(getApplicationContext(), posterTitle[pos], Toast.LENGTH_SHORT).show();</code> 한 줄로.</div>
+
+<h2 id="s1106">11-6 Spinner <span class="src">교재 예제 11-16·11-17 · 직접풀어보기 11-3 방식</span></h2>
+<p class="lead">드롭다운에서 영화를 고르면 아래에 그 포스터. Spinner는 <code>OnItemSelectedListener</code>, 메서드 <b>2개</b>(<code>onItemSelected</code>, <code>onNothingSelected</code>)를 다 써야 한다.</p>
+<script type="text/plain" data-file="res/layout/self1103_main.xml" data-mod="11">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical" >
+
+    <Spinner
+        android:id="@+id/spinner1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <ImageView
+        android:id="@+id/ivPoster"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="20dp" />
+
+</LinearLayout>
+</script>
+<script type="text/plain" data-file="Self1103.java" data-mod="11">
+package com.example.chapter11;   // ← 바꾸기: 내 프로젝트 패키지
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.ImageView;
+import android.widget.Spinner;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class Self1103 extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.self1103_main);
+        setTitle("스피너 테스트");
+
+        final String[] movie = { "써니", "완득이", "괴물", "라디오스타", "비열한 거리",
+                "왕의 남자", "아일랜드", "웰컴투 동막골", "헬보이", "백 투 더 퓨처" };
+
+        final Integer[] posterID = { R.drawable.mov01, R.drawable.mov02,   // ← 바꾸기: 내 그림 이름
+                R.drawable.mov03, R.drawable.mov04, R.drawable.mov05,
+                R.drawable.mov06, R.drawable.mov07, R.drawable.mov08,
+                R.drawable.mov09, R.drawable.mov10 };
+
+        Spinner spinner = (Spinner) findViewById(R.id.spinner1);
+        final ImageView ivPoster = (ImageView) findViewById(R.id.ivPoster);
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(this,
+                android.R.layout.simple_spinner_item, movie);
+        spinner.setAdapter(adapter);
+
+        spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            public void onItemSelected(AdapterView<?> arg0, View arg1, int arg2, long arg3) {
+                ivPoster.setImageResource(posterID[arg2]);
+            }
+
+            public void onNothingSelected(AdapterView<?> arg0) {
+            }
+        });
+    }
+}
+</script>
+<script type="text/plain" data-file="교재 예제 11-17 원형 (강의): 포스터 없이 목록만 → onCreate 안">
+        setTitle("스피너 테스트");
+
+        final String[] movie = { "쿵푸팬더", "짱구는 못말려", "아저씨", "아바타", "대부",
+                "국가대표", "토이스토리3", "마당을 나온 암탉", "죽은 시인의 사회", "서유기" };
+
+        Spinner spinner = (Spinner) findViewById(R.id.spinner1);
+
+        ArrayAdapter<String> adapter;
+        adapter = new ArrayAdapter<String>(this,
+                android.R.layout.simple_spinner_item, movie);   // 스피너 형식
+        spinner.setAdapter(adapter);
+</script>
+
+<!-- ===================== 12장 ===================== -->
+
+<h2 id="s1201">12-1 SQL 명령과 adb <span class="src">교재 실습 12-1 · 직접풀어보기 12-1형</span></h2>
+<p class="lead">문자열 값은 작은따옴표 <code>'…'</code>, 숫자는 따옴표 없이. UPDATE·DELETE에 <code>WHERE</code>를 빼면 <b>모든 행</b>이 바뀐다.</p>
+<script type="text/plain" data-file="SQL (교재 실습 12-1 네이버 DB, 강의 그대로)">
+CREATE TABLE userTable (id char(4), userName char(15), email char(15), birthYear int);
+.table
+.schema userTable
+
+INSERT INTO userTable VALUES('john', 'John Bann', 'john@naver.com', 1990);
+INSERT INTO userTable VALUES('kim', 'Kim Chi', 'kim@daum.net', 1992);
+INSERT INTO userTable VALUES('lee', 'Lee Pal', 'lee@paran.com', 1988);
+INSERT INTO userTable VALUES('park', 'Park Su', 'park@gmail.com', 1980);
+
+.header on
+.mode column
+SELECT * FROM userTable;
+SELECT id, birthYear FROM userTable WHERE birthYear <= 1990;
+SELECT * FROM userTable WHERE id = 'park';
+
+UPDATE userTable SET userName = 'kangwon' WHERE id = 'kim';
+DELETE FROM userTable WHERE id = 'kim';
+DROP TABLE userTable;
+</script>
+<div class="tip">SQL문은 대소문자 무관, 끝에 <b><code>;</code></b>. SQLite 자체 명령(<code>.table</code> <code>.schema</code> <code>.header on</code> <code>.mode column</code> <code>.exit</code>)은 <b>점으로 시작</b>, <code>;</code> 없음. <code>DELETE FROM userTable;</code>은 행만 전부 지움(테이블은 남음), <code>DROP TABLE</code>은 테이블째 지움.</div>
+<script type="text/plain" data-file="SQL (직접풀어보기 12-1형: 제품 테이블)">
+CREATE TABLE product (prodName CHAR(10), price INT, mDate CHAR(8), company CHAR(10), amount INT);
+INSERT INTO product VALUES('TV', 100, '20170722', 'Samsung', 55);
+SELECT * FROM product;
+SELECT prodName, price FROM product WHERE price >= 100;
+UPDATE product SET price = 90 WHERE prodName = 'TV';
+DELETE FROM product WHERE prodName = 'TV';
+DROP TABLE IF EXISTS product;
+</script>
+<script type="text/plain" data-file="adb로 새 DB 만들기 (실습 12-1, 에뮬레이터를 켠 상태에서)">
+cd C:\Users\사용자명\AppData\Local\Android\Sdk\platform-tools
+adb root
+adb shell
+cd /data/data/com.example.chapter12
+ls -l
+mkdir databases
+cd databases
+sqlite3 naverDB
+</script>
+<script type="text/plain" data-file="adb로 앱 DB 확인 (실습 12-2, Android Studio 아래 Terminal 탭)">
+adb root
+adb shell
+cd /data/data/com.example.chapter12/databases
+ls
+sqlite3 groupDB
+.header on
+.mode column
+SELECT * FROM groupTBL;
+.exit
+exit
+</script>
+<div class="warn"><code>adb</code>가 없다고 나오면 SDK의 <code>platform-tools</code> 폴더에서 실행. <code>adb root</code>는 Google Play가 <b>없는</b> 에뮬레이터 이미지에서만 된다. 패키지 이름(<code>com.example.chapter12</code>)은 내 프로젝트 것으로.</div>
+
+<h2 id="s1202">12-2 가수 그룹 DB 앱 <span class="src">교재 예제 12-2~12-7 · 직접풀어보기 12-2 방식</span></h2>
+<p class="lead">버튼 5개: 초기화 / 입력 / 수정 / 삭제 / 조회. 입력·수정·삭제 뒤 <code>btnSelect.callOnClick()</code>으로 결과를 바로 다시 보여 준다(직접풀어보기 12-2). 빈칸·중복 이름에서 앱이 멈추지 않게 확인 줄을 덧붙였다(<code>// (덧붙임)</code>).</p>
+<script type="text/plain" data-file="AndroidManifest.xml (application 안에 추가)">
+<activity android:name=".Self1202" android:exported="true"/>
+</script>
+<script type="text/plain" data-file="res/layout/self1202_main.xml" data-mod="12">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="8dp"
+        android:orientation="horizontal" >
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="이름 : "
+            android:textSize="20dp" />
+
+        <EditText
+            android:id="@+id/edtName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="8dp"
+        android:orientation="horizontal" >
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="인원 : "
+            android:textSize="20dp" />
+
+        <EditText
+            android:id="@+id/edtNumber"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal" >
+
+        <Button
+            android:id="@+id/btnInit"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="초기화" />
+
+        <Button
+            android:id="@+id/btnInsert"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="입력" />
+
+        <Button
+            android:id="@+id/btnUpdate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="수정" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal" >
+
+        <Button
+            android:id="@+id/btnDelete"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="삭제" />
+
+        <Button
+            android:id="@+id/btnSelect"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="조회" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="8dp"
+        android:orientation="horizontal" >
+
+        <EditText
+            android:id="@+id/edtNameResult"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_margin="4dp"
+            android:layout_weight="1"
+            android:background="#00FF00"
+            android:gravity="top|center_horizontal"
+            android:inputType="textMultiLine"
+            android:padding="10dp" />
+
+        <EditText
+            android:id="@+id/edtNumberResult"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_margin="4dp"
+            android:layout_weight="1"
+            android:background="#00FF00"
+            android:gravity="top|center_horizontal"
+            android:inputType="textMultiLine"
+            android:padding="10dp" />
+    </LinearLayout>
+
+</LinearLayout>
+</script>
+<script type="text/plain" data-file="Self1202.java" data-mod="12">
+package com.example.chapter12;   // ← 바꾸기: 내 프로젝트 패키지
+
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class Self1202 extends AppCompatActivity {
+
+    myDBHelper myHelper;
+    EditText edtName, edtNumber, edtNameResult, edtNumberResult;
+    Button btnInit, btnInsert, btnUpdate, btnDelete, btnSelect;
+    SQLiteDatabase sqlDB;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.self1202_main);
+        setTitle("가수 그룹 관리 DB");
+
+        edtName = (EditText) findViewById(R.id.edtName);
+        edtNumber = (EditText) findViewById(R.id.edtNumber);
+        edtNameResult = (EditText) findViewById(R.id.edtNameResult);
+        edtNumberResult = (EditText) findViewById(R.id.edtNumberResult);
+
+        btnInit = (Button) findViewById(R.id.btnInit);
+        btnInsert = (Button) findViewById(R.id.btnInsert);
+        btnUpdate = (Button) findViewById(R.id.btnUpdate);
+        btnDelete = (Button) findViewById(R.id.btnDelete);
+        btnSelect = (Button) findViewById(R.id.btnSelect);
+
+        myHelper = new myDBHelper(this);
+
+        // 초기화: 테이블을 지우고 다시 만든다
+        btnInit.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                sqlDB = myHelper.getWritableDatabase();
+                myHelper.onUpgrade(sqlDB, 1, 2);    // 숫자는 아무거나
+                sqlDB.close();
+                btnSelect.callOnClick();
+            }
+        });
+
+        // 입력: INSERT
+        btnInsert.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                String name = edtName.getText().toString();
+                String number = edtNumber.getText().toString();
+                // (덧붙임) 빈칸이면 SQL 문법 오류로 멈추므로 막기
+                if (name.equals("") || number.equals("")) {
+                    Toast.makeText(getApplicationContext(), "이름과 인원을 모두 입력하세요",
+                            Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                sqlDB = myHelper.getWritableDatabase();
+                try {
+                    sqlDB.execSQL("INSERT INTO groupTBL VALUES ( '" + name + "' , "
+                            + number + ");");
+                    Toast.makeText(getApplicationContext(), "입력됨",
+                            Toast.LENGTH_SHORT).show();
+                } catch (Exception e) {
+                    // (덧붙임) PRIMARY KEY라 같은 이름을 또 넣으면 오류
+                    Toast.makeText(getApplicationContext(), "이미 있는 그룹 이름입니다",
+                            Toast.LENGTH_SHORT).show();
+                }
+                sqlDB.close();
+                btnSelect.callOnClick();
+            }
+        });
+
+        // 수정: UPDATE (이름이 같은 행의 인원을 바꾼다)
+        btnUpdate.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                String name = edtName.getText().toString();
+                String number = edtNumber.getText().toString();
+                if (name.equals("") || number.equals("")) {          // (덧붙임)
+                    Toast.makeText(getApplicationContext(), "이름과 인원을 모두 입력하세요",
+                            Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                sqlDB = myHelper.getWritableDatabase();
+                sqlDB.execSQL("UPDATE groupTBL SET gNumber = " + number
+                        + " WHERE gName = '" + name + "';");
+                sqlDB.close();
+                Toast.makeText(getApplicationContext(), "수정됨",
+                        Toast.LENGTH_SHORT).show();
+                btnSelect.callOnClick();
+            }
+        });
+
+        // 삭제: DELETE (이름이 같은 행)
+        btnDelete.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                String name = edtName.getText().toString();
+                if (!name.equals("")) {          // != "" 로 쓰면 안 됨
+                    sqlDB = myHelper.getWritableDatabase();
+                    sqlDB.execSQL("DELETE FROM groupTBL WHERE gName = '" + name + "';");
+                    sqlDB.close();
+                    Toast.makeText(getApplicationContext(), "삭제됨",
+                            Toast.LENGTH_SHORT).show();
+                }
+                btnSelect.callOnClick();
+            }
+        });
+
+        // 조회: SELECT → Cursor로 한 행씩
+        btnSelect.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                sqlDB = myHelper.getReadableDatabase();
+                Cursor cursor;
+                cursor = sqlDB.rawQuery("SELECT * FROM groupTBL;", null);
+
+                String strNames = "그룹 이름" + "\r\n" + "--------" + "\r\n";
+                String strNumbers = "인원" + "\r\n" + "--------" + "\r\n";
+
+                while (cursor.moveToNext()) {
+                    strNames += cursor.getString(0) + "\r\n";
+                    strNumbers += cursor.getString(1) + "\r\n";
+                }
+
+                edtNameResult.setText(strNames);
+                edtNumberResult.setText(strNumbers);
+
+                cursor.close();
+                sqlDB.close();
+            }
+        });
+    }
+
+    public class myDBHelper extends SQLiteOpenHelper {
+        public myDBHelper(Context context) {
+            super(context, "groupDB", null, 1);     // (context, DB 이름, null, 버전)
+        }
+
+        @Override
+        public void onCreate(SQLiteDatabase db) {   // DB 파일이 없을 때 한 번
+            db.execSQL("CREATE TABLE groupTBL ( gName CHAR(20) PRIMARY KEY, gNumber INTEGER);");
+        }
+
+        @Override
+        public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+            db.execSQL("DROP TABLE IF EXISTS groupTBL");
+            onCreate(db);
+        }
+    }
+}
+</script>
+<div class="warn">테이블 모양(<code>CREATE TABLE</code>)을 고쳤는데 그대로면: <code>onCreate</code>는 DB 파일이 없을 때 한 번만 불린다. <b>초기화 버튼</b>을 누르거나, 앱을 지우고 다시 실행하거나, 생성자의 버전 숫자를 올린다.</div>
+
+<h2 id="s1203">12-3 변형 대비 SQL <span class="src">12-2 조회 버튼 안의 rawQuery 줄만 바꾸기</span></h2>
+<p class="lead">아래 코드는 <b>조회 버튼 onClick 안</b>에 그대로 들어간다 (<code>sqlDB</code>, <code>edtName</code>은 12-2 것).</p>
+<script type="text/plain" data-file="이름으로 검색 / 정렬 / 포함" data-snip="12">
+                // 이름이 똑같은 그룹만
+                cursor = sqlDB.rawQuery("SELECT * FROM groupTBL WHERE gName = '"
+                        + edtName.getText().toString() + "';", null);
+
+                // 인원 많은 순 (적은 순은 ASC)
+                cursor = sqlDB.rawQuery("SELECT * FROM groupTBL ORDER BY gNumber DESC;", null);
+
+                // 이름에 그 글자가 들어간 그룹
+                cursor = sqlDB.rawQuery("SELECT * FROM groupTBL WHERE gName LIKE '%"
+                        + edtName.getText().toString() + "%';", null);
+
+                // 인원이 5명 이상인 그룹
+                cursor = sqlDB.rawQuery("SELECT * FROM groupTBL WHERE gNumber >= 5;", null);
+</script>
+<script type="text/plain" data-file="그룹 수 · 총 인원 · 평균 (결과가 한 줄)" data-snip="12">
+                sqlDB = myHelper.getReadableDatabase();
+                Cursor cursor = sqlDB.rawQuery(
+                        "SELECT COUNT(*), SUM(gNumber), AVG(gNumber) FROM groupTBL;", null);
+                if (cursor.moveToNext()) {
+                    int cnt = cursor.getInt(0);
+                    int sum = cursor.getInt(1);
+                    double avg = cursor.getDouble(2);
+                    Toast.makeText(getApplicationContext(),
+                            "그룹 " + cnt + "개, 총 " + sum + "명, 평균 " + avg + "명",
+                            Toast.LENGTH_SHORT).show();
+                }
+                cursor.close();
+                sqlDB.close();
+</script>
+<script type="text/plain" data-file="이름과 인원을 한 줄로 (EditText 하나에 출력)" data-snip="12">
+                sqlDB = myHelper.getReadableDatabase();
+                Cursor cursor = sqlDB.rawQuery("SELECT * FROM groupTBL;", null);
+                String str = "";
+                while (cursor.moveToNext()) {
+                    str += cursor.getString(0) + " : " + cursor.getInt(1) + "명\r\n";
+                }
+                edtNameResult.setText(str);
+                cursor.close();
+                sqlDB.close();
+</script>
+<div class="tip">열 번호는 <b>0부터</b>: <code>getString(0)</code> = gName, <code>getString(1)</code> 또는 <code>getInt(1)</code> = gNumber. <code>SELECT gNumber, gName</code>처럼 순서를 바꾸면 번호도 바뀐다.</div>
+
+<!-- ===================== 13장 ===================== -->
+
+<h2 id="s1301">13-1 음악 재생 (스위치) <span class="src">교재 예제 13-1·13-2</span></h2>
+<p class="lead"><code>res</code> 오른쪽 클릭 → New → <b>Android Resource Directory</b> → Resource type <code>raw</code> → 만든 <code>raw</code> 폴더에 <code>song1.mp3</code> 복사 (raw 폴더는 처음엔 없다). 켜면 <code>start()</code>, 끄면 <code>stop()</code>. 수업 프로젝트는 <code>chapter13</code>, 패키지 <code>com.example.chapter13</code>.</p>
+<script type="text/plain" data-file="AndroidManifest.xml (13장 13-1~13-4, application 안에 추가)">
+<activity android:name=".Ex1302" android:exported="true"/>
+<activity android:name=".Prac1301" android:exported="true"/>
+<activity android:name=".Ex1308" android:exported="true"/>
+<activity android:name=".Ex1314" android:exported="true"/>
+</script>
+<script type="text/plain" data-file="res/layout/ex1302_main.xml" data-mod="13">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical" >
+
+    <Switch
+        android:id="@+id/switch1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="음악듣기" />
+
+</LinearLayout>
+</script>
+<script type="text/plain" data-file="Ex1302.java" data-mod="13">
+package com.example.chapter13;   // ← 바꾸기: 내 프로젝트 패키지
+
+import android.media.MediaPlayer;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Switch;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class Ex1302 extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.ex1302_main);
+        setTitle("음악 듣기");
+
+        final MediaPlayer mPlayer;
+        mPlayer = MediaPlayer.create(this, R.raw.song1);   // res/raw/song1.mp3  ← 바꾸기: 파일 이름
+
+        final Switch switch1 = (Switch) findViewById(R.id.switch1);
+        switch1.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (switch1.isChecked() == true)
+                    mPlayer.start();      // 켜짐 → 재생
+                else
+                    mPlayer.stop();       // 꺼짐 → 정지
+            }
+        });
+    }
+}
+</script>
+<div class="tip"><b>변형:</b> 끈 뒤 다시 켰는데 소리가 안 나면 <code>stop()</code> 대신 <b><code>pause()</code></b> (멈춘 곳부터 이어서 재생). <code>stop()</code> 뒤에 다시 틀려면 <code>prepare()</code>가 또 필요하다.</div>
+
+<h2 id="s1302">13-2 간단 MP3 플레이어 + 진행 시간 <span class="src">교재 실습 13-1 + 예제 13-15·13-16</span></h2>
+<p class="lead">준비: 앱을 한 번 실행 → <b>Device Explorer</b>(오른쪽 아래)에서 <code>/sdcard</code>(= <code>/storage/emulated/0</code>) 오른쪽 클릭 → <b>Upload</b> → mp3 몇 개. 목록에서 곡 고르고 <b>듣기</b> → 0.2초마다 시크바·진행 시간이 바뀜 → <b>중지</b>. 호출 순서: <code>new MediaPlayer()</code> → <code>setDataSource()</code> → <code>prepare()</code> → <code>start()</code>, 중지는 <code>stop()</code> → <code>reset()</code>.</p>
+<script type="text/plain" data-file="AndroidManifest.xml (13-2용 추가)">
+<!-- ① <manifest> 바로 안, <application 위에 -->
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+<uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/>
+
+<!-- ② <application 태그 속성에 한 줄 (수업 chapter13에는 이미 있음) -->
+android:requestLegacyExternalStorage="true"
+</script>
+<script type="text/plain" data-file="res/layout/prac1301_main.xml" data-mod="13">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="6"
+        android:orientation="horizontal" >
+
+        <ListView
+            android:id="@+id/listViewMP3"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="horizontal" >
+
+        <Button
+            android:id="@+id/btnPlay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="듣기" />
+
+        <Button
+            android:id="@+id/btnStop"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="중지" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="2"
+        android:gravity="left|center"
+        android:orientation="vertical" >
+
+        <TextView
+            android:id="@+id/tvMP3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="실행중인 음악 : " />
+
+        <TextView
+            android:id="@+id/tvTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="진행 시간 : " />
+
+        <SeekBar
+            android:id="@+id/pbMP3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+
+</LinearLayout>
+</script>
+<script type="text/plain" data-file="Prac1301.java" data-mod="13">
+package com.example.chapter13;   // ← 바꾸기: 내 프로젝트 패키지
+
+import android.media.MediaPlayer;
+import android.os.Bundle;
+import android.os.Environment;
+import android.os.SystemClock;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.ListView;
+import android.widget.SeekBar;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+
+import java.io.File;
+import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+
+public class Prac1301 extends AppCompatActivity {
+    ListView listViewMP3;
+    Button btnPlay, btnStop;
+    TextView tvMP3, tvTime;
+    SeekBar pbMP3;
+    ArrayList<String> mp3List;
+    String selectedMP3;
+    String mp3Path = Environment.getExternalStorageDirectory().getPath() + "/";   // SD카드 절대경로
+    MediaPlayer mPlayer;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.prac1301_main);
+        setTitle("간단 MP3 플레이어");
+        ActivityCompat.requestPermissions(this, new String[] {
+                android.Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                android.Manifest.permission.READ_EXTERNAL_STORAGE,       // (덧붙임) 안드로이드 12 이하
+                android.Manifest.permission.READ_MEDIA_AUDIO },          // (덧붙임) 안드로이드 13 이상
+                MODE_PRIVATE);                                           // 파일 액세스 허용
+
+        // SD카드의 파일 중 mp3만 목록에
+        mp3List = new ArrayList<String>();
+        File[] listFiles = new File(mp3Path).listFiles();
+        if (listFiles == null)                       // (덧붙임) 허용 전이면 null → 허용 후 앱을 다시 실행
+            listFiles = new File[0];
+        String fileName, extName;
+        for (File file : listFiles) {
+            fileName = file.getName();
+            extName = fileName.substring(fileName.length() - 3);   // 뒤 3글자 = 확장자
+            if (extName.equals((String) "mp3"))
+                mp3List.add(fileName);
+        }
+
+        listViewMP3 = (ListView) findViewById(R.id.listViewMP3);
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(this,
+                android.R.layout.simple_list_item_single_choice, mp3List);
+        listViewMP3.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
+        listViewMP3.setAdapter(adapter);
+        listViewMP3.setItemChecked(0, true);         // 첫 곡 선택된 채로 시작
+
+        listViewMP3.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            public void onItemClick(AdapterView<?> arg0, View arg1, int arg2, long arg3) {
+                selectedMP3 = mp3List.get(arg2);
+            }
+        });
+        if (mp3List.size() > 0)                      // (덧붙임) mp3가 하나도 없으면 get(0)에서 멈춤
+            selectedMP3 = mp3List.get(0);
+
+        btnPlay = (Button) findViewById(R.id.btnPlay);
+        btnStop = (Button) findViewById(R.id.btnStop);
+        tvMP3 = (TextView) findViewById(R.id.tvMP3);
+        tvTime = (TextView) findViewById(R.id.tvTime);
+        pbMP3 = (SeekBar) findViewById(R.id.pbMP3);
+
+        btnPlay.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (selectedMP3 == null) {           // (덧붙임)
+                    Toast.makeText(getApplicationContext(), "mp3 파일이 없음",
+                            Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                try {
+                    mPlayer = new MediaPlayer();                   // 생성
+                    mPlayer.setDataSource(mp3Path + selectedMP3);  // 경로 + 고른 곡
+                    mPlayer.prepare();                             // 준비
+                    mPlayer.start();                               // 시작
+                    btnPlay.setClickable(false);
+                    btnStop.setClickable(true);
+                    tvMP3.setText("실행중인 음악 :  " + selectedMP3);
+                    showProgress();        // 교재는 아래 스레드 코드를 이 자리에 바로 씀
+                } catch (IOException e) {
+                }
+            }
+        });
+
+        btnStop.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                mPlayer.stop();
+                mPlayer.reset();
+                btnPlay.setClickable(true);
+                btnStop.setClickable(false);
+                tvMP3.setText("실행중인 음악 :  ");
+                pbMP3.setProgress(0);
+                tvTime.setText("진행 시간 : ");
+            }
+        });
+        btnStop.setClickable(false);                 // 처음엔 중지 못 누름
+    }
+
+    // 예제 13-16: 0.2초마다 시크바 위치와 진행 시간 바꾸기 (위젯은 runOnUiThread 안에서만)
+    void showProgress() {
+        new Thread() {
+            SimpleDateFormat timeFormat = new SimpleDateFormat("mm:ss");   // 분:초
+
+            public void run() {
+                if (mPlayer == null) return;
+                pbMP3.setMax(mPlayer.getDuration());          // 곡 전체 길이
+                while (mPlayer.isPlaying()) {
+                    runOnUiThread(new Runnable() {
+                        public void run() {
+                            pbMP3.setProgress(mPlayer.getCurrentPosition());   // 지금 위치
+                            tvTime.setText("진행 시간 : "
+                                    + timeFormat.format(mPlayer.getCurrentPosition()));
+                        }
+                    });
+                    SystemClock.sleep(200);                   // 0.2초
+                }
+            }
+        }.start();
+    }
+}
+</script>
+<p class="lead"><b>변형: 일시정지 / 이어듣기 버튼.</b> XML 버튼 줄에 <code>&lt;Button android:id="@+id/btnPause" ... android:text="일시정지" /&gt;</code>, 필드에 <code>Button btnPause;</code>, 아래를 <code>onCreate</code> 끝에. <code>btnStop</code> 리스너에는 <code>btnPause.setText("일시정지");</code> 한 줄 추가.</p>
+<script type="text/plain" data-file="Prac1301 변형: 일시정지·이어듣기 (onCreate 끝에)" data-snip="1301">
+        btnPause = (Button) findViewById(R.id.btnPause);
+        btnPause.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (mPlayer == null) return;
+                if (mPlayer.isPlaying()) {
+                    mPlayer.pause();                   // 그 자리에서 멈춤
+                    btnPause.setText("이어듣기");
+                } else if (btnPause.getText().toString().equals("이어듣기")) {
+                    mPlayer.start();                   // 멈춘 곳부터
+                    btnPause.setText("일시정지");
+                    showProgress();                    // 멈췄던 진행 스레드 다시 시작
+                }
+            }
+        });
+</script>
+<script type="text/plain" data-file="Prac1301 변형: 시크바를 끌어서 재생 위치 옮기기 (onCreate 끝에)" data-snip="1301">
+        pbMP3.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                if (fromUser && mPlayer != null && mPlayer.isPlaying())   // 손으로 끌었을 때만
+                    mPlayer.seekTo(progress);
+            }
+
+            public void onStartTrackingTouch(SeekBar seekBar) {
+            }
+
+            public void onStopTrackingTouch(SeekBar seekBar) {
+            }
+        });
+</script>
+<div class="warn">목록이 비어 있으면: ① 권한 창에서 <b>허용</b>을 누르고 앱을 다시 실행, ② mp3를 <code>/sdcard</code> 바로 아래(폴더 안 말고)에 올렸는지, ③ 파일 확장자가 소문자 <code>.mp3</code>인지.</div>
+
+<h2 id="s1303">13-3 프로그레스바 · 시크바 <span class="src">교재 예제 13-7·13-8</span></h2>
+<p class="lead">프로그레스바 = 작업 진행 상태 보여 주기, 시크바 = 손으로 끌어 위치 정하기. 시크바 리스너 메서드 <b>3개</b>(Alt+Enter → Implement methods), 값은 <code>onProgressChanged</code>의 <code>progress</code>.</p>
+<script type="text/plain" data-file="res/layout/ex1308_main.xml" data-mod="13">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical" >
+
+    <ProgressBar
+        android:id="@+id/progressBar1"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:max="100"
+        android:progress="20" />
+
+    <Button
+        android:id="@+id/btnInc"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="10씩 증가" />
+
+    <Button
+        android:id="@+id/btnDec"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="10씩 감소" />
+
+    <TextView
+        android:id="@+id/tvSeek"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="진행률 : " />
+
+    <SeekBar
+        android:id="@+id/seekBar1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+</LinearLayout>
+</script>
+<script type="text/plain" data-file="Ex1308.java" data-mod="13">
+package com.example.chapter13;   // ← 바꾸기: 내 프로젝트 패키지
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ProgressBar;
+import android.widget.SeekBar;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class Ex1308 extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.ex1308_main);
+        setTitle("프로그레스바/시크바");
+
+        final ProgressBar pb1;
+        Button btnInc, btnDec;
+        pb1 = (ProgressBar) findViewById(R.id.progressBar1);
+        btnInc = (Button) findViewById(R.id.btnInc);
+        btnDec = (Button) findViewById(R.id.btnDec);
+
+        btnInc.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                pb1.incrementProgressBy(10);
+            }
+        });
+
+        btnDec.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                pb1.incrementProgressBy(-10);
+            }
+        });
+
+        final TextView tvSeek = (TextView) findViewById(R.id.tvSeek);
+        SeekBar seekBar1 = (SeekBar) findViewById(R.id.seekBar1);
+
+        seekBar1.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            public void onStopTrackingTouch(SeekBar seekBar) {
+            }
+
+            public void onStartTrackingTouch(SeekBar seekBar) {
+            }
+
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                tvSeek.setText("진행률 : " + progress + " %");
+            }
+        });
+    }
+}
+</script>
+<div class="tip"><b>변형:</b> 시크바를 끌면 프로그레스바도 같이 = <code>onProgressChanged</code> 안에 <code>pb1.setProgress(progress);</code>. 지금 값 읽기 = <code>pb1.getProgress()</code>, 최대값 바꾸기 = <code>pb1.setMax(200)</code>.</div>
+
+<h2 id="s1304">13-4 스레드 · runOnUiThread <span class="src">교재 예제 13-9~13-14</span></h2>
+<p class="lead">버튼을 누르면 1번은 2씩, 2번은 1씩 <b>동시에</b> 오르고 진행률 글자도 바뀐다. 스레드 형식 <code>new Thread() { public void run() { … } }.start();</code> (<code>start()</code>를 부르면 <code>run()</code>이 실행). 위젯(글자·시크바)을 바꾸는 줄은 반드시 <b><code>runOnUiThread</code></b> 안.</p>
+<script type="text/plain" data-file="res/layout/ex1314_main.xml" data-mod="13">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical" >
+
+    <TextView
+        android:id="@+id/tv1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="1번 진행률 : " />
+
+    <SeekBar
+        android:id="@+id/pb1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:max="100"
+        android:progress="10" />
+
+    <TextView
+        android:id="@+id/tv2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="2번 진행률 : " />
+
+    <SeekBar
+        android:id="@+id/pb2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:max="100"
+        android:progress="30" />
+
+    <Button
+        android:id="@+id/button1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="스레드 시작" />
+
+</LinearLayout>
+</script>
+<script type="text/plain" data-file="Ex1314.java" data-mod="13">
+package com.example.chapter13;   // ← 바꾸기: 내 프로젝트 패키지
+
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.view.View;
+import android.widget.Button;
+import android.widget.SeekBar;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class Ex1314 extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.ex1314_main);
+        setTitle("스레드 연습");
+
+        final SeekBar pb1 = (SeekBar) findViewById(R.id.pb1);
+        final SeekBar pb2 = (SeekBar) findViewById(R.id.pb2);
+        final TextView tv1 = (TextView) findViewById(R.id.tv1);
+        final TextView tv2 = (TextView) findViewById(R.id.tv2);
+        Button btn = (Button) findViewById(R.id.button1);
+
+        btn.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                new Thread() {
+                    public void run() {
+                        for (int i = pb1.getProgress(); i < 100; i = i + 2) {
+                            runOnUiThread(new Runnable() {
+                                public void run() {
+                                    pb1.setProgress(pb1.getProgress() + 2);
+                                    tv1.setText("1번 진행률 : " + pb1.getProgress() + "%");
+                                }
+                            });
+                            SystemClock.sleep(100);      // 0.1초 쉬기
+                        }
+                    }
+                }.start();
+
+                new Thread() {
+                    public void run() {
+                        for (int i = pb2.getProgress(); i < 100; i++) {
+                            runOnUiThread(new Runnable() {
+                                public void run() {
+                                    pb2.setProgress(pb2.getProgress() + 1);
+                                    tv2.setText("2번 진행률 : " + pb2.getProgress() + "%");
+                                }
+                            });
+                            SystemClock.sleep(100);
+                        }
+                    }
+                }.start();
+            }
+        });
+    }
+}
+</script>
+<div class="tip"><b>틀린 두 가지 (교재 예제 13-10, 13-13):</b> ① 스레드 없이 <code>onClick</code> 안에서 <code>for</code>로 올리면 중간 과정이 안 보이고 다 끝난 뒤 한꺼번에 보인다. ② 그냥 <code>new Thread()</code> 안에서 <code>tv1.setText()</code>를 하면 실행 오류로 앱이 멈춘다(<code>CalledFromWrongThreadException</code>) → <code>runOnUiThread(new Runnable() { public void run() { … } });</code> 안으로 옮긴다.</div>
+
+<h2 id="s1305">13-5 구글 지도 (위성·메뉴·CCTV 아이콘) <span class="src">교재 실습 13-2·13-3 (예제 13-17~13-22)</span></h2>
+<p class="lead">준비 순서: ① SDK Manager → SDK Tools에 Google Play services 설치 확인 → ② SHA1 알아내기 → ③ <code>console.developers.google.com</code>에서 Maps SDK for Android <b>사용</b> → 사용자 인증 정보 → API 키 만들기 → Android 앱 제한에 <b>패키지 이름 + SHA1</b> → ④ gradle 2줄 + <b>Sync Now</b> → ⑤ Manifest에 권한과 API 키. 프로젝트(패키지)마다, PC마다 키가 다르다.</p>
+<script type="text/plain" data-file="SHA1 알아내기 (둘 중 하나)">
+# 방법 1: Android Studio 아래 Terminal 탭에서 (keytool 경로를 몰라도 됨)
+.\gradlew signingReport
+#   → 출력의 "Variant: debug" 아래 SHA1: 줄을 복사
+
+# 방법 2: keytool (Android Studio 설치 폴더\jbr\bin 안에 있음), 비밀번호는 android
+keytool -list -v -keystore C:\Users\사용자명\.android\debug.keystore
+</script>
+<script type="text/plain" data-file="build.gradle (Module :app)의 dependencies { } 안 → Sync Now">
+// build.gradle 이면
+implementation 'com.google.android.gms:play-services-location:17.0.0'
+implementation 'com.google.android.gms:play-services-maps:17.0.0'
+
+// build.gradle.kts 이면 (새 Android Studio 기본)
+implementation("com.google.android.gms:play-services-location:17.0.0")
+implementation("com.google.android.gms:play-services-maps:17.0.0")
+</script>
+<script type="text/plain" data-file="AndroidManifest.xml (구글 지도)">
+<!-- ① <manifest> 바로 안, <application 위에 (수업 chapter13에는 이미 있음) -->
+<!-- ← 바꾸기: com.example.chapter13 = 내 패키지 -->
+<uses-feature android:required="true" android:glEsVersion="0x00020000"/>
+<permission android:name="com.example.chapter13.permission.MAPS_RECEIVE" android:label="signature"></permission>
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+<uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES"/>
+<meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version"/>
+
+<!-- ② <application> 안 -->
+<activity android:name=".Prac1303" android:exported="true"/>
+<!-- ← 바꾸기: 자신의 API 키 -->
+<meta-data android:name="com.google.android.maps.v2.API_KEY" android:value="자신의API키"/>
+<uses-library android:name="org.apache.http.legacy" android:required="false"/>
+</script>
+<div class="warn">API 키는 이 페이지에 넣지 않았다. 수업 <code>chapter13</code> 프로젝트의 Manifest 주석에 교수님이 적어 둔 키들(실습실 PC용 등)이 있으니, 시험 보는 PC에 맞는 줄을 쓰거나 3단계에서 직접 만든다.</div>
+<script type="text/plain" data-file="res/layout/prac1303_main.xml" data-mod="13">
+<fragment xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:map="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/map"
+    android:name="com.google.android.gms.maps.MapFragment"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    map:cameraTargetLat="37.568256"
+    map:cameraTargetLng="126.897240"
+    map:cameraZoom="15" />
+</script>
+<script type="text/plain" data-file="Prac1303.java" data-mod="13">
+package com.example.chapter13;   // ← 바꾸기: 내 프로젝트 패키지
+
+import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.gms.maps.CameraUpdateFactory;
+import com.google.android.gms.maps.GoogleMap;
+import com.google.android.gms.maps.MapFragment;
+import com.google.android.gms.maps.OnMapReadyCallback;
+import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.google.android.gms.maps.model.GroundOverlayOptions;
+import com.google.android.gms.maps.model.LatLng;
+
+public class Prac1303 extends AppCompatActivity implements OnMapReadyCallback {
+    GoogleMap gMap;
+    MapFragment mapFrag;
+    GroundOverlayOptions videoMark;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.prac1303_main);
+        setTitle("구글 지도 활용");
+        mapFrag = (MapFragment) getFragmentManager().findFragmentById(R.id.map);
+        mapFrag.getMapAsync(this);                 // 지도가 준비되면 onMapReady 호출
+    }
+
+    @Override
+    public void onMapReady(GoogleMap map) {
+        gMap = map;
+        gMap.setMapType(GoogleMap.MAP_TYPE_SATELLITE);              // 위성 지도
+        gMap.moveCamera(CameraUpdateFactory.newLatLngZoom(
+                new LatLng(37.568256, 126.897240), 15));            // (위도, 경도), 확대 레벨
+        gMap.getUiSettings().setZoomControlsEnabled(true);          // 아래 +, − 버튼
+
+        gMap.setOnMapClickListener(new GoogleMap.OnMapClickListener() {
+            @Override
+            public void onMapClick(LatLng point) {                  // point = 누른 곳 위도·경도
+                videoMark = new GroundOverlayOptions().image(
+                        BitmapDescriptorFactory.fromResource(R.drawable.presence_video_busy))   // ← 바꾸기: drawable 그림
+                        .position(point, 100f, 100f);               // 가로·세로 100m
+                gMap.addGroundOverlay(videoMark);                   // 지도 위에 출력
+            }
+        });
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        super.onCreateOptionsMenu(menu);
+        menu.add(0, 1, 0, "위성 지도");
+        menu.add(0, 2, 0, "일반 지도");
+        menu.add(0, 3, 0, "월드컵경기장 바로가기");
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        switch (item.getItemId()) {
+            case 1:
+                gMap.setMapType(GoogleMap.MAP_TYPE_HYBRID);         // 위성 + 길 이름
+                return true;
+            case 2:
+                gMap.setMapType(GoogleMap.MAP_TYPE_NORMAL);
+                return true;
+            case 3:
+                gMap.moveCamera(CameraUpdateFactory.newLatLngZoom(
+                        new LatLng(37.568256, 126.897240), 15));
+                return true;
+        }
+        return false;
+    }
+}
+</script>
+<p class="lead">CCTV 그림(<code>presence_video_busy</code>)을 <code>res/drawable</code>에 복사하지 않았다면 <code>R.drawable.presence_video_busy</code> 대신 안드로이드 기본 그림 <code>android.R.drawable.presence_video_busy</code>.</p>
+<script type="text/plain" data-file="Prac1303 변형: 메뉴 더하기 (onCreateOptionsMenu와 switch에)" data-snip="1303">
+        // onCreateOptionsMenu 안에
+        menu.add(0, 4, 0, "아이콘 지우기");
+        menu.add(0, 5, 0, "학교 바로가기");
+        menu.add(0, 6, 0, "지형 지도");
+
+        // onOptionsItemSelected의 switch 안에
+            case 4:
+                gMap.clear();                                       // 아이콘·마커 전부 지우기
+                return true;
+            case 5:
+                gMap.moveCamera(CameraUpdateFactory.newLatLngZoom(
+                        new LatLng(37.568256, 126.897240), 15));    // ← 바꾸기: 구글 지도에서 장소 오른쪽 클릭 → 맨 위 숫자 두 개
+                return true;
+            case 6:
+                gMap.setMapType(GoogleMap.MAP_TYPE_TERRAIN);        // 지형
+                return true;
+</script>
+<script type="text/plain" data-file="Prac1303 변형: 아이콘 대신 빨간 핀(마커) + 이름 (onMapClick 안)" data-snip="1303">
+                // import com.google.android.gms.maps.model.MarkerOptions;
+                gMap.addMarker(new MarkerOptions().position(point).title("CCTV"));
+</script>
+<div class="tip">지도가 회색 화면만 나오면: API 키가 틀렸거나, 키에 등록한 <b>패키지 이름·SHA1</b>이 지금 프로젝트·PC와 다르거나, 에뮬레이터가 Google Play 이미지가 아니거나, 인터넷이 안 됨.</div>
+
+<!-- ===================== 사전 ===================== -->
+
+<h2 id="dict">메서드 사전</h2>
+<h3>그래픽 (9장)</h3>
+<table>
+<tr><th>하고 싶은 것</th><th>코드</th></tr>
+<tr><td>직선 / 원</td><td><code>canvas.drawLine(x1, y1, x2, y2, paint)</code> / <code>canvas.drawCircle(중심x, 중심y, 반지름, paint)</code></td></tr>
+<tr><td>사각형 / 둥근 사각형</td><td><code>canvas.drawRect(new Rect(왼, 위, 오른, 아래), paint)</code> / <code>canvas.drawRoundRect(new RectF(…), 40, 40, paint)</code></td></tr>
+<tr><td>타원 / 부채꼴·호</td><td><code>canvas.drawOval(rectF, paint)</code> / <code>canvas.drawArc(rectF, 시작각, 쓸각, true(부채꼴)·false(호), paint)</code></td></tr>
+<tr><td>꺾은선 / 곡선</td><td><code>path.moveTo(x, y); path.lineTo(x, y); canvas.drawPath(path, paint)</code> / <code>path.cubicTo(조절1x, 조절1y, 조절2x, 조절2y, 끝x, 끝y)</code></td></tr>
+<tr><td>글자</td><td><code>paint.setTextSize(60); canvas.drawText("글", x, y, paint)</code></td></tr>
+<tr><td>붓 설정</td><td><code>setColor(Color.RED)</code> · <code>setStrokeWidth(5)</code>(0 = 1픽셀) · <code>setStyle(Paint.Style.FILL 또는 STROKE)</code> · <code>setAntiAlias(true)</code> · <code>setStrokeCap(Paint.Cap.ROUND)</code></td></tr>
+<tr><td>터치 위치 / 종류</td><td><code>event.getX()</code>, <code>event.getY()</code> / <code>event.getAction()</code> = <code>ACTION_DOWN</code> · <code>MOVE</code> · <code>UP</code> · <code>CANCEL</code></td></tr>
+<tr><td>다시 그리기</td><td><code>invalidate();</code> → <code>onDraw()</code> 자동 호출</td></tr>
+<tr><td>옵션 메뉴 / 하위 메뉴</td><td><code>menu.add(그룹id, 항목id, 순번, "제목")</code> → <code>onOptionsItemSelected</code>의 <code>item.getItemId()</code> / <code>SubMenu s = menu.addSubMenu("제목"); s.add(…)</code></td></tr>
+<tr><td>그림 불러오기 / 그리기 / 해제</td><td><code>BitmapFactory.decodeResource(getResources(), R.drawable.이름)</code>(SD카드는 <code>decodeFile("경로")</code>) / <code>canvas.drawBitmap(pic, x, y, paint 또는 null)</code> / <code>pic.recycle()</code></td></tr>
+<tr><td>회전 · 확대 · 이동 · 기울이기</td><td><code>canvas.rotate(각, cx, cy)</code> · <code>canvas.scale(배x, 배y, cx, cy)</code> · <code>canvas.translate(dx, dy)</code> · <code>canvas.skew(0.3f, 0.3f)</code></td></tr>
+<tr><td>블러 / 엠보싱 / 색·밝기 / 회색</td><td><code>paint.setMaskFilter(new BlurMaskFilter(30, BlurMaskFilter.Blur.NORMAL))</code> / <code>new EmbossMaskFilter(new float[]{3,3,3}, 0.5f, 5, 10)</code> / <code>paint.setColorFilter(new ColorMatrixColorFilter(cm))</code> / <code>cm.setSaturation(0)</code></td></tr>
+</table>
+<h3>인텐트 (10장)</h3>
+<table>
+<tr><th>하고 싶은 것</th><th>코드</th></tr>
+<tr><td>다른 화면 열기</td><td><code>startActivity(new Intent(getApplicationContext(), Second.class));</code></td></tr>
+<tr><td>지금 화면 닫기 (돌아가기)</td><td><code>finish();</code></td></tr>
+<tr><td>값 보내기</td><td><code>intent.putExtra("키", 값);</code> 정수·문자열·int[]·String[] 다 됨</td></tr>
+<tr><td>받기: 정수 / 문자열</td><td><code>getIntent().getIntExtra("키", 0)</code> / <code>getIntent().getStringExtra("키")</code></td></tr>
+<tr><td>받기: 정수 배열 / 문자열 배열</td><td><code>getIntArrayExtra("키")</code> / <code>getStringArrayExtra("키")</code></td></tr>
+<tr><td>받기: 실수 / true·false</td><td><code>getDoubleExtra("키", 0.0)</code> / <code>getBooleanExtra("키", false)</code></td></tr>
+<tr><td>결과 돌려받을 화면 열기</td><td><code>startActivityForResult(intent, 0);</code> → 메인에 <code>onActivityResult</code></td></tr>
+<tr><td>결과 돌려주기</td><td><code>setResult(RESULT_OK, outIntent); finish();</code></td></tr>
+<tr><td>고른 라디오버튼 id / 글자</td><td><code>rg.getCheckedRadioButtonId()</code> / <code>((RadioButton) findViewById(rg.getCheckedRadioButtonId())).getText()</code></td></tr>
+</table>
+<h3>어댑터뷰 (11장)</h3>
+<table>
+<tr><th>하고 싶은 것</th><th>코드</th></tr>
+<tr><td>글자 목록</td><td><code>new ArrayAdapter&lt;String&gt;(this, android.R.layout.simple_list_item_1, 배열)</code></td></tr>
+<tr><td>항목 모양</td><td><code>simple_list_item_1</code> 기본 / <code>_single_choice</code> 라디오 / <code>_multiple_choice</code> 체크박스 / Spinner는 <code>simple_spinner_item</code></td></tr>
+<tr><td>선택 모드</td><td><code>list.setChoiceMode(ListView.CHOICE_MODE_SINGLE 또는 _MULTIPLE)</code></td></tr>
+<tr><td>항목 클릭 / 길게 클릭</td><td><code>setOnItemClickListener</code> / <code>setOnItemLongClickListener</code> (boolean 반환)</td></tr>
+<tr><td>Spinner 선택</td><td><code>setOnItemSelectedListener</code> → <code>onItemSelected</code> + <code>onNothingSelected</code></td></tr>
+<tr><td>목록 데이터 바꾼 뒤</td><td><code>adapter.notifyDataSetChanged();</code></td></tr>
+<tr><td>BaseAdapter 4개</td><td><code>getCount</code>(개수) · <code>getItem</code>(null) · <code>getItemId</code>(0) · <code>getView</code>(뷰 만들어 반환)</td></tr>
+<tr><td>대화상자 레이아웃</td><td><code>View dialogView = View.inflate(this, R.layout.dialog, null);</code> → <code>dialogView.findViewById(...)</code> → <code>dlg.setView(dialogView)</code></td></tr>
+</table>
+<h3>SQLite (12장)</h3>
+<table>
+<tr><th>하고 싶은 것</th><th>코드</th></tr>
+<tr><td>DB 열기 (쓰기 / 읽기)</td><td><code>myHelper.getWritableDatabase()</code> / <code>myHelper.getReadableDatabase()</code></td></tr>
+<tr><td>INSERT·UPDATE·DELETE·CREATE·DROP</td><td><code>sqlDB.execSQL("SQL");</code> (돌려주는 것 없음)</td></tr>
+<tr><td>SELECT</td><td><code>Cursor cursor = sqlDB.rawQuery("SQL", null);</code></td></tr>
+<tr><td>한 행씩</td><td><code>while (cursor.moveToNext()) { cursor.getString(0); cursor.getInt(1); }</code></td></tr>
+<tr><td>다 쓰면</td><td><code>cursor.close(); sqlDB.close();</code></td></tr>
+<tr><td>버튼을 코드로 누르기</td><td><code>btnSelect.callOnClick();</code></td></tr>
+<tr><td>문자열 비교</td><td><code>a.equals("")</code>, <code>a.equals("+")</code> (<code>==</code>, <code>!=</code> 쓰지 않기)</td></tr>
+</table>
+
+<h3>멀티미디어 · 스레드 · 지도 (13장)</h3>
+<table>
+<tr><th>하고 싶은 것</th><th>코드</th></tr>
+<tr><td>raw 폴더 음악</td><td><code>MediaPlayer mp = MediaPlayer.create(this, R.raw.song1); mp.start();</code></td></tr>
+<tr><td>SD카드 파일 재생</td><td><code>mp = new MediaPlayer(); mp.setDataSource(경로 + 파일); mp.prepare(); mp.start();</code> (try/catch IOException)</td></tr>
+<tr><td>일시정지 / 정지</td><td><code>mp.pause()</code>(다시 <code>start()</code>하면 이어서) / <code>mp.stop(); mp.reset();</code></td></tr>
+<tr><td>곡 길이 / 지금 위치 / 옮기기 / 재생 중?</td><td><code>getDuration()</code> / <code>getCurrentPosition()</code> / <code>seekTo(ms)</code> / <code>isPlaying()</code> (단위 1/1000초)</td></tr>
+<tr><td>분:초로</td><td><code>new SimpleDateFormat("mm:ss").format(ms)</code></td></tr>
+<tr><td>폴더의 파일 목록 / 확장자</td><td><code>new File(경로).listFiles()</code> → <code>file.getName()</code> / <code>name.substring(name.length() - 3)</code></td></tr>
+<tr><td>프로그레스바</td><td><code>pb.setMax(100)</code> · <code>pb.setProgress(값)</code> · <code>pb.getProgress()</code> · <code>pb.incrementProgressBy(10)</code></td></tr>
+<tr><td>시크바 값 바뀜</td><td><code>setOnSeekBarChangeListener</code> → <code>onProgressChanged(seekBar, progress, fromUser)</code> + 빈 메서드 2개</td></tr>
+<tr><td>버튼 누름 막기 / 풀기</td><td><code>btn.setClickable(false)</code> / <code>btn.setClickable(true)</code></td></tr>
+<tr><td>보이기 / 숨기기</td><td><code>v.setVisibility(View.VISIBLE)</code> / <code>View.INVISIBLE</code></td></tr>
+<tr><td>스레드 / 잠깐 쉬기</td><td><code>new Thread() { public void run() { … } }.start();</code> / <code>SystemClock.sleep(100)</code>(0.1초)</td></tr>
+<tr><td>스레드 안에서 위젯 바꾸기</td><td><code>runOnUiThread(new Runnable() { public void run() { tv.setText(…); } });</code></td></tr>
+<tr><td>지도 종류</td><td><code>gMap.setMapType(GoogleMap.MAP_TYPE_SATELLITE · NORMAL · HYBRID · TERRAIN)</code></td></tr>
+<tr><td>지도 이동</td><td><code>gMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(위도, 경도), 15))</code></td></tr>
+<tr><td>지도 클릭 / 그림 얹기 / 핀 / 다 지우기</td><td><code>gMap.setOnMapClickListener</code> / <code>gMap.addGroundOverlay(new GroundOverlayOptions().image(…).position(point, 100f, 100f))</code> / <code>gMap.addMarker(new MarkerOptions().position(point).title("이름"))</code> / <code>gMap.clear()</code></td></tr>
+<tr><td>확대·축소 버튼</td><td><code>gMap.getUiSettings().setZoomControlsEnabled(true)</code></td></tr>
+</table>
+
+<h2 id="err">오류 해결</h2>
+<table>
+<tr><th>증상</th><th>고치기</th></tr>
+<tr><td>버튼 누르면 앱이 멈춤 + Logcat에 <code>ActivityNotFoundException</code>, <code>have you declared this activity</code></td><td>Manifest에 <code>&lt;activity android:name=".클래스이름" android:exported="true"/&gt;</code></td></tr>
+<tr><td>열자마자 멈춤 + <code>NullPointerException</code></td><td>① <code>setContentView</code>의 XML에 그 id가 있는지 ② 대화상자 안이면 <code>dialogView.findViewById</code> ③ id 오타</td></tr>
+<tr><td><code>R</code>에 빨간 줄 (<code>Cannot resolve symbol R</code>)</td><td>맨 위 <code>package</code> 줄이 내 프로젝트와 같은지. XML 오류가 있으면 R이 안 만들어지니 XML 빨간 줄부터</td></tr>
+<tr><td><code>R.drawable.mov01</code>에 빨간 줄</td><td>그림을 <code>res/drawable</code>에 넣었는지, 파일 이름이 소문자·숫자·밑줄인지</td></tr>
+<tr><td>리스너 안의 <code>i</code>에 빨간 줄 (<code>must be final</code>)</td><td><code>final int index = i;</code>를 만들어 안에서는 <code>index</code></td></tr>
+<tr><td>숫자 계산에서 멈춤 + <code>NumberFormatException</code></td><td>EditText가 비어 있음. 숫자를 넣고 누르거나 <code>equals("")</code>로 먼저 확인</td></tr>
+<tr><td>목록에 추가했는데 화면이 그대로</td><td><code>adapter.notifyDataSetChanged();</code></td></tr>
+<tr><td>GridView·Gallery에 아무것도 안 보임</td><td><code>getCount()</code>가 <code>0</code>을 돌려주는지 → <code>posterID.length</code></td></tr>
+<tr><td>체크박스 목록인데 체크가 안 됨</td><td><code>list.setChoiceMode(ListView.CHOICE_MODE_MULTIPLE);</code></td></tr>
+<tr><td>Spinner 리스너에 빨간 줄</td><td><code>onNothingSelected</code>도 만들기 (Alt+Enter → Implement methods)</td></tr>
+<tr><td>DB 입력에서 멈춤 + <code>SQLiteConstraintException</code></td><td>같은 이름(PRIMARY KEY)을 또 넣음. 다른 이름으로, 또는 12-2처럼 try/catch</td></tr>
+<tr><td>DB 입력에서 멈춤 + <code>syntax error</code></td><td>인원 칸이 비었거나, 문자열에 작은따옴표 <code>'</code>가 빠짐</td></tr>
+<tr><td><code>no such table: groupTBL</code></td><td>예전 DB 파일이 남아 있음. 앱 삭제 후 다시 실행, 또는 초기화 버튼</td></tr>
+<tr><td>Gallery, <code>startActivityForResult</code>, <code>toast.setView</code>에 가로줄</td><td>오래된(deprecated) 표시일 뿐, 실행된다</td></tr>
+<tr><td>화면 위쪽이 상단바에 가려짐</td><td>맨 바깥 레이아웃에 <code>android:fitsSystemWindows="true"</code></td></tr>
+<tr><td>다른 화면이 먼저 실행됨</td><td>Manifest의 <code>&lt;intent-filter&gt;</code>(MAIN, LAUNCHER)가 있는 액티비티가 첫 화면</td></tr>
+<tr><td>오른쪽 위 ⋮ 옵션 메뉴가 안 보임</td><td>테마가 <code>NoActionBar</code>임. <code>res/values/themes.xml</code>의 parent를 <code>Theme.MaterialComponents.DayNight.DarkActionBar</code>로 (수업 chapter09는 이미 그렇다)</td></tr>
+<tr><td>터치해도 아무것도 안 그려짐</td><td>끝점을 바꾼 뒤 <code>invalidate()</code>를 했는지, <code>onTouchEvent</code>가 <code>true</code>를 돌려주는지</td></tr>
+<tr><td>블러·엠보싱이 안 보임</td><td><code>&lt;application</code>에 <code>android:hardwareAccelerated="false"</code></td></tr>
+<tr><td><code>R.raw.song1</code>에 빨간 줄</td><td><code>res/raw</code> 폴더를 만들고 mp3를 넣었는지 (파일 이름 소문자, 하이픈 없이)</td></tr>
+<tr><td>MP3 목록이 비었거나 앱이 바로 멈춤</td><td>권한 <b>허용</b> 후 앱 다시 실행, mp3를 <code>/sdcard</code> 바로 아래에 Upload 했는지. 13-2 코드는 그 경우에도 멈추지 않게 <code>(덧붙임)</code> 줄이 있다</td></tr>
+<tr><td>스레드 쓰니 앱이 멈춤 + <code>CalledFromWrongThreadException</code></td><td>스레드 안의 <code>setText</code> 같은 위젯 줄을 <code>runOnUiThread(…)</code> 안으로</td></tr>
+<tr><td>진행바가 끝난 뒤 한꺼번에 올라감</td><td><code>onClick</code> 안의 <code>for</code>를 <code>new Thread() { run() }.start()</code> 안으로</td></tr>
+<tr><td><code>com.google.android.gms</code>에 빨간 줄</td><td>gradle에 play-services 2줄 넣고 <b>Sync Now</b>를 눌렀는지</td></tr>
+<tr><td>지도가 회색 화면</td><td>API 키, 키에 등록한 패키지 이름·SHA1, 인터넷, Google Play가 있는 에뮬레이터인지</td></tr>
+<tr><td><code>getFragmentManager</code>, <code>MapFragment</code>에 가로줄</td><td>오래된(deprecated) 표시일 뿐, 교재대로 실행된다</td></tr>
+</table>
+
+</main>
+
+<script>
+  // 복사: clipboard API -> 실패하면 textarea + execCommand -> 그것도 실패하면 코드를 선택해 두고 "Ctrl+C" 안내
+  function copyCode(pre, b) {
+    var t = pre.textContent;
+    function done(ok) {
+      if (!ok) { var r = document.createRange(); r.selectNodeContents(pre); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+      b.textContent = ok ? '복사됨!' : '실패: Ctrl+C';
+      setTimeout(function () { b.textContent = '복사'; }, ok ? 1200 : 3000);
+    }
+    function fallback() {
+      // file://로 열면 navigator.clipboard가 없을 수 있어서 textarea 복사로 대체
+      var a = document.createElement('textarea'), ok = false;
+      a.value = t; a.setAttribute('readonly', '');
+      a.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
+      document.body.appendChild(a); a.focus({ preventScroll: true }); a.select();
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      a.remove(); done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { done(true); }, fallback);
+    } else { fallback(); }
+  }
+  // <script type="text/plain"> 안의 코드를 그대로 <pre>로 (XML의 < 를 escape하지 않으려고)
+  document.querySelectorAll('script[type="text/plain"]').forEach(function (s) {
+    var box = document.createElement('div'); box.className = 'box';
+    var fn = document.createElement('div'); fn.className = 'fn'; fn.textContent = s.dataset.file;
+    var pre = document.createElement('pre'); pre.textContent = s.textContent.replace(/^\n/, '').replace(/\s+$/, '');
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'copy'; b.textContent = '복사';
+    b.onclick = function () { copyCode(pre, b); };
+    box.appendChild(fn); box.appendChild(pre); box.appendChild(b); s.replaceWith(box);
+  });
+  // 상황별 찾기: 낱말이 들어간 줄만 남김
+  document.getElementById('q').addEventListener('input', function () {
+    var w = this.value.trim();
+    document.querySelectorAll('#findTab tr').forEach(function (tr, i) {
+      if (i === 0) return;
+      tr.classList.toggle('hide', w !== '' && tr.textContent.indexOf(w) < 0);
+    });
+  });
+  var links = [].slice.call(document.querySelectorAll('nav a'));
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+    });
+  }, { rootMargin: '0px 0px -75% 0px' });
+  document.querySelectorAll('h2[id]').forEach(function (h) { io.observe(h); });
+</script>
+</body>
+</html>
