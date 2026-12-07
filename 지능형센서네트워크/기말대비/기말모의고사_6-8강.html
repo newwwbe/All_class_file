@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>지능형센서네트워크 기말 모의고사 (6-1 ~ 8강)</title>
+<style>
+:root{
+  --bg:#f3f5f6;--card:#fff;--ink:#16202a;--muted:#5b6874;--line:#d5dce1;
+  --accent:#0b6e8a;--accent-soft:#e1f0f4;--good:#1f7a4d;--good-soft:#e3f3ea;
+  --bad:#b3362b;--bad-soft:#f8e6e3;--warn:#8a5a12;--warn-soft:#f6eedc;
+  --shadow:0 1px 2px rgba(16,24,32,.06),0 8px 24px rgba(16,24,32,.06);
+  --font:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","NanumGothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;padding:0 0 96px}
+.wrap{max-width:780px;margin:0 auto;padding:16px 16px 24px}
+header.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top-in{max-width:780px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.top h1{font-size:15px;margin:0;font-weight:700;flex:1 1 220px}
+.top h1 small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.pill{font-variant-numeric:tabular-nums;font-size:13px;background:var(--accent-soft);color:var(--accent);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.timer{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad)}
+button{font-family:inherit;font-size:14px;cursor:pointer}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:8px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.btn.danger{color:var(--bad);border-color:#e3b8b3}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.sw{display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;user-select:none}
+.sw input{width:16px;height:16px;accent-color:var(--accent)}
+.progress{height:3px;background:var(--line)}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px;margin:14px 0}
+.intro h2{margin:0 0 6px;font-size:20px}
+.notice{background:var(--warn-soft);border:1px solid #e4d3a8;color:#4d3608;border-radius:10px;padding:12px 14px;margin:12px 0;font-size:14.5px}
+.notice b{color:#3a2900}
+.info{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14.5px;margin:10px 0}
+.info dt{color:var(--muted)} .info dd{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px}
+.row label{font-size:13.5px;color:var(--muted)}
+.row input[type=number]{width:64px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+.banner{scroll-margin-top:90px;border-radius:14px;padding:18px;margin:14px 0;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.banner h2{margin:0;font-size:22px}
+.banner .big{font-size:34px;font-weight:800;color:var(--accent)}
+.banner table{border-collapse:collapse;margin-top:10px;width:100%;font-size:14px}
+.banner td,.banner th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}
+.banner th{color:var(--muted);font-weight:600}
+.q{scroll-margin-top:90px}
+.q .qh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.qn{background:var(--ink);color:#fff;font-weight:700;border-radius:8px;padding:1px 9px;font-size:13px}
+.chip{font-size:12px;border-radius:999px;padding:2px 9px;background:#eef1f3;color:var(--muted)}
+.chip.ok{background:var(--good-soft);color:var(--good);font-weight:700}
+.chip.no{background:var(--bad-soft);color:var(--bad);font-weight:700}
+.chip.skip{background:var(--warn-soft);color:var(--warn);font-weight:700}
+.en{font-weight:600;font-size:16.5px}
+.ko{color:var(--muted);font-size:14.5px;margin-top:2px}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:flex;gap:10px;text-align:left;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);align-items:flex-start}
+.opt:hover:not(:disabled){border-color:var(--accent);background:#f7fbfc}
+.opt .lt{flex:0 0 26px;height:26px;border-radius:50%;background:#eef1f3;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;margin-top:1px}
+.opt .tx{flex:1}
+.opt .oe{font-size:15px}
+.opt .ok_{font-size:13.5px;color:var(--muted);margin-top:1px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .lt{background:var(--accent);color:#fff}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.right .lt{background:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .lt{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.qf{display:flex;gap:8px;margin-top:12px;align-items:center}
+.exp{margin-top:12px;border-left:4px solid var(--accent);background:#f4f9fb;border-radius:8px;padding:10px 12px;font-size:14.5px}
+.exp .ans{font-weight:700;color:var(--good)}
+.exp .src{display:inline-block;margin-top:6px;font-size:12.5px;color:var(--accent);background:#fff;border:1px solid #bcdbe4;border-radius:999px;padding:1px 10px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.dock-in{max-width:780px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.dock .btn{padding:10px 14px}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:#16202a;color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:40;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hidden{display:none!important}
+.filterbar{background:var(--warn-soft);border:1px solid #e4d3a8;border-radius:10px;padding:8px 12px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0}
+@media (max-width:520px){.wrap{padding:10px}.card{padding:14px}.banner .big{font-size:28px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <h1>지능형센서네트워크 기말 모의고사<small>Lecture 6-1 ~ 8 · 객관식 40문항 · English + 한국어</small></h1>
+    <span class="pill" id="prog">0 / 40 답변</span>
+    <span class="timer" id="timer">40:00</span>
+    <button class="btn" id="tbtn">▶ 시작</button>
+    <label class="sw"><input type="checkbox" id="shuf"> 문제 섞기</label>
+  </div>
+  <div class="progress"><i id="bar"></i></div>
+</header>
+
+<div class="wrap">
+  <section class="card intro" id="intro">
+    <h2>기말고사 대비 모의고사 (6-1 ~ 8강)</h2>
+    <div class="notice">
+      <b>⚠ 연습용 모의고사입니다.</b> 이 문제들은 <b>강의 슬라이드(Lecture 6-1, 6-2, 6-3, 7, 8)</b>와 교수님의 <b>공식 시험 공지(출제 범위·형식)</b>를 바탕으로 새로 만든 연습 문제이며, <b>실제 시험 문제가 아닙니다.</b> 모든 정답과 해설은 슬라이드의 내용과 용어에 근거합니다.
+    </div>
+    <dl class="info">
+      <dt>시험</dt><dd>2026년 12월 8일(화) · 지능형센서네트워크</dd>
+      <dt>범위</dt><dd>Lecture 6-1 ~ 마지막 강의(Lecture 8)</dd>
+      <dt>공지 형식</dt><dd>객관식 30–40문항 · 40분 · 문제는 영어 + 한국어 번역</dd>
+      <dt>이 모의고사</dt><dd>4지선다 40문항 · 문항당 1점 · 제한 시간 기본 40분</dd>
+    </dl>
+    <div class="row">
+      <label>제한 시간(분) <input type="number" id="mins" min="1" max="180" value="40"></label>
+      <button class="btn primary" id="startbtn">시작하기</button>
+      <span style="font-size:13px;color:var(--muted)">첫 답을 고르면 타이머가 자동으로 시작됩니다. 답은 자동 저장됩니다.</span>
+    </div>
+  </section>
+
+  <div id="filterbar" class="filterbar hidden"><span id="filtertxt"></span><button class="btn" id="showall">전체 문제 보기</button></div>
+  <div id="banner"></div>
+  <div id="list"></div>
+</div>
+
+<div class="dock"><div class="dock-in">
+  <button class="btn primary" id="grade">채점하기</button>
+  <button class="btn" id="retry" disabled>틀린 문제만 다시 풀기</button>
+  <button class="btn danger" id="reset">초기화</button>
+</div></div>
+<div id="toast"></div>
+
+<script>
+const QUESTIONS = [{"id":1,"lec":"6-1","slide":"13","q":["Which row correctly matches a multiple-access method with its drawback?","다중 접속 방식과 그 단점이 올바르게 짝지어진 것은?"],"opts":[["FDMA – strict time synchronization is needed and empty slots are wasted","FDMA – 엄격한 시간 동기화가 필요하고 빈 슬롯이 낭비된다"],["CDMA – a complex receiver and orthogonal codes are needed","CDMA – 복잡한 수신기와 직교 코드가 필요하다"],["TDMA – guard bands waste spectrum","TDMA – 보호 대역이 스펙트럼을 낭비한다"],["CDMA – nodes must take turns on the same band","CDMA – 노드들이 같은 대역을 차례로 사용해야 한다"]],"ans":1,"exp":"슬라이드 13의 비교표: FDMA는 단순하고 시간 동기화가 필요 없지만 보호 대역(guard band)이 스펙트럼을 낭비한다. TDMA는 같은 대역을 차례로 쓰며 충돌이 없지만 동기화가 필요하고 빈 슬롯이 낭비된다. CDMA는 같은 대역을 같은 시간에 쓰며 여러 전송을 동시에 할 수 있지만 복잡한 수신기와 직교 코드가 필요하다.","src":"Lecture 6-1, slide 13"},{"id":2,"lec":"6-1","slide":"27–28","q":["In p-persistent CSMA on a slotted channel, what does a node do when it senses the channel idle?","슬롯형 채널의 p-지속 CSMA에서 채널이 비어 있다고 감지한 노드는 어떻게 동작하는가?"],"opts":[["It transmits with probability p, or waits for the next slot with probability 1 − p.","확률 p로 전송하고, 확률 1 − p로 다음 슬롯까지 기다린다."],["It transmits immediately with probability 1.","확률 1로 즉시 전송한다."],["It waits a random time and then senses the channel again.","임의의 시간 동안 기다린 뒤 채널을 다시 감지한다."],["It transmits only if the channel was busy during the previous slot.","직전 슬롯에서 채널이 사용 중이었을 때에만 전송한다."]],"ans":0,"exp":"슬라이드 27: p-지속 CSMA는 슬롯형 채널에서 쓰이며, 채널이 비면 확률 p로 전송하고 확률 1 − p로 다음 슬롯까지 기다린다. ‘즉시(확률 1) 전송’은 1-지속(슬라이드 26), ‘임의 시간 대기 후 재감지’는 비지속(슬라이드 25) CSMA이다. 슬라이드 28: p가 작으면 충돌은 줄지만 지연이 늘어난다.","src":"Lecture 6-1, slide 27–28"},{"id":3,"lec":"6-1","slide":"30","q":["Why does Wi-Fi (IEEE 802.11) use CSMA/CA instead of CSMA/CD?","Wi-Fi(IEEE 802.11)는 왜 CSMA/CD 대신 CSMA/CA를 사용하는가?"],"opts":[["Wireless channels never have collisions, so detection is not needed.","무선 채널에서는 충돌이 전혀 일어나지 않으므로 감지가 필요 없다."],["CSMA/CD needs a central base station, but CSMA/CA does not.","CSMA/CD는 중앙 기지국이 필요하지만 CSMA/CA는 필요 없다."],["Collisions occur at the receiver and a half-duplex radio cannot listen while sending, so the sender cannot detect collisions and must avoid them in advance.","충돌은 수신기에서 일어나고 반이중 무선 장치는 전송 중에 들을 수 없어 송신자가 충돌을 감지할 수 없으므로, 미리 회피해야 한다."],["CSMA/CA has no backoff, so it is faster than CSMA/CD.","CSMA/CA에는 백오프가 없어 CSMA/CD보다 빠르다."]],"ans":2,"exp":"슬라이드 30의 비교표: 유선(CSMA/CD)은 전송 중에도 케이블을 계속 들을 수 있어 충돌을 감지하고 멈춘 뒤 재전송한다. 무선은 충돌이 수신기에서 일어나고 반이중 무선 장치는 전송 중 들을 수 없으므로 DIFS + 랜덤 백오프 + ACK로 충돌을 미리 회피한다(핵심: 무선 송신자는 충돌을 볼 수 없다).","src":"Lecture 6-1, slide 30"},{"id":4,"lec":"6-1","slide":"32","q":["In CSMA/CA, nodes A and B both sense the channel idle. A chooses a backoff of 3 slots and B chooses 8 slots, so A transmits first. After A finishes and another DIFS passes, how many backoff slots does B still have to wait?","CSMA/CA에서 노드 A와 B가 모두 채널이 비어 있음을 감지했다. A는 3슬롯, B는 8슬롯의 백오프를 골라 A가 먼저 전송한다. A의 전송이 끝나고 다시 DIFS가 지난 뒤 B가 더 기다려야 하는 백오프 슬롯 수는?"],"opts":[["0","0"],["3","3"],["5","5"],["8","8"]],"ans":2,"exp":"슬라이드 32의 예제(4슬롯·7슬롯 → B에 3슬롯 남음)와 같은 원리이다. A가 전송을 시작하면 B는 백오프 타이머를 멈추고(freeze), A의 전송이 끝나 DIFS가 지나면 남은 슬롯으로 재개한다. 남은 슬롯 = 8 − 3 = 5.","src":"Lecture 6-1, slide 32"},{"id":5,"lec":"6-1","slide":"35","q":["Node B is sending to A. Node C hears B's RTS but does not hear A's CTS. According to MACA, what can C do?","노드 B가 A로 전송 중이다. 노드 C는 B의 RTS는 들었지만 A의 CTS는 듣지 못했다. MACA에 따르면 C는 어떻게 할 수 있는가?"],"opts":[["C must stay silent until B → A finishes, because it heard B's RTS.","B의 RTS를 들었으므로 B → A 전송이 끝날 때까지 조용히 있어야 한다."],["C can safely transmit to D in parallel with B → A, because A is out of C's range and C's signal cannot disturb A's reception.","A가 C의 범위 밖이어서 C의 신호가 A의 수신을 방해하지 않으므로, C는 B → A와 동시에 D로 안전하게 전송할 수 있다."],["C must send its own RTS to A to ask for permission.","A에게 자신의 RTS를 보내 허락을 구해야 한다."],["C must perform exponential backoff because a collision has occurred.","충돌이 발생했으므로 지수적 백오프를 수행해야 한다."]],"ans":1,"exp":"슬라이드 35(노출 단말 문제의 해결): C가 B의 RTS를 듣지만 A의 CTS는 듣지 못하면 A는 범위 밖이다. 따라서 C의 신호는 A의 수신을 방해할 수 없고 C → D가 B → A와 병렬로 진행될 수 있다. 핵심: RTS만 듣고 CTS를 못 들었다면 전송해도 안전하다. (숨은 단말은 슬라이드 34: CTS가 숨은 노드에게 경고한다.)","src":"Lecture 6-1, slide 35"},{"id":6,"lec":"6-2","slide":"4–5, 10","q":["Compared with traditional networks such as Wi-Fi, which design priority is most important for MAC protocols in WSNs?","Wi-Fi 같은 기존 네트워크와 비교할 때, WSN의 MAC 프로토콜에서 가장 중요한 설계 우선순위는?"],"opts":[["Energy efficiency and network lifetime","에너지 효율성과 네트워크 수명"],["Fairness, so that every node gets equal access","모든 노드가 동일한 접근 기회를 갖는 공정성"],["Maximum throughput for each individual node","개별 노드별 최대 처리량"],["Strict central coordination by an access point","액세스 포인트에 의한 엄격한 중앙 집중식 조정"]],"ans":0,"exp":"슬라이드 4–5: 전통적 네트워크(예: Wi-Fi)는 공정성을 위해 설계되지만, WSN에서는 모든 노드가 공통의 목적을 위해 협력하므로 개별 공정성은 덜 중요하고 에너지 효율성과 네트워크 수명이 더 중요하다. 슬라이드 10: 중앙집중형 프로토콜은 분산형 센서 네트워크에서 확장성이 낮다.","src":"Lecture 6-2, slide 4–5, 10"},{"id":7,"lec":"6-2","slide":"6, 8","q":["The CC2420 radio draws Tx 17.4 mA, Rx 18.8 mA, Idle 18.8 mA, and Standby 426 µA. Which mode gives dramatic energy savings, and why?","CC2420 무선 장치의 전류는 송신 17.4 mA, 수신 18.8 mA, 유휴 18.8 mA, 대기 426 µA이다. 에너지를 크게 절약하는 모드와 그 이유는?"],"opts":[["Sleep (standby) mode, because its current is in the µA range while receive and idle currents are close to the transmit current.","수면(대기) 모드. 대기 전류는 µA 수준이지만 수신·유휴 전류는 송신 전류와 비슷하기 때문이다."],["Idle mode, because the radio is not transmitting.","유휴 모드. 무선 장치가 송신하지 않기 때문이다."],["Receive mode, because receiving needs much less current than transmitting.","수신 모드. 수신이 송신보다 훨씬 적은 전류를 쓰기 때문이다."],["Transmit mode, because the transmit current is the lowest of all modes.","송신 모드. 송신 전류가 모든 모드 중 가장 낮기 때문이다."]],"ans":0,"exp":"슬라이드 6: DPM에서 수신·유휴 모드의 전력 소비는 거의 같고, 수면 모드만이 큰 에너지 절약 효과를 준다. 슬라이드 8의 표(핵심): 수신·유휴 전류(mA)는 송신과 비슷하지만 대기 전류는 µA 수준이므로 수면이 가장 많이 절약한다.","src":"Lecture 6-2, slide 6, 8"},{"id":8,"lec":"6-2","slide":"9","q":["In the lecture's list of energy-waste causes, what is 'overemitting'?","강의의 에너지 낭비 원인 목록에서 ‘과도한 송신(overemitting)’이란 무엇인가?"],"opts":[["Receiving packets that were meant for other nodes","다른 노드를 향한 패킷을 수신하는 것"],["Keeping the radio on while waiting for packets that may never come","오지 않을 수도 있는 패킷을 기다리며 무선 장치를 켜 두는 것"],["Using more transmit power than necessary","필요 이상의 송신 전력을 사용하는 것"],["Sending RTS/CTS messages to solve the hidden terminal problem","숨은 단말 문제를 해결하기 위해 RTS/CTS 메시지를 보내는 것"]],"ans":2,"exp":"슬라이드 9: 에너지 낭비의 주요 원인은 유휴 청취(idle listening), 프로토콜 오버헤드, 충돌·재전송, 제어 메시지(예: RTS/CTS), 변조 방식 및 전송률, 과도한 송신(overemitting: 필요 이상의 송신 전력 사용)이다. 적응형 전송 전력 제어로 과도한 송신을 피한다.","src":"Lecture 6-2, slide 9"},{"id":9,"lec":"6-2","slide":"11","q":["Why are CDMA-based MAC protocols a scalability problem for WSNs?","CDMA 기반 MAC 프로토콜이 WSN에서 확장성 문제가 되는 이유는?"],"opts":[["They need a separate frequency band and a central access point for every node.","노드마다 별도의 주파수 대역과 중앙 액세스 포인트가 필요하기 때문이다."],["They cannot work in multi-hop, peer-to-peer networks.","다중 홉, 피어 투 피어 네트워크에서는 동작할 수 없기 때문이다."],["They cause a collision in every time slot.","모든 시간 슬롯에서 충돌을 일으키기 때문이다."],["They need many unique spreading codes, which burdens the memory and processing of small sensor nodes.","많은 고유 확산 코드가 필요해 소형 센서 노드의 메모리와 처리 능력에 부담을 주기 때문이다."]],"ans":3,"exp":"슬라이드 11: CDMA 기반 MAC은 많은 확산 코드(unique spreading codes)를 필요로 하여 소형 노드에 메모리와 처리 부하를 유발하고, 자원이 제한된 센서 장치에는 비현실적이다. 확장 가능한 MAC은 경량형·분산형·적응형이어야 한다(슬라이드 11–12).","src":"Lecture 6-2, slide 11"},{"id":10,"lec":"6-2","slide":"17–18","q":["Which statement correctly compares TDMA-based and contention-based MAC protocols?","TDMA 기반 MAC과 경쟁 기반 MAC의 비교로 옳은 것은?"],"opts":[["TDMA: delay is short on average but unpredictable. Contention-based: delay has a calculable upper bound.","TDMA: 평균 지연은 짧지만 예측할 수 없다. 경쟁 기반: 지연의 상한을 계산할 수 있다."],["Both have equally predictable delay bounds, so starvation never occurs in either.","둘 다 지연 한계가 똑같이 예측 가능하므로 어느 쪽에서도 기아 현상이 일어나지 않는다."],["TDMA: a node waits for its slot, so delay may be long but is bounded and predictable. Contention-based: often fast, but collisions make delay unpredictable and some nodes may starve.","TDMA: 노드는 자기 슬롯을 기다리므로 지연이 길 수 있지만 한계가 있고 예측 가능하다. 경쟁 기반: 대개 빠르지만 충돌로 지연을 예측하기 어렵고 일부 노드는 기아 현상을 겪을 수 있다."],["TDMA suffers from starvation, while contention-based MAC gives stable delay bounds.","TDMA에서 기아 현상이 생기고, 경쟁 기반 MAC은 안정적인 지연 한계를 준다."]],"ans":2,"exp":"슬라이드 17–18: TDMA 기반 MAC은 할당된 슬롯을 기다려야 해 지연이 길 수 있지만 최대 지연의 한계를 계산하기 쉬워 예측 가능하다. 경쟁 기반 MAC은 평균 지연은 줄지만 충돌과 재전송 때문에 지연이 가변적이고 예측이 어렵고, 일부 노드는 무기한 대기(기아, starvation)할 수 있다.","src":"Lecture 6-2, slide 17–18"},{"id":11,"lec":"6-2","slide":"29–33","q":["Which statement describes SMACS?","SMACS를 설명한 것으로 옳은 것은?"],"opts":[["It requires global time synchronization and a central controller to build the schedule.","스케줄을 만들기 위해 전역 시간 동기화와 중앙 제어기가 필요하다."],["All links share the same frequency channel and the same code.","모든 링크가 같은 주파수 채널과 같은 코드를 공유한다."],["It uses a hybrid TDMA/FH approach: each node discovers its neighbors and gives every link its own time slot, with no global time synchronization or central controller.","TDMA/FH 하이브리드 방식을 사용한다. 각 노드가 이웃을 탐색하고 링크마다 고유한 시간 슬롯을 주며, 전역 시간 동기화나 중앙 제어기가 필요 없다."],["The superframe length changes from node to node, but every frame has a fixed size.","슈퍼프레임 길이는 노드마다 달라지지만 모든 프레임의 크기는 고정이다."]],"ans":2,"exp":"슬라이드 29–33: SMACS는 전역 동기화 없이 센서 네트워크가 자가 조직화되도록 하며, TDMA/FH(주파수 도약) 하이브리드 방식으로 ‘비동기 스케줄 통신’이라 불린다. 노드는 주기적으로 이웃을 탐색해 각 이웃에 고유 슬롯을 할당한다. 슈퍼프레임 길이는 고정이고 프레임 크기가 노드와 시간에 따라 다를 수 있다. 인접 링크의 간섭은 링크마다 무작위로 채널/코드를 할당해 막는다.","src":"Lecture 6-2, slide 29–33"},{"id":12,"lec":"6-3","slide":"8–9","q":["Which statement correctly describes the two phases of a LEACH round?","LEACH 라운드의 두 단계를 올바르게 설명한 것은?"],"opts":[["Setup: CHs are chosen randomly by probability, and nodes join the nearest CH and get a TDMA schedule. Steady-state: members send data to the CH in their slots, the CH aggregates and forwards it to the base station, and non-CH nodes sleep.","설정 단계: CH가 확률에 따라 무작위로 선택되고, 노드는 가장 가까운 CH에 가입해 TDMA 스케줄을 받는다. 안정 상태 단계: 구성 노드는 자기 슬롯에 CH로 데이터를 보내고, CH는 집계해 기지국으로 전달하며, CH가 아닌 노드는 수면한다."],["Setup: members send data in TDMA slots. Steady-state: cluster heads are elected.","설정 단계: 구성 노드가 TDMA 슬롯에 데이터를 보낸다. 안정 상태 단계: 클러스터 헤드가 선출된다."],["Setup: the sink floods an interest. Steady-state: data flows along gradients.","설정 단계: 싱크가 관심(interest)을 플러딩한다. 안정 상태 단계: 데이터가 그래디언트를 따라 흐른다."],["Setup: the base station selects all CHs centrally. Steady-state: every node sends directly to the base station and stays awake.","설정 단계: 기지국이 모든 CH를 중앙에서 선정한다. 안정 상태 단계: 모든 노드가 기지국으로 직접 전송하고 계속 깨어 있다."]],"ans":0,"exp":"슬라이드 8–9: LEACH는 라운드 단위로 동작하며 각 라운드는 설정(setup) 단계와 안정 상태(steady-state) 단계로 구성된다. 설정 단계에서는 확률 P_i(t)에 따라 CH가 무작위로 선택되고 노드들은 가장 가까운 CH에 가입해 TDMA 스케줄을 받는다. 안정 상태 단계에서는 노드가 할당된 슬롯에 CH로 데이터를 보내고, CH는 집계 후 기지국으로 전달하며, 비CH 노드는 에너지를 아끼려고 수면한다. (기지국이 CH를 정하는 방식은 LEACH-C 변형, 슬라이드 20.)","src":"Lecture 6-3, slide 8–9"},{"id":13,"lec":"6-3","slide":"11","q":["In LEACH with P = 0.05, what is the threshold T(n) in round r = 15 for a node n that is still in G? [T(n) = P / (1 − P × (r mod 1/P)) if n ∈ G]","P = 0.05인 LEACH에서, 아직 G에 속한 노드 n의 라운드 r = 15에서의 임계값 T(n)은? [T(n) = P / (1 − P × (r mod 1/P)), n ∈ G]"],"opts":[["0.05","0.05"],["0.1","0.1"],["0.2","0.2"],["0.25","0.25"]],"ans":2,"exp":"슬라이드 11: 1/P = 20이고 r mod 20 = 15이므로 T(n) = 0.05 / (1 − 0.05 × 15) = 0.05 / 0.25 = 0.2. 노드는 0과 1 사이의 난수를 뽑아 T(n)보다 작으면 이번 라운드의 CH가 된다. P = 0.05이면 각 노드는 20라운드마다 한 번 CH가 된다.","src":"Lecture 6-3, slide 11"},{"id":14,"lec":"6-3","slide":"16–17","q":["Using the first-order radio model (E_elec = 50 nJ/bit, ε_amp = 100 pJ/bit/m²), how much energy is needed to transmit a 4000-bit packet over 50 m? [E_Tx(k, d) = E_elec × k + ε_amp × k × d²]","1차 무선 모델(E_elec = 50 nJ/bit, ε_amp = 100 pJ/bit/m²)에서 4000비트 패킷을 50 m 송신하는 데 필요한 에너지는? [E_Tx(k, d) = E_elec × k + ε_amp × k × d²]"],"opts":[["0.2 mJ","0.2 mJ"],["1.0 mJ","1.0 mJ"],["1.2 mJ","1.2 mJ"],["2.2 mJ","2.2 mJ"]],"ans":2,"exp":"슬라이드 16–17의 공식과 풀이 방식 그대로: 회로 에너지 50 nJ × 4000 = 0.2 mJ, 증폭기 에너지 100 pJ × 4000 × 50² = 1.0 mJ, 합계 1.2 mJ. (슬라이드 예제: 2000비트·100 m → 0.1 + 2.0 = 2.1 mJ, 수신은 0.1 mJ.) 거리가 2배가 되면 증폭기 에너지는 4배가 된다.","src":"Lecture 6-3, slide 16–17"},{"id":15,"lec":"6-3","slide":"28","q":["In S-MAC, each packet carries a duration field. What do neighboring nodes do after overhearing it?","S-MAC에서 각 패킷에는 지속 시간 필드가 있다. 이를 엿들은 이웃 노드는 어떻게 하는가?"],"opts":[["They store the time in their NAV timer and sleep until it expires, so there is no collision and no energy wasted on overhearing.","그 시간을 NAV 타이머에 저장하고 만료될 때까지 수면하므로, 충돌이 없고 엿듣기로 인한 에너지 낭비도 없다."],["They keep listening until the whole transfer ends so that they can help forward it.","전송이 끝날 때까지 계속 들으면서 전달을 돕는다."],["They immediately send their own RTS to compete for the channel.","채널을 두고 경쟁하기 위해 즉시 자신의 RTS를 보낸다."],["They permanently shorten their duty cycle to 1%.","자신의 듀티 사이클을 영구적으로 1%로 줄인다."]],"ans":0,"exp":"슬라이드 28: S-MAC의 유니캐스트 데이터는 802.11처럼 RTS–CTS–DATA–ACK를 쓰고, 각 패킷의 지속 시간(duration) 필드를 들은 이웃 노드는 이 시간을 NAV 타이머에 저장하고 만료될 때까지 수면한다. 결과: 충돌이 없고 엿듣기(overhearing)로 인한 에너지 낭비가 없다.","src":"Lecture 6-3, slide 28"},{"id":16,"lec":"6-3","slide":"30","q":["In S-MAC adaptive listening, a packet travels A → B → C, and C is already asleep when B has received it. How does the protocol let the packet go two hops in one cycle?","S-MAC의 적응형 수신(adaptive listening)에서 패킷이 A → B → C로 전달되는데, B가 패킷을 받았을 때 C는 이미 수면 중이다. 이 프로토콜은 어떻게 한 주기에 두 홉을 가게 하는가?"],"opts":[["C overhears B's CTS and learns when the transfer will end, wakes up for a short time at that moment, and B then sends to C at once.","C가 B의 CTS를 엿들어 전송이 끝나는 시점을 알고, 그 시점에 잠시 깨어나며, B가 즉시 C로 전송한다."],["C stays awake for the whole frame so that it never misses a packet.","C가 패킷을 놓치지 않도록 한 프레임 내내 깨어 있는다."],["B sends a SYNC packet to C in every frame to force it to wake up.","B가 매 프레임마다 C에게 SYNC 패킷을 보내 강제로 깨운다."],["A sends the packet to C directly with a higher transmit power.","A가 더 높은 송신 전력으로 C에게 직접 보낸다."]],"ans":0,"exp":"슬라이드 30: 문제는 B가 패킷을 받았을 때 다음 홉 C가 이미 수면 중이라 B가 다음 주기까지 기다려야 한다는 것이다. 해결(3단계): ① C가 B의 CTS를 엿들어 전송이 끝나는 시점을 알게 되고 ② 그 시점에 잠시 깨어나며 ③ B가 C에게 즉시 전송한다. 결과: 한 주기에 두 홉. (슬라이드 36–37: 부하가 클 때 에너지를 더 절약하고 지연을 크게 줄인다.)","src":"Lecture 6-3, slide 30"},{"id":17,"lec":"6-3","slide":"43","q":["In T-MAC, the activity timeout TA (idle time before going to sleep) must satisfy which condition? (C: length of the contention interval, R: time of the RTS packet, T: turnaround time between RTS and CTS)","T-MAC에서 (수면에 들기 전의 유휴 시간인) 활동 타임아웃 TA가 만족해야 하는 조건은? (C: 경쟁 구간의 길이, R: RTS 패킷 전송 시간, T: RTS와 CTS 사이의 전환 시간)"],"opts":[["TA < C + R + T","TA < C + R + T"],["TA > C + R + T","TA > C + R + T"],["TA = C","TA = C"],["TA > the length of one full frame","TA > 한 프레임 전체의 길이"]],"ans":1,"exp":"슬라이드 42–43: T-MAC은 적응형 듀티 사이클을 사용하며, 트래픽이 없으면 TA초 동안 유휴 후 수면 모드로 전환한다. TA는 경쟁 구간, RTS 전송 시간, 전환 시간의 합보다 커야 한다(TA > C + R + T). 이보다 짧으면 이웃의 RTS/CTS 교환을 놓친 채 너무 일찍 잠들게 된다. T-MAC은 S-MAC의 고정 듀티 사이클 단점을 해결하기 위해 설계되었다(슬라이드 39).","src":"Lecture 6-3, slide 43"},{"id":18,"lec":"6-3","slide":"49","q":["In Z-MAC, what is the Time Frame (TF)?","Z-MAC에서 시간 프레임(Time Frame, TF)이란 무엇인가?"],"opts":[["One network-wide frame size that every node must know from the largest slot number in the whole network.","네트워크 전체의 최대 슬롯 번호를 모든 노드가 알아야 하는, 네트워크 전체에 공통인 하나의 프레임 크기."],["A frame in which only the slot owner may transmit and all other nodes must sleep.","슬롯 주인만 전송할 수 있고 다른 모든 노드는 수면해야 하는 프레임."],["The fixed superframe length set by the coordinator.","코디네이터가 정하는 고정된 슈퍼프레임 길이."],["Each node chooses its own frame size by looking only at the slot numbers in its 2-hop neighborhood, so no global information has to be sent across the network.","각 노드가 2홉 이웃의 슬롯 번호만 보고 스스로 정하는 자신만의 프레임 크기이므로, 전역 정보를 네트워크 전체에 전파할 필요가 없다."]],"ans":3,"exp":"슬라이드 49: 기존 TDMA는 네트워크 전체가 하나의 프레임 크기를 쓰며 모든 노드가 전체의 최대 슬롯 번호를 알아야 한다. Z-MAC에서는 각 노드가 자신의 프레임 크기인 시간 프레임(TF)을 고르며, 2홉 이웃의 슬롯 번호만 확인하므로 전역 정보 전파가 필요 없고 노드가 적은 지역의 노드는 짧은 프레임으로 더 자주 전송할 수 있다. (슬라이드 46: 저부하에서는 CSMA처럼, 고부하에서는 TDMA처럼 동작.)","src":"Lecture 6-3, slide 49"},{"id":19,"lec":"6-3","slide":"54–55","q":["In the IEEE 802.15.4 beacon-mode superframe, what are the Guaranteed Time Slots (GTS)?","IEEE 802.15.4 비콘 모드 슈퍼프레임에서 보장 시간 슬롯(GTS)이란 무엇인가?"],"opts":[["The period in which nodes compete for the channel using CSMA/CA","노드들이 CSMA/CA로 채널 접근을 경쟁하는 구간"],["Slots reserved by the coordinator for devices that need guaranteed, collision-free (delay-sensitive) communication","충돌 없는 보장된(지연에 민감한) 통신이 필요한 장치를 위해 코디네이터가 할당하는 예약 슬롯"],["The inactive period in which devices sleep to save energy","에너지를 아끼기 위해 장치가 수면하는 비활성 구간"],["The synchronization message periodically sent by the coordinator","코디네이터가 주기적으로 보내는 동기화 신호"]],"ans":1,"exp":"슬라이드 54–55: 슈퍼프레임은 활성 구간과 비활성 구간으로 나뉜다. 활성 구간은 비콘(코디네이터의 동기화 신호), 경쟁 접근 구간 CAP(CSMA/CA로 경쟁), 보장 시간 슬롯 GTS(코디네이터가 요청에 따라 할당하는 예약 슬롯, 충돌 없는 보장된 통신)로 구성되고, 비활성 구간에는 수면한다.","src":"Lecture 6-3, slide 54–55"},{"id":20,"lec":"6-3","slide":"58","q":["Which LoRaWAN class has the highest energy consumption, and why?","LoRaWAN에서 에너지 소비가 가장 큰 클래스와 그 이유는?"],"opts":[["Class A, because it opens two short receive windows after each uplink","클래스 A. 업링크 후 두 번의 짧은 수신 창을 열기 때문이다"],["Class B, because it adds extra receive windows at scheduled times synchronized by beacons","클래스 B. 비콘으로 동기화된 예약 시간에 추가 수신 창을 열기 때문이다"],["Class A, because the receiver is almost always on","클래스 A. 수신기가 거의 항상 켜져 있기 때문이다"],["Class C, because the receiver is almost always on","클래스 C. 수신기가 거의 항상 켜져 있기 때문이다"]],"ans":3,"exp":"슬라이드 58: 클래스 A는 업링크 후 두 번의 짧은 수신 창(에너지 가장 낮음), 클래스 B는 비콘으로 동기화된 예약 시간의 추가 수신 창(중간), 클래스 C는 수신기가 거의 항상 켜져 있어 에너지가 가장 높다. 더 많이 자면 에너지는 줄지만 지연은 늘어난다는 S-MAC과 같은 절충이다.","src":"Lecture 6-3, slide 58"},{"id":21,"lec":"7","slide":"10, 15","q":["Which statement correctly compares proactive and reactive routing?","사전형(proactive) 라우팅과 반응형(reactive) 라우팅의 비교로 옳은 것은?"],"opts":[["Reactive: routes are ready before they are needed, so the first packet has low delay. Proactive: routes are found only on demand, so there is less control traffic.","반응형: 경로가 미리 준비되어 첫 패킷 지연이 적다. 사전형: 요청 시에만 경로를 찾아 제어 트래픽이 적다."],["Proactive: routes are ready before they are needed, so delay is low, but energy is spent on unused routes. Reactive: routes are found only when data must be sent, so there is less control traffic but extra delay for the first packet.","사전형: 경로가 필요하기 전에 준비되어 지연이 적지만 쓰지 않는 경로에 에너지를 쓴다. 반응형: 데이터를 보낼 때만 경로를 찾아 제어 트래픽이 적지만 첫 패킷에 추가 지연이 생긴다."],["Both have the same first-packet delay; they differ only in the network structure.","둘의 첫 패킷 지연은 같고, 네트워크 구조만 다르다."],["Hybrid routing is proactive for far nodes and reactive for nearby nodes.","혼합형 라우팅은 먼 노드에는 사전형, 가까운 노드에는 반응형을 쓴다."]],"ans":1,"exp":"슬라이드 10: 사전형(table-driven)은 경로가 필요하기 전에 미리 준비되어 지연이 적지만 쓰지 않는 경로에 에너지를 쓰는 것이 단점이다. 반응형(on-demand)은 데이터를 보낼 때만 경로를 찾아 제어 트래픽이 적지만 첫 패킷의 추가 지연이 단점이다. 혼합형은 가까운 노드는 사전형, 먼 노드는 반응형이다(보기 4는 반대로 서술). 슬라이드 15의 확인 문제(‘첫 패킷 지연이 더 적은 것은?’ → 사전형)와 같은 내용이다.","src":"Lecture 7, slide 10, 15"},{"id":22,"lec":"7","slide":"12, 15","q":["What is the main weakness of the minimum-hop metric?","최소 홉 메트릭의 가장 큰 약점은 무엇인가?"],"opts":[["It requires every node to know its GPS position.","모든 노드가 자신의 GPS 위치를 알아야 한다."],["It ignores energy, link quality, and congestion, so the same 'shortcut' nodes are used again and again and die early.","에너지, 링크 품질, 혼잡을 고려하지 않아 같은 ‘지름길’ 노드가 반복 사용되어 일찍 방전된다."],["It chooses the path with the most hops, so the delay is very high.","홉 수가 가장 많은 경로를 골라 지연이 매우 크다."],["It needs a different cost for every link, which is very hard to compute.","링크마다 다른 비용이 필요해 계산이 매우 어렵다."]],"ans":1,"exp":"슬라이드 12: 최소 홉 메트릭은 홉 수가 가장 적은 경로를 선택하며 모든 링크의 비용이 같다고 가정한다. 지연이 적고 계산이 매우 간단하지만, 에너지·링크 품질·혼잡을 고려하지 않아 같은 ‘지름길’ 노드가 반복 사용되어 일찍 방전된다. (슬라이드 15 확인 문제 Q2)","src":"Lecture 7, slide 12, 15"},{"id":23,"lec":"7","slide":"24–25","q":["Which statement about SPIN is correct?","SPIN에 대한 설명으로 옳은 것은?"],"opts":[["ADV carries the real data and REQ is an acknowledgement, which solves the hidden terminal problem.","ADV가 실제 데이터를 싣고 REQ는 확인 응답이며, 이로써 숨은 단말 문제를 해결한다."],["The sink floods an interest and nodes set up gradients, which fixes only the overlap problem.","싱크가 관심(interest)을 플러딩하고 노드가 그래디언트를 설정하며, 이는 오버랩 문제만 해결한다."],["SPIN-PP uses one broadcast, and each node waits a random time before sending REQ.","SPIN-PP는 한 번의 브로드캐스트를 쓰고 각 노드는 REQ를 보내기 전에 무작위 시간 동안 기다린다."],["Nodes first advertise short metadata (ADV) and neighbors request (REQ) only data they do not have, which fixes implosion and overlap. Checking energy before taking part fixes resource blindness.","노드가 먼저 짧은 메타데이터를 알리고(ADV) 이웃은 아직 없는 데이터만 요청(REQ)하여 임플로전과 오버랩을 해결한다. 참여 전에 에너지를 확인하여 자원 무지 문제를 해결한다."]],"ans":3,"exp":"슬라이드 24–25: SPIN은 먼저 짧은 메타데이터로 데이터를 설명하고(ADV → REQ → DATA 3단계 핸드셰이크), 이웃은 아직 없는 데이터만 요청하므로 임플로전과 오버랩이 해결된다. 참여 전에 자신의 에너지를 확인하여 자원 무지(resource blindness)도 해결한다. 보기 4는 SPIN-BC의 특징(슬라이드 27)이며, SPIN-PP는 점대점(point-to-point) 링크이다.","src":"Lecture 7, slide 24–25"},{"id":24,"lec":"7","slide":"20–21","q":["In gossiping with p = 0.7, node X receives a new packet and draws r = 0.42. Later X hears the same packet again. What does X do?","p = 0.7인 가십에서 노드 X가 새 패킷을 받고 r = 0.42를 뽑았다. 나중에 X가 같은 패킷을 다시 듣는다. X는 어떻게 하는가?"],"opts":[["It forwards the first copy (0.42 ≤ 0.7) and drops the duplicate.","첫 번째 복사본은 전달하고(0.42 ≤ 0.7) 중복 패킷은 버린다."],["It forwards both copies.","두 복사본을 모두 전달한다."],["It drops the first copy because 0.42 is small, and drops the duplicate too.","0.42가 작으므로 첫 복사본을 버리고, 중복 패킷도 버린다."],["It drops the first copy and forwards the duplicate.","첫 복사본은 버리고 중복 패킷을 전달한다."]],"ans":0,"exp":"슬라이드 20–21: 가십에서 노드는 새 패킷을 확률 p로 전달하고 확률 1 − p로 버리며, 중복 패킷은 항상 버린다. r = 0.42 ≤ 0.7이므로 첫 복사본은 전달하고, 나중에 다시 들은 같은 패킷은 중복이므로 버린다. (r = 0.83 > 0.7이면 버린다. p ≈ 0.65~0.75이면 크고 밀집된 네트워크의 거의 모든 노드에 도달.)","src":"Lecture 7, slide 20–21"},{"id":25,"lec":"7","slide":"28–29","q":["In Directed Diffusion, who starts the communication, and what are gradients?","지시 확산(Directed Diffusion)에서 통신을 시작하는 쪽과 ‘그래디언트’의 의미는?"],"opts":[["The source starts by sending ADV. Gradients are metadata advertisements.","소스가 ADV를 보내 시작한다. 그래디언트는 메타데이터 광고이다."],["A cluster head starts. Gradients are TDMA slots.","클러스터 헤드가 시작한다. 그래디언트는 TDMA 슬롯이다."],["A random-walk agent starts. Gradients are event-table entries.","무작위 이동 에이전트가 시작한다. 그래디언트는 이벤트 테이블 항목이다."],["The sink starts by sending an interest. Gradients are pointers back toward the sink that each node keeps, and the sink later reinforces the best path by asking for a higher rate.","싱크가 관심(interest)을 보내 시작한다. 그래디언트는 각 노드가 기억하는 싱크 방향의 포인터이며, 싱크는 나중에 최적 경로에 더 높은 전송률을 요청해 강화한다."]],"ans":3,"exp":"슬라이드 28–29: 싱크가 관심(interest)을 보내 데이터를 요청하고, 관심은 네트워크로 퍼지며 각 노드는 누가 보냈는지 기억한다. 이 ‘싱크 방향을 가리키는 정보’가 그래디언트이다. 3단계: ① 관심 전파 ② 그래디언트 설정 ③ 데이터 전송과 강화(싱크가 최적 경로를 골라 더 높은 전송률을 요청). 보기 4는 루머 라우팅(슬라이드 30)의 설명이다.","src":"Lecture 7, slide 28–29"},{"id":26,"lec":"7","slide":"31","q":["In Gradient-Based Routing (GBR), node X has height 5 (hops to the sink) and its neighbors have heights 6, 4, and 2. Where does X forward the data, and what is the gradient on that link?","그래디언트 기반 라우팅(GBR)에서 노드 X의 높이(싱크까지의 홉 수)는 5이고 이웃들의 높이는 6, 4, 2이다. X는 데이터를 어디로 전달하며, 그 링크의 그래디언트는 얼마인가?"],"opts":[["To the neighbor with height 4; gradient = 5 − 4 = 1","높이 4인 이웃으로 전달; 그래디언트 = 5 − 4 = 1"],["To the neighbor with height 6; gradient = 5 − 6 = −1","높이 6인 이웃으로 전달; 그래디언트 = 5 − 6 = −1"],["To the neighbor with height 2; gradient = 2 − 5 = −3","높이 2인 이웃으로 전달; 그래디언트 = 2 − 5 = −3"],["To the neighbor with height 2; gradient = 5 − 2 = 3","높이 2인 이웃으로 전달; 그래디언트 = 5 − 2 = 3"]],"ans":3,"exp":"슬라이드 31: 각 노드는 높이(싱크까지의 홉 수)를 저장하고, 그래디언트 = 내 높이 − 이웃의 높이이다. 데이터는 물처럼 가장 큰 그래디언트를 따라 ‘내리막’으로 흐른다. 이웃의 그래디언트는 5−6 = −1, 5−4 = 1, 5−2 = 3이므로 가장 큰 3인 높이 2의 이웃으로 보낸다.","src":"Lecture 7, slide 31"},{"id":27,"lec":"7","slide":"41","q":["Which statement correctly compares PEGASIS with LEACH?","PEGASIS와 LEACH를 비교한 설명으로 옳은 것은?"],"opts":[["PEGASIS uses many clusters and has lower delay than LEACH.","PEGASIS는 여러 클러스터를 사용하며 LEACH보다 지연이 낮다."],["PEGASIS needs only local information, while LEACH needs locations to build a chain.","PEGASIS는 지역 정보만 필요하고, LEACH가 체인을 만들기 위해 위치 정보를 필요로 한다."],["PEGASIS forms one chain and one leader per round sends to the sink. It saves more energy but has higher delay, and it needs location information to build the chain.","PEGASIS는 하나의 체인을 만들고 라운드마다 리더 하나가 싱크로 전송한다. 에너지는 더 절약하지만 지연이 크고, 체인을 만들려면 위치 정보가 필요하다."],["In both protocols every node sends directly to the sink.","두 프로토콜 모두 모든 노드가 싱크로 직접 전송한다."]],"ans":2,"exp":"슬라이드 40–41의 비교표: LEACH는 여러 클러스터, 싱크와 통신하는 쪽은 모든 CH(약 5% 노드), 에너지 좋음, 지연 낮음, 지역 정보만 필요. PEGASIS는 하나의 체인, 라운드당 리더 하나, 에너지 더 좋음, 지연 높음(긴 체인), 체인 구성을 위한 위치 정보 필요. ‘공짜는 없다: PEGASIS는 지연을 대가로 에너지를 얻는다.’ 시뮬레이션에서 LEACH보다 100%~300% 긴 수명이 보고되었다.","src":"Lecture 7, slide 41"},{"id":28,"lec":"7","slide":"50","q":["In GAF, the radio range is R = 15 m. What is the maximum side length r of a virtual grid cell so that any node can reach any node in the adjacent cell? [r ≤ R / √5]","GAF에서 전송 범위가 R = 15 m일 때, 인접 셀의 어느 노드와도 통신할 수 있도록 하는 가상 그리드 셀 한 변 r의 최댓값은? [r ≤ R / √5]"],"opts":[["3.00 m","3.00 m"],["6.71 m","6.71 m"],["7.50 m","7.50 m"],["15.0 m","15.0 m"]],"ans":1,"exp":"슬라이드 50: GAF는 영역을 가상 그리드로 나누고 셀마다 한 노드만 깨어 있게 하며(나머지는 수면), 셀 한 변 r ≤ R/√5이면 인접 셀의 어느 노드와도 통신할 수 있다. r ≤ 15 / 2.236 ≈ 6.71 m. (슬라이드 51: 노드 상태는 탐색 → 활성/절전.)","src":"Lecture 7, slide 50"},{"id":29,"lec":"7","slide":"46–48","q":["In GPSR, what happens when greedy forwarding reaches a void (the node is closer to the destination than all of its neighbors)?","GPSR에서 탐욕적 포워딩이 홀(void, 노드가 모든 이웃보다 목적지에 더 가까운 상황)에 막히면 어떻게 되는가?"],"opts":[["It drops the packet and sends an error back to the source.","패킷을 버리고 소스에 오류를 알린다."],["It floods the packet to all neighbors and stops at the sink or at the TTL limit.","패킷을 모든 이웃에게 플러딩하고 싱크 또는 TTL 한계에서 멈춘다."],["It waits until a new neighbor closer to the destination appears.","목적지에 더 가까운 새 이웃이 나타날 때까지 기다린다."],["It switches to perimeter mode and walks around the void with the right-hand rule on a planar graph, then switches back to greedy as soon as a node is closer than where greedy failed.","경계(perimeter) 모드로 전환해 평면 그래프에서 오른손 법칙으로 홀의 가장자리를 따라 이동하다가, 탐욕이 실패한 지점보다 가까운 노드를 만나면 다시 탐욕 모드로 돌아간다."]],"ans":3,"exp":"슬라이드 46–48: 홀에서 탐욕적 포워딩은 갈 곳이 없다. GPSR은 탐욕 모드(목적지에 가장 가까운 이웃에게 전달)와 경계 모드(홀에서 오른손 법칙으로 가장자리를 따라 이동)를 쓰며, 탐욕이 실패한 지점보다 가까운 노드를 만나면 곧바로 탐욕 모드로 복귀한다. 그래프를 먼저 평면 그래프(교차 링크 없음)로 만들어 루프를 막는다. GPSR은 경로를 저장하지 않는 무상태(stateless) 방식이다.","src":"Lecture 7, slide 46–48"},{"id":30,"lec":"7","slide":"59","q":["In SPEED, how is 'speed' defined, and what happens if no neighbor is fast enough?","SPEED에서 ‘속도’는 어떻게 정의되며, 충분히 빠른 이웃이 없으면 어떻게 되는가?"],"opts":[["Speed = number of hops ÷ end-to-end delay. The node builds several trees rooted at one-hop neighbors of the sink.","속도 = 홉 수 ÷ 종단 간 지연. 노드는 싱크의 1홉 이웃을 루트로 하는 여러 트리를 만든다."],["Speed = progress in distance ÷ one-hop delay. The packet may be dropped, and back-pressure tells upstream nodes to reroute.","속도 = 거리 전진량 ÷ 1홉 지연. 패킷을 버릴 수 있고, 백프레셔가 상위 노드에 우회를 알린다."],["Speed = remaining energy ÷ distance. The packet is flooded to all neighbors.","속도 = 잔여 에너지 ÷ 거리. 패킷을 모든 이웃에게 플러딩한다."],["Speed = packet size ÷ bandwidth. The packet waits in the queue until a slower layer is free.","속도 = 패킷 크기 ÷ 대역폭. 패킷은 더 느린 계층이 비기를 큐에서 기다린다."]],"ans":1,"exp":"슬라이드 59: SPEED의 목표는 모든 패킷이 일정 속도 이상으로 싱크를 향해 이동하는 것이며, 속도 = 거리 전진량 ÷ 1홉 지연이다. 위치 기반이며 이웃 위치와 측정된 지연을 사용한다(종단 간 설정 없음). 충분히 빠른 이웃이 없으면 패킷을 버릴 수 있고 백프레셔(back-pressure)가 상위 노드에 우회를 알린다. 보기 1의 ‘여러 트리’는 SAR(슬라이드 58)의 설명이다. MMSPEED는 SPEED를 속도 계층과 다중 경로로 확장한 것이다(슬라이드 60).","src":"Lecture 7, slide 59"},{"id":31,"lec":"8","slide":"8","q":["A node listens for 30 ms in every 1 s period. What is its duty cycle? [Duty cycle (%) = on time / period × 100]","노드가 1초 주기마다 30 ms 동안 수신한다. 듀티 사이클은? [듀티 사이클(%) = 켜진 시간 / 주기 × 100]"],"opts":[["0.3 %","0.3 %"],["3 %","3 %"],["30 %","30 %"],["97 %","97 %"]],"ans":1,"exp":"슬라이드 8: 듀티 사이클(%) = 켜진 시간 / 주기 × 100 = 30 ms / 1000 ms × 100 = 3 %. (슬라이드 예제: 1초마다 10 ms 수신 → 1%, 무선이 99% 꺼져 있다. 짧은 듀티 사이클은 에너지는 줄지만 지연이 늘어난다.)","src":"Lecture 8, slide 8"},{"id":32,"lec":"8","slide":"16–17","q":["Which statement about the Peukert equation t = C / Iⁿ is correct?","푀커트 방정식 t = C / Iⁿ에 대한 설명으로 옳은 것은?"],"opts":[["If n > 1, the battery loses capacity faster at high current; during rest in intermittent discharge, chemicals spread back to the electrode and the voltage recovers (recovery effect).","n > 1이면 높은 전류에서 용량이 더 빨리 감소하며, 간헐 방전에서는 쉬는 동안 화학 물질이 전극으로 다시 퍼져 전압이 회복된다(회복 효과)."],["If n = 1, the battery loses capacity faster at high current.","n = 1이면 높은 전류에서 용량이 더 빨리 감소한다."],["A higher n means better performance at high current.","n 값이 클수록 높은 전류에서 성능이 더 좋다."],["Continuous high discharge gives more usable capacity than intermittent discharge.","지속적인 고전류 방전이 간헐 방전보다 사용 가능한 용량이 더 크다."]],"ans":0,"exp":"슬라이드 16–17: n = 1이면 배터리가 이상적으로 동작하고, n > 1(보통 1.1~1.4)이면 높은 전류에서 용량이 더 빨리 감소하며 n이 클수록 고전류 성능이 나빠진다. 지속적인 고방전은 용량이 많이 줄지만, 간헐 방전에서는 쉬는 동안 전극 쪽으로 화학 물질이 다시 퍼져 전압이 회복되므로 더 오래 간다. 듀티 사이클이 이런 휴식을 준다.","src":"Lecture 8, slide 16–17"},{"id":33,"lec":"8","slide":"21","q":["According to the lecture, when should a node switch to a deeper power mode?","강의에 따르면 노드는 언제 더 깊은 전력 모드로 전환해야 하는가?"],"opts":[["Only if the idle time is longer than the break-even time (energy saved ≥ energy needed to switch).","유휴 시간이 손익분기 시간보다 길 때만(절약한 에너지 ≥ 전환에 드는 에너지) 전환한다."],["Whenever it is idle, for any length of time.","유휴 상태가 되면 시간의 길이와 상관없이 항상 전환한다."],["Never, because switching modes costs no energy or time.","모드 전환에는 에너지도 시간도 들지 않으므로 전환하지 않는다."],["Only when the battery is almost empty.","배터리가 거의 방전되었을 때만 전환한다."]],"ans":0,"exp":"슬라이드 21: 모드 전환에는 에너지와 시간이 든다. off 모드로 가면 전환 비용을 보상할 만큼 오래 머물러야 하며, 유휴 시간이 손익분기(break-even) 시간보다 길 때만 전환한다. 짧은 공백(예: 5 ms)은 잠들고 깨는 비용이 더 커서 유휴 유지, 긴 공백(예: 5 s)은 수면으로 전환.","src":"Lecture 8, slide 21"},{"id":34,"lec":"8","slide":"22","q":["Dynamic power follows P ∝ C · V² · f. A processor lowers its supply voltage to 1/2 and its clock frequency to 1/4. Its dynamic power becomes:","동적 전력은 P ∝ C · V² · f를 따른다. 프로세서가 공급 전압을 1/2로, 클록 주파수를 1/4로 낮추면 동적 전력은 처음의 몇 배가 되는가?"],"opts":[["1/2","1/2"],["1/4","1/4"],["1/8","1/8"],["1/16","1/16"]],"ans":3,"exp":"슬라이드 22: 전압을 낮추면 제곱(V²)으로, 주파수를 낮추면 선형으로 절약된다(예: 전압을 절반으로 줄이면 전력은 1/4). 따라서 (1/2)² × (1/4) = 1/4 × 1/4 = 1/16.","src":"Lecture 8, slide 22"},{"id":35,"lec":"8","slide":"31–32","q":["The maximum clock drift rate is ρ = 20 ppm and the allowed offset is δ = 1 ms. What is the longest resynchronization interval? [t_sync ≤ δ / (2ρ)]","최대 시계 드리프트율이 ρ = 20 ppm이고 허용 오차가 δ = 1 ms일 때, 최대 재동기화 주기는? [t_sync ≤ δ / (2ρ)]"],"opts":[["12.5 s","12.5 s"],["25 s","25 s"],["50 s","50 s"],["100 s","100 s"]],"ans":1,"exp":"슬라이드 32: 두 시계는 하나는 빠르고 하나는 느릴 때 최대 2ρ까지 벌어지므로 t_sync ≤ δ / (2ρ) = 0.001 / (2 × 20×10⁻⁶) = 0.001 / 0.00004 = 25 s. (슬라이드 예제: ρ = 50 ppm, δ = 1 ms → 10 s.)","src":"Lecture 8, slide 31–32"},{"id":36,"lec":"8","slide":"47–48","q":["In two-way synchronization, t₁ = 10, t₂ = 40, t₃ = 44, and t₄ = 54 (ms). Find the propagation delay D and the offset δ. [D = ((t₂−t₁) + (t₄−t₃)) / 2, δ = ((t₂−t₁) − (t₄−t₃)) / 2]","양방향 동기화에서 t₁ = 10, t₂ = 40, t₃ = 44, t₄ = 54 (ms)일 때 전파 지연 D와 오프셋 δ는? [D = ((t₂−t₁) + (t₄−t₃)) / 2, δ = ((t₂−t₁) − (t₄−t₃)) / 2]"],"opts":[["D = 10 ms, δ = 20 ms","D = 10 ms, δ = 20 ms"],["D = 15 ms, δ = 15 ms","D = 15 ms, δ = 15 ms"],["D = 20 ms, δ = 10 ms","D = 20 ms, δ = 10 ms"],["D = 40 ms, δ = 10 ms","D = 40 ms, δ = 10 ms"]],"ans":2,"exp":"슬라이드 47–48: t₂ − t₁ = 30, t₄ − t₃ = 10. D = (30 + 10)/2 = 20 ms, δ = (30 − 10)/2 = 10 ms. 검산: t₁ + D + δ = 10 + 20 + 10 = 40 = t₂ ✓. (슬라이드 예제: 100/115/120/125 → D = 10, δ = 5; 확인 문제: 0/12/14/18 → D = 8, δ = 4.)","src":"Lecture 8, slide 47–48"},{"id":37,"lec":"8","slide":"26, 42","q":["Why does synchronous sleeping need time synchronization?","동기식 수면에는 왜 시간 동기화가 필요한가?"],"opts":[["Because synchronization removes the need for sleep schedules.","동기화를 하면 수면 스케줄이 필요 없어지기 때문이다."],["Because the radio can enter sleep mode only when a GPS clock is available.","GPS 시계가 있어야만 무선 장치가 수면 모드에 들어갈 수 있기 때문이다."],["Neighbors must wake up at the same time to exchange messages. If clocks drift, a node that wakes earlier than its neighbor misses the communication, and a node that wakes too late loses packets.","이웃 노드들이 같은 시간에 깨어나야 메시지를 교환할 수 있다. 시계가 드리프트하면 먼저 깨어난 노드는 통신을 놓치고, 너무 늦게 깨어난 노드는 패킷을 잃는다."],["Because synchronization reduces the drift rate of the quartz oscillator to zero.","동기화가 수정 진동자의 드리프트율을 0으로 만들기 때문이다."]],"ans":2,"exp":"슬라이드 7, 26, 42: 동기식 수면은 노드들이 스케줄을 공유해 같은 시간에 깨어나므로 시간 동기화(추가 에너지 필요)가 필요하다. 시계가 드리프트하면 노드 A가 먼저 깨어나 통신에 실패하고, 노드 B가 너무 늦게 깨어나 패킷을 잃는다. 비동기식 수면은 동기화가 필요 없지만 통신 지연이 생길 수 있다.","src":"Lecture 8, slide 26, 42"},{"id":38,"lec":"8","slide":"58","q":["What is the difference between a blackhole and a sinkhole attack?","블랙홀 공격과 싱크홀 공격의 차이는 무엇인가?"],"opts":[["Both are physical-layer attacks that block the radio channel with noise.","둘 다 잡음으로 무선 채널을 막는 물리 계층 공격이다."],["A sinkhole is a secret tunnel between two attackers, while a blackhole is a single node.","싱크홀은 두 공격자 사이의 비밀 터널이고, 블랙홀은 단일 노드이다."],["A blackhole is one node claiming many fake identities, while a sinkhole drops packets.","블랙홀은 한 노드가 여러 가짜 신원을 주장하는 공격이고, 싱크홀은 패킷을 버리는 공격이다."],["Both lure traffic with a fake 'best route'. A blackhole simply drops all packets, while a sinkhole collects the traffic so it can read, change, or selectively drop it.","둘 다 가짜 ‘최적 경로’로 트래픽을 끌어들인다. 블랙홀은 모든 패킷을 버리고, 싱크홀은 트래픽을 모아 읽거나 바꾸거나 골라서 버린다."]],"ans":3,"exp":"슬라이드 57–58(확인 문제): 블랙홀은 최적 경로라고 속여 트래픽을 모은 뒤 모두 버리고, 싱크홀은 기지국까지 좋은 경로를 광고해 트래픽을 끌어들인 뒤 읽기·변조·선택적 폐기를 한다. 두 공격자 사이의 터널은 웜홀(방어: packet leash), 하나의 노드가 여러 신원을 주장하는 것은 Sybil 공격(슬라이드 59)이다.","src":"Lecture 8, slide 58"},{"id":39,"lec":"8","slide":"55–59","q":["Which attack–defense pair is correct?","공격과 방어 기법의 짝으로 옳은 것은?"],"opts":[["Jamming – erase keys when tampering is detected","재밍 – 변조가 감지되면 키를 삭제"],["Exhaustion attack – error-correcting codes","소진 공격 – 오류 정정 코드"],["Sybil attack – spread spectrum and frequency hopping","Sybil 공격 – 스펙트럼 확산과 주파수 도약"],["Wormhole attack – packet leashes (time or location limits)","웜홀 공격 – 패킷 리시(시간 또는 위치 제한)"]],"ans":3,"exp":"슬라이드 55–59: 재밍 → 스펙트럼 확산·주파수 도약, 변조(tampering) → 변조 방지 케이스·변조 감지 시 키 삭제, 충돌 → 오류 정정 코드, 소진 → 요청 횟수 제한, 블랙홀·선택적 전달 → 다중 경로·이웃 감시, 웜홀 → packet leash(시간 또는 위치 제한), Sybil → 키로 신원 검증·무선 특성이나 위치 확인.","src":"Lecture 8, slide 55–59"},{"id":40,"lec":"8","slide":"64–65","q":["In SPINS, which building block provides authenticated broadcast from the base station, and what does it need?","SPINS에서 기지국의 인증된 브로드캐스트를 담당하는 구성 요소와 그것이 필요로 하는 조건은?"],"opts":[["µTESLA – the MAC uses a still-secret key Kᵢ that is revealed later and checked with a one-way key chain; it needs loose time synchronization.","µTESLA – 아직 비밀인 키 Kᵢ로 MAC을 만들고 나중에 키를 공개해 단방향 키 체인으로 확인한다. 느슨한 시간 동기화가 필요하다."],["SNEP – messages between two nodes with a counter kept by both sides.","SNEP – 두 노드 사이의 메시지에 양쪽이 유지하는 카운터를 사용한다."],["LEAP – four kinds of keys (individual, pairwise, cluster, group).","LEAP – 네 종류의 키(개별, 쌍별, 클러스터, 그룹)를 사용한다."],["TinySec-AE – one shared network key for authentication and encryption.","TinySec-AE – 인증과 암호화에 하나의 공유 네트워크 키를 사용한다."]],"ans":0,"exp":"슬라이드 64: SPINS = SNEP + µTESLA. SNEP은 두 노드 사이(유니캐스트) 메시지에 쓰이며 공유 키 암호화(기밀성), MAC(인증·무결성), 양쪽이 유지하는 카운터(최신성, 오버헤드 8바이트)를 제공한다. µTESLA는 기지국의 인증된 브로드캐스트에 쓰이며 ① 아직 비밀인 키 Kᵢ로 MAC을 붙여 전송 ② 노드가 패킷 저장 ③ 나중에 키를 공개하면 키 체인으로 확인 후 검증하고, 느슨한 시간 동기화가 필요하다. 보기 2·3은 슬라이드 65(LEAP, TinySec).","src":"Lecture 8, slide 64–65"}];
+const KEY = "isn_mock_final_6_8_v1";
+const LET = "ABCD";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const BYID = {}; QUESTIONS.forEach(q => BYID[q.id] = q);
+const N = QUESTIONS.length;
+
+let S = {
+  answers: {},      // id -> original option index
+  revealed: {},     // id -> true
+  graded: false,
+  results: {},      // id -> 1 / 0 / -1 (skipped)
+  shuffle: false,
+  order: QUESTIONS.map(q => q.id),
+  optOrder: {},     // id -> permutation of [0..3]
+  visible: null,    // null = all, else array of ids (wrong-only mode)
+  limitMin: 40,
+  left: 40 * 60,
+  running: false,
+  used: 0
+};
+let tick = null;
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function load(){
+  try{
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if(!d || !d.answers) return;
+    S = Object.assign(S, d);
+    S.running = false;
+    if(!Array.isArray(S.order) || S.order.length !== N) S.order = QUESTIONS.map(q => q.id);
+  }catch(e){}
+}
+function toast(m){
+  const t = $("toast"); t.textContent = m; t.classList.add("show");
+  clearTimeout(toast._i); toast._i = setTimeout(() => t.classList.remove("show"), 2200);
+}
+function rnd(n){ return Math.floor(Math.random() * n); }
+function shuffled(a){ a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function applyShuffle(on){
+  S.shuffle = on;
+  if(on){
+    S.order = shuffled(QUESTIONS.map(q => q.id));
+    S.optOrder = {};
+    QUESTIONS.forEach(q => S.optOrder[q.id] = shuffled([0,1,2,3]));
+  } else {
+    S.order = QUESTIONS.map(q => q.id);
+    S.optOrder = {};
+  }
+}
+function perm(id){ return (S.shuffle && S.optOrder[id]) ? S.optOrder[id] : [0,1,2,3]; }
+function fmt(sec){ sec = Math.max(0, Math.round(sec)); return String(Math.floor(sec/60)).padStart(2,"0") + ":" + String(sec%60).padStart(2,"0"); }
+
+function renderTimer(){
+  $("timer").textContent = fmt(S.left);
+  $("timer").classList.toggle("low", S.left <= 300 && S.left > 0);
+  $("tbtn").textContent = S.running ? "⏸ 일시정지" : (S.left < S.limitMin*60 ? "▶ 계속" : "▶ 시작");
+}
+function startTimer(){
+  if(S.running || S.graded || S.left <= 0) return;
+  S.running = true;
+  clearInterval(tick);
+  tick = setInterval(() => {
+    S.left -= 1; S.used += 1;
+    if(S.left <= 0){ S.left = 0; pauseTimer(); toast("시간이 종료되어 자동으로 채점합니다"); grade(true); }
+    renderTimer();
+    if(S.left % 5 === 0) save();
+  }, 1000);
+  renderTimer(); save();
+}
+function pauseTimer(){ S.running = false; clearInterval(tick); renderTimer(); save(); }
+
+function answeredCount(){ return QUESTIONS.filter(q => S.answers[q.id] !== undefined).length; }
+function renderProgress(){
+  const n = answeredCount();
+  $("prog").textContent = n + " / " + N + " 답변";
+  $("bar").style.width = (n / N * 100) + "%";
+}
+
+function optHTML(q, pos, oi){
+  const o = q.opts[oi];
+  const sel = S.answers[q.id] === oi;
+  const show = S.graded || S.revealed[q.id];
+  let cls = "opt";
+  if(show){
+    if(oi === q.ans) cls += " right";
+    else if(sel) cls += " wrong";
+  } else if(sel) cls += " sel";
+  return '<button class="' + cls + '" data-q="' + q.id + '" data-o="' + oi + '"' + (S.graded ? " disabled" : "") + '>' +
+    '<span class="lt">' + LET[pos] + '</span><span class="tx"><div class="oe">' + esc(o[0]) + '</div><div class="ok_">' + esc(o[1]) + '</div></span></button>';
+}
+
+function qHTML(q, n){
+  const show = S.graded || S.revealed[q.id];
+  const p = perm(q.id);
+  const sel = S.answers[q.id];
+  let chips = "";
+  if(S.graded){
+    const r = S.results[q.id];
+    chips += r === 1 ? '<span class="chip ok">정답</span>' : (r === 0 ? '<span class="chip no">오답</span>' : '<span class="chip skip">미응답</span>');
+  }
+  if(show) chips += '<span class="chip">Lecture ' + esc(q.lec) + ' · slide ' + esc(q.slide) + '</span>';
+  let exp = "";
+  if(show){
+    const cp = p.indexOf(q.ans);
+    exp = '<div class="exp"><div class="ans">정답: ' + LET[cp] + ' — ' + esc(q.opts[q.ans][0]) + '<br><span style="font-weight:400;color:var(--muted)">' + esc(q.opts[q.ans][1]) + '</span></div>' +
+      '<div style="margin-top:6px"><b>해설</b> ' + esc(q.exp) + '</div><span class="src">📖 ' + esc(q.src) + '</span></div>';
+  }
+  const btn = (!S.graded && !S.revealed[q.id]) ? '<div class="qf"><button class="btn" data-reveal="' + q.id + '">정답 확인</button></div>' : "";
+  return '<section class="card q" id="q' + q.id + '"><div class="qh"><span class="qn">Q' + n + '</span>' + chips + '</div>' +
+    '<div class="en">' + esc(q.q[0]) + '</div><div class="ko">' + esc(q.q[1]) + '</div>' +
+    '<div class="opts">' + p.map((oi, pos) => optHTML(q, pos, oi)).join("") + '</div>' + btn + exp + '</section>';
+}
+
+function render(){
+  $("shuf").checked = S.shuffle;
+  const ids = S.visible ? S.order.filter(id => S.visible.includes(id)) : S.order;
+  const numOf = {}; S.order.forEach((id, i) => numOf[id] = i + 1);
+  $("list").innerHTML = ids.map(id => qHTML(BYID[id], numOf[id])).join("");
+  const fb = $("filterbar");
+  if(S.visible){ fb.classList.remove("hidden"); $("filtertxt").textContent = "틀린 문제만 다시 푸는 중 (" + S.visible.length + "문항)"; }
+  else fb.classList.add("hidden");
+  $("grade").textContent = S.graded ? "다시 채점" : "채점하기";
+  $("grade").disabled = S.graded;
+  const wrong = S.graded ? Object.keys(S.results).filter(id => S.results[id] !== 1).length : 0;
+  $("retry").disabled = !(S.graded && wrong > 0);
+  $("intro").classList.toggle("hidden", S.graded || answeredCount() > 0 && false);
+  renderProgress(); renderTimer();
+}
+
+function bannerHTML(){
+  const lecs = ["6-1","6-2","6-3","7","8"];
+  let tot = 0, c = 0, skip = 0;
+  const per = {}; lecs.forEach(l => per[l] = {t:0, c:0});
+  QUESTIONS.forEach(q => {
+    if(!(q.id in S.results)) return;
+    tot++; per[q.lec].t++;
+    if(S.results[q.id] === 1){ c++; per[q.lec].c++; }
+    if(S.results[q.id] === -1) skip++;
+  });
+  const pct = tot ? Math.round(c / tot * 100) : 0;
+  let rows = lecs.filter(l => per[l].t).map(l => '<tr><td>Lecture ' + l + '</td><td>' + per[l].c + ' / ' + per[l].t + '</td><td>' + Math.round(per[l].c / per[l].t * 100) + '%</td></tr>').join("");
+  const msg = pct >= 90 ? "훌륭합니다! 오답만 한 번 더 확인하세요." : pct >= 70 ? "좋습니다. 틀린 문제의 슬라이드를 다시 확인해 보세요." : "해설의 슬라이드 번호를 따라 복습한 뒤 ‘틀린 문제만 다시 풀기’를 이용하세요.";
+  return '<div class="banner" id="bn"><div style="color:var(--muted);font-size:13px">채점 결과</div><div><span class="big">' + c + ' / ' + tot + '</span> <span style="font-size:18px;font-weight:700">(' + pct + '%)</span></div>' +
+    '<div style="font-size:14px;color:var(--muted)">오답 ' + (tot - c - skip) + ' · 미응답 ' + skip + ' · 소요 시간 ' + fmt(S.used) + '</div>' +
+    '<div style="margin-top:6px">' + msg + '</div>' +
+    '<table><tr><th>강의</th><th>점수</th><th>정답률</th></tr>' + rows + '</table></div>';
+}
+
+function grade(force){
+  if(S.graded) return;
+  const targets = S.visible ? QUESTIONS.filter(q => S.visible.includes(q.id)) : QUESTIONS;
+  const un = targets.filter(q => S.answers[q.id] === undefined).length;
+  if(un && !force && !confirm("아직 답하지 않은 문제가 " + un + "개 있습니다. 채점할까요?")) return;
+  S.results = Object.assign({}, S.visible ? S.results : {});
+  targets.forEach(q => {
+    const a = S.answers[q.id];
+    S.results[q.id] = a === undefined ? -1 : (a === q.ans ? 1 : 0);
+  });
+  S.graded = true; pauseTimer(); save();
+  $("banner").innerHTML = bannerHTML();
+  render();
+  $("bn").scrollIntoView({behavior:"smooth", block:"start"});
+  const c = Object.values(S.results).filter(v => v === 1).length;
+  toast("채점 완료: " + c + " / " + Object.keys(S.results).length);
+}
+
+function retryWrong(){
+  if(!S.graded) return;
+  const ids = Object.keys(S.results).filter(id => S.results[id] !== 1).map(Number);
+  if(!ids.length){ toast("틀린 문제가 없습니다"); return; }
+  const keep = {};
+  Object.keys(S.results).forEach(id => { if(S.results[id] === 1) keep[id] = 1; });
+  ids.forEach(id => { delete S.answers[id]; delete S.revealed[id]; });
+  S.results = keep;           // 맞힌 문제의 결과는 유지
+  S.visible = ids;
+  S.graded = false;
+  save(); $("banner").innerHTML = ""; render();
+  window.scrollTo({top:0, behavior:"smooth"});
+  toast("틀린 " + ids.length + "문항만 다시 풉니다");
+}
+
+function showAll(){ S.visible = null; save(); render(); }
+
+function resetAll(force){
+  if(!force && !confirm("모든 답과 채점 결과, 타이머를 초기화할까요?")) return;
+  pauseTimer();
+  const sh = S.shuffle, lm = S.limitMin;
+  S = { answers:{}, revealed:{}, graded:false, results:{}, shuffle:false, order:QUESTIONS.map(q => q.id), optOrder:{}, visible:null, limitMin:lm, left:lm*60, running:false, used:0 };
+  if(sh) applyShuffle(true);
+  $("banner").innerHTML = "";
+  save(); render(); window.scrollTo({top:0});
+  toast("초기화했습니다");
+}
+
+document.addEventListener("click", e => {
+  const o = e.target.closest(".opt");
+  if(o && !S.graded){
+    const id = +o.dataset.q;
+    S.answers[id] = +o.dataset.o;
+    if(!S.running && S.left > 0) startTimer();
+    save(); render();
+    return;
+  }
+  const r = e.target.closest("[data-reveal]");
+  if(r){ S.revealed[+r.dataset.reveal] = true; save(); render(); }
+});
+$("grade").onclick = () => grade(false);
+$("retry").onclick = retryWrong;
+$("reset").onclick = () => resetAll(false);
+$("showall").onclick = showAll;
+$("tbtn").onclick = () => S.running ? pauseTimer() : startTimer();
+$("startbtn").onclick = () => { startTimer(); $("list").scrollIntoView({behavior:"smooth"}); };
+$("shuf").onchange = e => { applyShuffle(e.target.checked); save(); render(); toast(e.target.checked ? "문제와 보기 순서를 섞었습니다" : "원래 순서로 되돌렸습니다"); };
+$("mins").onchange = e => {
+  const m = Math.min(180, Math.max(1, parseInt(e.target.value) || 40));
+  e.target.value = m; S.limitMin = m;
+  if(!S.running && !S.graded && S.used === 0){ S.left = m * 60; }
+  save(); renderTimer();
+};
+
+load();
+$("mins").value = S.limitMin;
+render();
+if(S.graded) $("banner").innerHTML = bannerHTML();
+
+// ---- headless self-test ----
+if(/[?&]autotest=1/.test(location.search)){
+  window.confirm = () => true;
+  const rep = {};
+  try{
+    resetAll(true);
+    rep.count = QUESTIONS.length;
+    rep.dist = {A:0,B:0,C:0,D:0};
+    QUESTIONS.forEach(q => rep.dist["ABCD"[q.ans]]++);
+    rep.badOpts = QUESTIONS.filter(q => q.opts.length !== 4).length;
+    // shuffle on, answer all correctly (by original option index)
+    $("shuf").checked = true; $("shuf").dispatchEvent(new Event("change"));
+    rep.orderChanged = S.order.some((id, i) => id !== i + 1);
+    // check DOM letters map to the correct option after shuffle
+    const firstId = S.order[0];
+    const domBtn = document.querySelector('#q' + firstId + ' .opt[data-o="' + BYID[firstId].ans + '"]');
+    rep.domMatches = !!domBtn;
+    QUESTIONS.forEach(q => { S.answers[q.id] = q.ans; });
+    render(); grade(true);
+    rep.score1 = Object.values(S.results).filter(v => v === 1).length;
+    // reset; first 5 wrong, one skipped, rest right
+    resetAll(true);
+    QUESTIONS.forEach((q, i) => { if(i < 5) S.answers[q.id] = (q.ans + 1) % 4; else if(i > 5) S.answers[q.id] = q.ans; });
+    render(); grade(true);
+    rep.score2 = Object.values(S.results).filter(v => v === 1).length;
+    retryWrong();
+    rep.retryVisible = document.querySelectorAll("#list .q").length;
+    // answer the retried ones correctly
+    S.visible.forEach(id => S.answers[id] = BYID[id].ans);
+    render(); grade(true);
+    rep.score3 = Object.values(S.results).filter(v => v === 1).length;
+    rep.resultsSize = Object.keys(S.results).length;
+    // persistence
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    rep.persisted = !!saved && saved.graded === true;
+    resetAll(true);
+    rep.afterReset = answeredCount();
+    rep.timerDefault = $("timer").textContent;
+    rep.ok = rep.count === 40 && rep.badOpts === 0 && rep.score1 === 40 && rep.score2 === 34 && rep.retryVisible === 6 && rep.score3 === 40 && rep.persisted && rep.afterReset === 0 && rep.timerDefault === "40:00" && rep.domMatches && rep.orderChanged;
+  }catch(err){ rep.error = String(err); rep.ok = false; }
+  document.documentElement.dataset.autotest = JSON.stringify(rep);
+}
+if(/[?&]demo=graded/.test(location.search)){
+  window.confirm = () => true;
+  resetAll(true);
+  QUESTIONS.forEach((q, i) => { if(i % 4 === 3) S.answers[q.id] = (q.ans + 1) % 4; else if(i % 7 !== 6) S.answers[q.id] = q.ans; });
+  S.left = 40*60 - 1530; S.used = 1530;
+  render(); grade(true);
+  window.scrollTo(0, 0);
+  document.getElementById("bn").scrollIntoView({block:"start"});
+}
+if(/[?&]demo=ans/.test(location.search)){
+  resetAll(true);
+  QUESTIONS.slice(0,3).forEach(q => S.answers[q.id] = q.ans);
+  S.revealed[2] = true; render();
+}
+</script>
+</body>
+</html>
