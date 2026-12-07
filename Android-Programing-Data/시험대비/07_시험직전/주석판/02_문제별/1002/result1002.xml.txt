@@ -1,0 +1,206 @@
+<!-- [안내] res/layout/result1002.xml에 둔다. ID를 변경하면 이 XML을 사용하는 Java의 R.id도 바꾼다. -->
+<!-- [수정] TableRow 하나가 한 행이다. 열 개수를 바꾸면 각 행의 자식 개수와 layout_span을 맞춘다. -->
+<TableLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_vertical"
+    android:stretchColumns="0" >
+
+    <TableRow>
+
+        <!-- [수정] 우승 작품 표시 영역이다. 초기값은 Result1002가 실행 중 실제 결과로 바꾼다. -->
+        <TextView
+            android:id="@+id/tvTop"
+            android:layout_gravity="center"
+            android:layout_span="2"
+            android:text="## 우승 그림 : "
+            android:textSize="15dp" />
+    </TableRow>
+
+    <TableRow>
+
+        <!-- [수정] 우승 작품 표시 영역이다. 초기값은 Result1002가 실행 중 실제 결과로 바꾼다. -->
+        <ImageView
+            android:id="@+id/ivTop"
+            android:scaleType="fitCenter"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_margin="10dp"
+            android:layout_span="2"
+            android:src="@drawable/pic1" />
+    </TableRow>
+
+    <TableRow>
+
+        <!-- [수정] 글자는 text, 글자 크기는 textSize에서 지정한다. 실행 중 setText가 있으면 Java 문구도 수정한다. -->
+        <TextView
+            android:id="@+id/tv1"
+            android:layout_gravity="center_vertical"
+            android:text="그림1"
+            android:textSize="15dp" />
+
+        <RatingBar
+            android:id="@+id/rbar1"
+            style="?android:attr/ratingBarStyleSmall"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="right" >
+        </RatingBar>
+    </TableRow>
+
+    <TableRow>
+
+        <!-- [수정] 글자는 text, 글자 크기는 textSize에서 지정한다. 실행 중 setText가 있으면 Java 문구도 수정한다. -->
+        <TextView
+            android:id="@+id/tv2"
+            android:layout_gravity="center_vertical"
+            android:text="그림2"
+            android:textSize="15dp" />
+
+        <RatingBar
+            android:id="@+id/rbar2"
+            style="?android:attr/ratingBarStyleSmall"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="right" >
+        </RatingBar>
+    </TableRow>
+
+    <TableRow>
+
+        <!-- [수정] 글자는 text, 글자 크기는 textSize에서 지정한다. 실행 중 setText가 있으면 Java 문구도 수정한다. -->
+        <TextView
+            android:id="@+id/tv3"
+            android:layout_gravity="center_vertical"
+            android:text="그림3"
+            android:textSize="15dp" />
+
+        <RatingBar
+            android:id="@+id/rbar3"
+            style="?android:attr/ratingBarStyleSmall"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="right" >
+        </RatingBar>
+    </TableRow>
+
+    <TableRow>
+
+        <!-- [수정] 글자는 text, 글자 크기는 textSize에서 지정한다. 실행 중 setText가 있으면 Java 문구도 수정한다. -->
+        <TextView
+            android:id="@+id/tv4"
+            android:layout_gravity="center_vertical"
+            android:text="그림4"
+            android:textSize="15dp" />
+
+        <RatingBar
+            android:id="@+id/rbar4"
+            style="?android:attr/ratingBarStyleSmall"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="right" >
+        </RatingBar>
+    </TableRow>
+
+    <TableRow>
+
+        <!-- [수정] 글자는 text, 글자 크기는 textSize에서 지정한다. 실행 중 setText가 있으면 Java 문구도 수정한다. -->
+        <TextView
+            android:id="@+id/tv5"
+            android:layout_gravity="center_vertical"
+            android:text="그림5"
+            android:textSize="15dp" />
+
+        <RatingBar
+            android:id="@+id/rbar5"
+            style="?android:attr/ratingBarStyleSmall"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="right" >
+        </RatingBar>
+    </TableRow>
+
+    <TableRow>
+
+        <!-- [수정] 글자는 text, 글자 크기는 textSize에서 지정한다. 실행 중 setText가 있으면 Java 문구도 수정한다. -->
+        <TextView
+            android:id="@+id/tv6"
+            android:layout_gravity="center_vertical"
+            android:text="그림6"
+            android:textSize="15dp" />
+
+        <RatingBar
+            android:id="@+id/rbar6"
+            style="?android:attr/ratingBarStyleSmall"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="right" >
+        </RatingBar>
+    </TableRow>
+
+    <TableRow>
+
+        <!-- [수정] 글자는 text, 글자 크기는 textSize에서 지정한다. 실행 중 setText가 있으면 Java 문구도 수정한다. -->
+        <TextView
+            android:id="@+id/tv7"
+            android:layout_gravity="center_vertical"
+            android:text="그림7"
+            android:textSize="15dp" />
+
+        <RatingBar
+            android:id="@+id/rbar7"
+            style="?android:attr/ratingBarStyleSmall"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="right" >
+        </RatingBar>
+    </TableRow>
+
+    <TableRow>
+
+        <!-- [수정] 글자는 text, 글자 크기는 textSize에서 지정한다. 실행 중 setText가 있으면 Java 문구도 수정한다. -->
+        <TextView
+            android:id="@+id/tv8"
+            android:layout_gravity="center_vertical"
+            android:text="그림8"
+            android:textSize="15dp" />
+
+        <RatingBar
+            android:id="@+id/rbar8"
+            style="?android:attr/ratingBarStyleSmall"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="right" >
+        </RatingBar>
+    </TableRow>
+
+    <TableRow>
+
+        <!-- [수정] 글자는 text, 글자 크기는 textSize에서 지정한다. 실행 중 setText가 있으면 Java 문구도 수정한다. -->
+        <TextView
+            android:id="@+id/tv9"
+            android:layout_gravity="center_vertical"
+            android:text="그림9"
+            android:textSize="15dp" />
+
+        <RatingBar
+            android:id="@+id/rbar9"
+            style="?android:attr/ratingBarStyleSmall"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="right" >
+        </RatingBar>
+    </TableRow>
+
+    <TableRow>
+
+        <!-- [수정] btnReturn의 표시 문구는 text, 동작은 Java의 클릭 리스너다. 문구만 달라지면 ID는 유지한다. -->
+        <Button
+            android:id="@+id/btnReturn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_span="2"
+            android:text="돌아가기" />
+    </TableRow>
+
+</TableLayout>

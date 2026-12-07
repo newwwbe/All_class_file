@@ -1,0 +1,9 @@
+<!-- [안내] res/values/strings.xml에 둔다. 기존 resources 안에 필요한 항목만 추가한다. -->
+<resources>
+    <!-- [수정] 앱 표시 이름이다. 패키지명은 바뀌지 않는다. -->
+    <string name="app_name">기말 실습</string>
+    <!-- [수정] 시험 1번 버튼 문구다. 태그 사이만 수정한다. 실제 이동 대상은 MainActivity에서 바꾼다. -->
+    <string name="q1">시험 1번 · 10-3  사칙연산 결과 받기</string>
+    <!-- [수정] 시험 2번 버튼 문구다. 태그 사이만 수정한다. 실제 이동 대상은 MainActivity에서 바꾼다. -->
+    <string name="q2">시험 2번 · 12-2  그룹 관리 SQLite</string>
+</resources>

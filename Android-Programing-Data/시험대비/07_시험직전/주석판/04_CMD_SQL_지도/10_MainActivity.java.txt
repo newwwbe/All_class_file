@@ -1,0 +1,102 @@
+// [안내] 지도 단독 예제다. 메뉴에 합치면 MainActivity를 Self1303으로, activity_main을 self1303_main으로 바꾸고 Manifest에 등록한다. Maps SDK와 키가 필요하다.
+// [연결] 시험 프로젝트의 MainActivity 첫 줄과 같은 패키지를 쓴다. 모든 문제 Java 파일에 동일하게 적용한다.
+package com.cookandroid.cookmap;
+
+import android.os.Bundle;
+import androidx.appcompat.app.AppCompatActivity;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.SubMenu;
+
+import com.google.android.gms.maps.CameraUpdateFactory;
+import com.google.android.gms.maps.GoogleMap;
+import com.google.android.gms.maps.MapFragment;
+import com.google.android.gms.maps.OnMapReadyCallback;
+import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.google.android.gms.maps.model.GroundOverlayOptions;
+import com.google.android.gms.maps.model.LatLng;
+
+// [연결] public class 이름과 실제 .java 파일명이 같아야 한다. 이름을 바꾸면 Manifest와 호출부도 수정한다.
+public class MainActivity extends AppCompatActivity implements OnMapReadyCallback {
+    GoogleMap gMap;
+    MapFragment mapFrag;
+    GroundOverlayOptions videoMark;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        // [연결] res/layout/activity_main.xml을 연다. 아래 findViewById가 찾는 화면의 ID가 여기에 있어야 한다.
+        setContentView(R.layout.activity_main);
+        // [수정] 상단 제목을 시험지 문구로 교체한다. 버튼 글자는 화면 XML 또는 strings.xml에서 바꾼다.
+        setTitle("Google 지도 활용 (수정)");
+
+        mapFrag = (MapFragment) getFragmentManager().findFragmentById(R.id.map);
+        mapFrag.getMapAsync(this);
+    }
+
+    @Override
+    public void onMapReady(GoogleMap map) {
+        gMap = map;
+        // [수정] 일반은 NORMAL, 위성은 SATELLITE, 지명이 겹친 위성은 HYBRID다.
+        gMap.setMapType(GoogleMap.MAP_TYPE_SATELLITE);
+        // [수정] LatLng 순서는 위도, 경도다. 마지막 줌 숫자가 클수록 좁은 지역을 크게 본다.
+        gMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(37.568256, 126.897240), 13));
+        gMap.getUiSettings().setZoomControlsEnabled(true);
+        gMap.setOnMapClickListener(new GoogleMap.OnMapClickListener() {
+            @Override
+            public void onMapClick(LatLng point) {
+                // [수정] 별 그림 리소스와 position의 가로·세로 크기를 바꾼다. 지도 오버레이 크기는 미터 단위다.
+                videoMark = new GroundOverlayOptions().image(
+                        BitmapDescriptorFactory
+                                .fromResource(R.drawable.rate_star_small_on))
+                        .position(point, 400f, 400f);
+                gMap.addGroundOverlay(videoMark);
+            }
+        });
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        super.onCreateOptionsMenu(menu);
+        // [연결] 두 번째 숫자가 메뉴 ID다. 문구는 따옴표 안에서 바꾸고 번호는 아래 switch의 case와 맞춘다.
+        menu.add(0, 1, 0, "위성 지도");
+        menu.add(0, 2, 0, "일반 지도");
+        SubMenu sMenu = menu.addSubMenu("유명장소 바로가기 >>");
+        sMenu.add(0, 3, 0, "정동진");
+        sMenu.add(0, 4, 0, "해운대");
+        sMenu.add(0, 5, 0, "땅끝마을");
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        switch (item.getItemId()) {
+            case 1:
+                // [수정] 일반은 NORMAL, 위성은 SATELLITE, 지명이 겹친 위성은 HYBRID다.
+                gMap.setMapType(GoogleMap.MAP_TYPE_HYBRID);
+                return true;
+            case 2:
+                // [수정] 일반은 NORMAL, 위성은 SATELLITE, 지명이 겹친 위성은 HYBRID다.
+                gMap.setMapType(GoogleMap.MAP_TYPE_NORMAL);
+                return true;
+            case 3:
+                // [수정] LatLng 순서는 위도, 경도다. 마지막 줌 숫자가 클수록 좁은 지역을 크게 본다.
+                gMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(
+                        37.689254, 129.033051), 13));
+                return true;
+            // [연결] 선택된 메뉴 ID의 처리 부분이다. 메뉴에 새 번호를 넣으면 해당 case와 return true도 넣는다.
+            case 4:
+                // [수정] LatLng 순서는 위도, 경도다. 마지막 줌 숫자가 클수록 좁은 지역을 크게 본다.
+                gMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(
+                        35.159003, 129.161882), 13));
+                return true;
+            case 5:
+                // [수정] LatLng 순서는 위도, 경도다. 마지막 줌 숫자가 클수록 좁은 지역을 크게 본다.
+                gMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(
+                        34.301472, 126.524048), 13));
+                return true;
+        }
+        return false;
+    }
+
+}

@@ -1,0 +1,26 @@
+-- [안내] sqlite3 콘솔에서 한 줄씩 사용한다. SQL은 세미콜론으로 끝낸다. 점 명령은 Java SQL문에 넣지 않는다.
+-- [수정] 표 이름·열 이름·타입을 시험지에 맞춘다. 이미 같은 표가 있으면 .schema로 먼저 확인한다.
+CREATE TABLE userTable (id char(4), userName char(15), email char(15), birthYear int);
+.tables
+-- [수정] 뒤에 실제 표 이름을 쓴다. 점 명령은 세미콜론 없이 실행한다.
+.schema userTable
+-- [수정] 값은 테이블의 열 순서대로 쓴다. 문자열은 작은따옴표로 묶고 기본키는 중복하지 않는다.
+INSERT INTO userTable VALUES('john', 'John Bann', 'john@naver.com', 1990);
+-- [수정] 값은 테이블의 열 순서대로 쓴다. 문자열은 작은따옴표로 묶고 기본키는 중복하지 않는다.
+INSERT INTO userTable VALUES('kim', 'Kim Chi', 'kim@daum.net', 1992);
+-- [수정] 값은 테이블의 열 순서대로 쓴다. 문자열은 작은따옴표로 묶고 기본키는 중복하지 않는다.
+INSERT INTO userTable VALUES('lee', 'Lee Pal', 'lee@paran.com', 1988);
+-- [수정] 값은 테이블의 열 순서대로 쓴다. 문자열은 작은따옴표로 묶고 기본키는 중복하지 않는다.
+INSERT INTO userTable VALUES('park', 'Park Su', 'park@gmail.com', 1980);
+select * from userTable;
+.headers on
+-- [수정] column은 결과 표시 형식이다. 데이터는 바뀌지 않는다.
+.mode column
+-- [수정] 별표는 전체 열이다. 필요한 열과 WHERE 조건을 지정하고 정렬은 ORDER BY를 쓴다.
+SELECT id, birthYear FROM userTable WHERE birthYear <= 1990;
+-- [수정] SET은 새 값, WHERE는 바꿀 행이다. 조건을 빼면 모든 행이 바뀐다.
+UPDATE userTable SET userName = 'kangwon' WHERE id = 'park';
+-- [수정] 별표는 전체 열이다. 필요한 열과 WHERE 조건을 지정하고 정렬은 ORDER BY를 쓴다.
+SELECT * FROM userTable;
+-- 삭제 지시가 있을 때만 아래 줄의 -- 를 지운다.
+-- DELETE FROM userTable WHERE id = 'kim';

@@ -1,0 +1,29 @@
+// [안내] 세 번째 화면. third1001.xml의 문구·배경을 바꾸고 돌아가는 버튼의 ID를 맞춘다.
+// [연결] 시험 프로젝트의 MainActivity 첫 줄과 같은 패키지를 쓴다. 모든 문제 Java 파일에 동일하게 적용한다.
+package com.example.finalexam;
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+
+// [연결] public class 이름과 실제 .java 파일명이 같아야 한다. 이름을 바꾸면 Manifest와 호출부도 수정한다.
+public class Third1001 extends Activity {
+
+	@Override
+	protected void onCreate(Bundle savedInstanceState) {
+		
+		super.onCreate(savedInstanceState);
+		// [연결] res/layout/third1001.xml을 연다. 아래 findViewById가 찾는 화면의 ID가 여기에 있어야 한다.
+		setContentView(R.layout.third1001);
+
+		Button btnReturn = (Button) findViewById(R.id.btnReturn);
+		btnReturn.setOnClickListener(new View.OnClickListener() {
+			public void onClick(View v) {
+				// [유지] 현재 화면을 닫는다. 이전 화면이 필요하면 새로 만들지 않고 기존 화면으로 돌아간다.
+				finish();
+			}
+		});
+
+	}
+}

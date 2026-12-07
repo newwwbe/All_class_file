@@ -1,0 +1,88 @@
+// [안내] 그룹을 학생으로 바꾸는 문제라면 화면 문구, DB의 표·열 이름, 저장·수정·삭제·조회 쿼리를 모두 일치시킨다.
+// [연결] 시험 프로젝트의 MainActivity 첫 줄과 같은 패키지를 쓴다. 모든 문제 Java 파일에 동일하게 적용한다.
+package com.example.finalexam;
+import android.app.Activity;
+import android.os.Bundle;
+import android.content.*;
+import android.database.Cursor;
+import android.database.sqlite.*;
+import android.widget.*;
+
+// [연결] public class 이름과 실제 .java 파일명이 같아야 한다. 이름을 바꾸면 Manifest와 호출부도 수정한다.
+public class Self1202 extends Activity {
+    EditText name, number, names, numbers;
+    SQLiteOpenHelper helper;
+    void msg(String s) { Toast.makeText(this,s,Toast.LENGTH_SHORT).show(); }
+
+    @Override public void onCreate(Bundle b) {
+        super.onCreate(b);
+        // [연결] res/layout/self1202_main.xml을 연다. 아래 findViewById가 찾는 화면의 ID가 여기에 있어야 한다.
+        setContentView(R.layout.self1202_main);
+        // [수정] 상단 제목을 시험지 문구로 교체한다. 버튼 글자는 화면 XML 또는 strings.xml에서 바꾼다.
+        setTitle("가수 그룹 관리 DB");
+        name = findViewById(R.id.edtName);
+        number = findViewById(R.id.edtNumber);
+        number.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        names = findViewById(R.id.edtNameResult);
+        numbers = findViewById(R.id.edtNumberResult);
+        // [연결] groupDB는 DB 파일명이다. 기존 표 구조를 바꾸면 버전과 onUpgrade도 함께 처리한다.
+        helper = new SQLiteOpenHelper(this,"groupDB",null,1) {
+            public void onCreate(SQLiteDatabase db) {
+                // [수정] PRIMARY KEY는 중복 금지 기준이다. 열을 추가하면 저장할 ContentValues와 조회할 SELECT, 출력까지 함께 바꾼다.
+                db.execSQL("CREATE TABLE groupTBL(gName TEXT PRIMARY KEY, gNumber INTEGER)");
+            }
+            public void onUpgrade(SQLiteDatabase db,int oldVersion,int newVersion) {}
+        };
+        // [연결] save(false)는 추가, save(true)는 수정이다. 버튼 문구는 self1202_main.xml에서 바꾼다.
+        findViewById(R.id.btnInsert).setOnClickListener(v -> save(false));
+        findViewById(R.id.btnUpdate).setOnClickListener(v -> save(true));
+        findViewById(R.id.btnSelect).setOnClickListener(v -> showRows());
+        findViewById(R.id.btnDelete).setOnClickListener(v -> {
+            String key = name.getText().toString().trim();
+            if (key.isEmpty()) { msg("이름을 입력하세요."); return; }
+            // [유지] gName=?에 선택한 이름을 넣어 그 행만 삭제한다. 조건을 없애면 전체 행이 삭제된다.
+            int count = helper.getWritableDatabase().delete("groupTBL","gName=?",new String[]{key});
+            msg(count > 0 ? "삭제됨" : "해당하는 이름이 없습니다.");
+            showRows();
+        });
+        findViewById(R.id.btnInit).setOnClickListener(v -> {
+            // [주의] 초기 버튼은 전체 행을 지운다. 입력칸만 지우는 문제라면 이 줄 대신 name.setText(""); number.setText(""); 를 쓴다.
+            helper.getWritableDatabase().delete("groupTBL",null,null);
+            showRows();
+        });
+    }
+    void save(boolean update) {
+        String key = name.getText().toString().trim();
+        String value = number.getText().toString().trim();
+        // [수정] 둘 중 하나만 비어도 중단한다. 안내 문구와 검사 조건을 바꾸더라도 잘못된 입력 뒤에는 return한다.
+        if (key.isEmpty() || value.isEmpty()) { msg("데이터를 입력하세요."); return; }
+        ContentValues row = new ContentValues();
+        row.put("gName", key);
+        try { row.put("gNumber",Integer.parseInt(value)); }
+        catch (NumberFormatException e) { msg("인원을 숫자로 입력하세요."); return; }
+        SQLiteDatabase db = helper.getWritableDatabase();
+        if (update) {
+            int count = db.update("groupTBL",row,"gName=?",new String[]{key});
+            msg(count > 0 ? "수정됨" : "해당하는 이름이 없습니다.");
+        } else {
+            try { db.insertOrThrow("groupTBL",null,row); }
+            // [수정] 중복 이름일 때 보여 줄 문구다. return을 지우면 성공 메시지까지 뜬다.
+            catch (SQLiteConstraintException e) { msg("해당하는 이름이 존재합니다."); return; }
+            msg("입력됨");
+        }
+        showRows();
+    }
+    void showRows() {
+        StringBuilder a = new StringBuilder("그룹이름\n--------\n");
+        StringBuilder b = new StringBuilder("인원\n--------\n");
+        // [수정] 정렬 요구가 있으면 SQL 끝에 ORDER BY gNumber DESC를 넣는다. SELECT 열 순서와 아래 0, 1을 맞춘다.
+        try (Cursor c = helper.getReadableDatabase().rawQuery("SELECT gName,gNumber FROM groupTBL",null)) {
+            while (c.moveToNext()) {
+                a.append(c.getString(0)).append("\n");
+                b.append(c.getInt(1)).append("\n");
+            }
+        }
+        names.setText(a); numbers.setText(b);
+    }
+    @Override protected void onDestroy() { helper.close(); super.onDestroy(); }
+}

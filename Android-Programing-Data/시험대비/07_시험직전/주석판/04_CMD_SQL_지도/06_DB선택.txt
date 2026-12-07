@@ -1,0 +1,4 @@
+# [안내] Android 셸에서 세 줄 중 시험 DB에 해당하는 하나만 실행한다. 파일 이름의 대소문자가 다르면 빈 DB가 열릴 수 있다.
+sqlite3 mydb
+sqlite3 naverDB
+sqlite3 groupDB

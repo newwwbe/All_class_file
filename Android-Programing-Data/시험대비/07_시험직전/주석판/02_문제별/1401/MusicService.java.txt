@@ -1,0 +1,49 @@
+// [안내] Manifest에 service로 등록한다. 화면 레이아웃 없이 실행되며 Self1401이 시작·정지를 요청한다.
+// [연결] 시험 프로젝트의 MainActivity 첫 줄과 같은 패키지를 쓴다. 모든 문제 Java 파일에 동일하게 적용한다.
+package com.example.finalexam;
+
+import android.app.Service;
+import android.content.Intent;
+import android.media.MediaPlayer;
+import android.os.IBinder;
+import android.widget.Toast;
+
+// [연결] public class 이름과 실제 .java 파일명이 같아야 한다. 이름을 바꾸면 Manifest와 호출부도 수정한다.
+public class MusicService extends Service {
+
+    MediaPlayer mp;
+
+    @Override
+    public IBinder onBind(Intent intent) {
+        return null;
+    }
+
+    @Override
+    public void onCreate() {
+        Toast.makeText(getApplicationContext(), "onCreate()", Toast.LENGTH_SHORT).show();
+        super.onCreate();
+    }
+
+    @Override
+    public void onDestroy() {
+        Toast.makeText(getApplicationContext(), "onDestroy()", Toast.LENGTH_SHORT).show();
+        if (mp != null) { mp.release(); mp = null; }
+        super.onDestroy();
+    }
+
+    @Override
+    public int onStartCommand(Intent intent, int flags, int startId) {
+        Toast.makeText(getApplicationContext(), "onStartCommand()", Toast.LENGTH_SHORT).show();
+
+        if (mp != null) return START_NOT_STICKY;
+        // [수정] song2 대신 지정한 음원 이름을 쓴다. 예를 들어 res/raw/song1.mp3는 R.raw.song1이다.
+        mp = MediaPlayer.create(this, R.raw.song2);
+        if (mp == null) return START_NOT_STICKY;
+        // [수정] 반복은 true, 한 번 재생은 false다. 한 곡 후 서비스를 끝내려면 완료 리스너에서 stopSelf()를 호출한다.
+        mp.setLooping(true);
+        mp.start();
+        return START_NOT_STICKY;
+
+    }
+
+}

@@ -1,0 +1,65 @@
+// [안내] 내장 음악 목록이다. 외부 저장소 검색이 조건이라면 파일 열기 방식도 달라진다. 제목만 고쳐서는 외부 파일을 읽지 않는다.
+// [연결] 시험 프로젝트의 MainActivity 첫 줄과 같은 패키지를 쓴다. 모든 문제 Java 파일에 동일하게 적용한다.
+package com.example.finalexam;
+import android.app.Activity;
+import android.os.Bundle;
+import android.media.MediaPlayer;
+import android.widget.*;
+import android.view.View;
+
+// [연결] public class 이름과 실제 .java 파일명이 같아야 한다. 이름을 바꾸면 Manifest와 호출부도 수정한다.
+public class Self1301 extends Activity {
+    MediaPlayer player;
+    int chosen;
+    // [수정] raw 음원과 아래 titles를 같은 개수·순서로 맞춘다. 실제 파일은 res/raw에 넣는다.
+    int[] files = {R.raw.song1,R.raw.song2,R.raw.song3};
+    String[] titles = {"song1.mp3","song2.mp3","song3.mp3"};
+    Button play,pause,stop;
+    TextView status;
+    ProgressBar progress;
+    @Override public void onCreate(Bundle b) {
+        super.onCreate(b);
+        // [연결] res/layout/self1301_main.xml을 연다. 아래 findViewById가 찾는 화면의 ID가 여기에 있어야 한다.
+        setContentView(R.layout.self1301_main);
+        // [수정] 상단 제목을 시험지 문구로 교체한다. 버튼 글자는 화면 XML 또는 strings.xml에서 바꾼다.
+        setTitle("MP3 플레이어");
+        ListView list = findViewById(R.id.listViewMP3);
+        list.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
+        list.setAdapter(new ArrayAdapter<>(this,android.R.layout.simple_list_item_single_choice,titles));
+        list.setItemChecked(0,true);
+        // [수정] 목록 한 줄을 눌렀을 때의 동작이다. 화면 전환 외에 토스트를 붙이려면 람다 본문을 중괄호로 묶는다.
+        list.setOnItemClickListener((p,v,pos,id) -> chosen = pos);
+        play = findViewById(R.id.btnPlay);
+        pause = findViewById(R.id.btnPause);
+        stop = findViewById(R.id.btnStop);
+        status = findViewById(R.id.tvMP3);
+        progress = findViewById(R.id.pbMP3);
+        reset();
+        play.setOnClickListener(v -> {
+            // [수정] 재생할 음원을 지정한다. raw 파일은 소문자로 저장하고 R.raw 뒤에는 확장자를 쓰지 않는다.
+            player = MediaPlayer.create(this,files[chosen]);
+            if (player == null) return;
+            player.setOnCompletionListener(mp -> reset());
+            player.start();
+            status.setText("실행중인 음악 : "+titles[chosen]);
+            play.setEnabled(false); pause.setEnabled(true); stop.setEnabled(true);
+            progress.setVisibility(View.VISIBLE);
+        });
+        // [수정] 일시정지와 이어듣기의 글자·진행 표시를 두 분기에서 각각 변경한다.
+        pause.setOnClickListener(v -> {
+            if (player.isPlaying()) {
+                player.pause(); pause.setText("이어듣기"); progress.setVisibility(View.INVISIBLE);
+            } else {
+                player.start(); pause.setText("일시정지"); progress.setVisibility(View.VISIBLE);
+            }
+        });
+        stop.setOnClickListener(v -> reset());
+    }
+    void reset() {
+        if (player != null) { player.release(); player = null; }
+        play.setEnabled(true); pause.setEnabled(false); stop.setEnabled(false);
+        pause.setText("일시정지"); status.setText("실행중인 음악 : ");
+        progress.setVisibility(View.INVISIBLE);
+    }
+    @Override protected void onStop() { reset(); super.onStop(); }
+}

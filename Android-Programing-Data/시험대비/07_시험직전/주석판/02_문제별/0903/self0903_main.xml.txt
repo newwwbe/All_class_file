@@ -1,0 +1,77 @@
+<!-- [안내] res/layout/self0903_main.xml에 둔다. ID를 변경하면 이 XML을 사용하는 Java의 R.id도 바꾼다. -->
+<!-- [수정] 자식을 위에서 아래로 쌓는다. 좌우 배치로 바꾸면 자식의 가로 폭과 weight도 조정한다. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:orientation="vertical" >
+
+    <!-- [수정] 자식을 좌우로 배치한다. 같은 폭으로 나누려면 각 자식의 width를 0dp, weight를 1로 둔다. -->
+    <LinearLayout
+        android:id="@+id/iconLayout"
+        android:layout_width="fill_parent"
+        android:layout_height="0dip"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="horizontal" >
+
+        <!-- [수정] ibZoomin 버튼의 그림은 src에서, 실제 효과는 Self0903의 클릭 리스너에서 바꾼다. -->
+        <ImageButton
+            android:id="@+id/ibZoomin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/zoom_in" />
+
+        <!-- [수정] ibZoomout 버튼의 그림은 src에서, 실제 효과는 Self0903의 클릭 리스너에서 바꾼다. -->
+        <ImageButton
+            android:id="@+id/ibZoomout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/zoom_out" />
+
+        <!-- [수정] ibRotate 버튼의 그림은 src에서, 실제 효과는 Self0903의 클릭 리스너에서 바꾼다. -->
+        <ImageButton
+            android:id="@+id/ibRotate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/rotate" />
+
+        <!-- [수정] ibBright 버튼의 그림은 src에서, 실제 효과는 Self0903의 클릭 리스너에서 바꾼다. -->
+        <ImageButton
+            android:id="@+id/ibBright"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/bright" />
+
+        <!-- [수정] ibDark 버튼의 그림은 src에서, 실제 효과는 Self0903의 클릭 리스너에서 바꾼다. -->
+        <ImageButton
+            android:id="@+id/ibDark"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/dark" />
+
+        <!-- [수정] ibBlur 버튼의 그림은 src에서, 실제 효과는 Self0903의 클릭 리스너에서 바꾼다. -->
+        <ImageButton
+            android:id="@+id/ibBlur"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/blur" />
+
+        <!-- [수정] ibEmbos 버튼의 그림은 src에서, 실제 효과는 Self0903의 클릭 리스너에서 바꾼다. -->
+        <ImageButton
+            android:id="@+id/ibEmbos"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/embos" />
+    </LinearLayout>
+
+    <!-- [수정] 자식을 좌우로 배치한다. 같은 폭으로 나누려면 각 자식의 width를 0dp, weight를 1로 둔다. -->
+    <LinearLayout
+        android:id="@+id/pictureLayout"
+        android:layout_width="fill_parent"
+        android:layout_height="0dip"
+        android:layout_weight="9"
+        android:gravity="center"
+        android:orientation="horizontal" >
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,43 @@
+// [안내] 라디오 버튼 선택에 따라 목적지가 달라진다. 새 선택지를 넣으면 XML과 분기, Manifest를 함께 수정한다.
+// [연결] 시험 프로젝트의 MainActivity 첫 줄과 같은 패키지를 쓴다. 모든 문제 Java 파일에 동일하게 적용한다.
+package com.example.finalexam;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.RadioButton;
+
+// [연결] public class 이름과 실제 .java 파일명이 같아야 한다. 이름을 바꾸면 Manifest와 호출부도 수정한다.
+public class Self1001 extends Activity {
+
+	@Override
+	public void onCreate(Bundle savedInstanceState) {
+		super.onCreate(savedInstanceState);
+		// [연결] res/layout/self1001_main.xml을 연다. 아래 findViewById가 찾는 화면의 ID가 여기에 있어야 한다.
+		setContentView(R.layout.self1001_main);
+		// [수정] 상단 제목을 시험지 문구로 교체한다. 버튼 글자는 화면 XML 또는 strings.xml에서 바꾼다.
+		setTitle("메인 액티비티 (수정)");
+
+		final RadioButton rdoSecond = (RadioButton) findViewById(R.id.rdoSecond);
+
+		Button btnNewActivity = (Button) findViewById(R.id.btnNewActivity);
+		btnNewActivity.setOnClickListener(new View.OnClickListener() {
+			public void onClick(View v) {
+				Intent intent;
+
+				// [수정] 선택된 버튼별 목적지를 바꾼다. 세 갈래라면 else 앞에 else if로 새 라디오 버튼을 검사한다.
+				if (rdoSecond.isChecked() == true)
+					intent = new Intent(getApplicationContext(),
+							Second1001.class);
+				else
+					intent = new Intent(getApplicationContext(),
+							Third1001.class);
+
+				startActivity(intent);
+			}
+		});
+	}
+
+}

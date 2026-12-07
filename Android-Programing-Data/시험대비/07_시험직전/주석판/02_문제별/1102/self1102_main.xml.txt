@@ -1,0 +1,28 @@
+<!-- [안내] res/layout/self1102_main.xml에 둔다. ID를 변경하면 이 XML을 사용하는 Java의 R.id도 바꾼다. -->
+<!-- [수정] 자식을 위에서 아래로 쌓는다. 좌우 배치로 바꾸면 자식의 가로 폭과 weight도 조정한다. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:orientation="vertical" >
+
+    <!-- [수정] 선택 항목과 사진 순서는 Java 배열에서 바꾼다. 여기서 크기와 여백을 조정한다. -->
+    <Gallery
+        android:id="@+id/gallery1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:spacing="5dp" />
+
+    <!-- [수정] 이미지의 폭과 높이는 여기서 바꾼다. Java의 setImageResource가 있으면 실행 중 그 그림으로 교체된다. -->
+    <ImageView
+        android:id="@+id/ivPoster"
+        android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1"
+        android:padding="20dp" />
+
+    <!-- [수정] 글자는 text, 글자 크기는 textSize에서 지정한다. 실행 중 setText가 있으면 Java 문구도 수정한다. -->
+    <TextView
+        android:id="@+id/textView1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:padding="16dp"/>
+</LinearLayout>

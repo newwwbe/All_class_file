@@ -1,0 +1,11 @@
+// [안내] MainActivity의 setContentView 다음에 넣는 조각이다. android.content.Intent를 import하고 목록용 XML을 사용한다.
+android.widget.ListView list = findViewById(R.id.listView1);
+// [수정] 목록에 표시할 문구다. 3번을 추가하려면 아래 screens에도 세 번째 클래스를 넣는다.
+String[] labels = {"시험 1번", "시험 2번"};
+// [연결] labels와 개수·순서를 맞춘다. 첫 항목은 position 0이다. 목적지마다 Manifest 등록이 필요하다.
+Class<?>[] screens = {Self1101.class, Self1202.class};
+list.setAdapter(new android.widget.ArrayAdapter<>(this,
+    android.R.layout.simple_list_item_1, labels));
+// [수정] 목록 한 줄을 눌렀을 때의 동작이다. 화면 전환 외에 토스트를 붙이려면 람다 본문을 중괄호로 묶는다.
+list.setOnItemClickListener((parent, view, position, id) ->
+    startActivity(new Intent(MainActivity.this, screens[position])));

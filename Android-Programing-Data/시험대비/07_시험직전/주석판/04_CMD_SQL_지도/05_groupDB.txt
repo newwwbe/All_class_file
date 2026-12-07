@@ -1,0 +1,9 @@
+-- [안내] sqlite3 콘솔에서 한 줄씩 사용한다. SQL은 세미콜론으로 끝낸다. 점 명령은 Java SQL문에 넣지 않는다.
+.tables
+-- [수정] 뒤에 실제 표 이름을 쓴다. 점 명령은 세미콜론 없이 실행한다.
+.schema groupTBL
+.headers on
+-- [수정] column은 결과 표시 형식이다. 데이터는 바뀌지 않는다.
+.mode column
+-- [수정] 별표는 전체 열이다. 필요한 열과 WHERE 조건을 지정하고 정렬은 ORDER BY를 쓴다.
+SELECT * FROM groupTBL;

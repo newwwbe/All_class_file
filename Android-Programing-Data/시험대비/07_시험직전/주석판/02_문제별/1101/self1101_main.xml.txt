@@ -1,0 +1,18 @@
+<!-- [안내] res/layout/self1101_main.xml에 둔다. ID를 변경하면 이 XML을 사용하는 Java의 R.id도 바꾼다. -->
+<!-- [수정] 자식을 위에서 아래로 쌓는다. 좌우 배치로 바꾸면 자식의 가로 폭과 weight도 조정한다. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:orientation="vertical" >
+
+    <!-- [수정] 가로 칸 수를 바꾸려면 numColumns를 수정한다. 한 줄에 3개면 3이다. 이미지 크기는 Self1101의 getView에서 바꾼다. -->
+    <GridView
+        android:id="@+id/gridView1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:numColumns="4" >
+    </GridView>
+
+</LinearLayout>

@@ -1,0 +1,122 @@
+// [안내] 갤러리 선택에 따라 큰 그림, 아래 설명, 토스트를 바꾼다. 설명을 시험지 문장으로 교체한다.
+// [연결] 시험 프로젝트의 MainActivity 첫 줄과 같은 패키지를 쓴다. 모든 문제 Java 파일에 동일하게 적용한다.
+package com.example.finalexam;
+
+import android.content.Context;
+import android.os.Bundle;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import android.widget.Gallery;
+import android.widget.ImageView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import android.app.Activity;
+
+import org.w3c.dom.Text;
+
+@SuppressWarnings("deprecation")
+// [연결] public class 이름과 실제 .java 파일명이 같아야 한다. 이름을 바꾸면 Manifest와 호출부도 수정한다.
+public class Self1102 extends Activity {
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        // [연결] res/layout/self1102_main.xml을 연다. 아래 findViewById가 찾는 화면의 ID가 여기에 있어야 한다.
+        setContentView(R.layout.self1102_main);
+        // [수정] 상단 제목을 시험지 문구로 교체한다. 버튼 글자는 화면 XML 또는 strings.xml에서 바꾼다.
+        setTitle("갤러리 영화 포스터(개선)");
+
+        Gallery gallery = (Gallery) findViewById(R.id.gallery1);
+
+        MyGalleryAdapter galAdapter = new MyGalleryAdapter(this);
+        gallery.setAdapter(galAdapter);
+    }
+
+    // [연결] public class 이름과 실제 .java 파일명이 같아야 한다. 이름을 바꾸면 Manifest와 호출부도 수정한다.
+    public class MyGalleryAdapter extends BaseAdapter {
+
+        Context context;
+        // [수정] 그림은 res/drawable에 둔다. 배열의 각 위치가 제목·설명과 같은 영화인지 확인한다.
+        Integer[] posterID = { R.drawable.mov11, R.drawable.mov12,
+                R.drawable.mov13, R.drawable.mov14, R.drawable.mov15,
+                R.drawable.mov16, R.drawable.mov17, R.drawable.mov18,
+                R.drawable.mov19, R.drawable.mov20 };
+
+        // [수정] 제목과 표시 순서를 바꾼다. 그림 배열의 길이와 순서도 맞춘다.
+        String[] posterTitle = { "레옹", "주먹왕 랄프2", "타짜","걸캅스", "도굴", "어벤저스",
+                "엑시트", "캡틴 마블", "봉오동 전투", "분노의 질주"};
+        // [수정] 예시 설명을 시험지 문장으로 교체한다. 첫 줄이 첫 포스터에 해당한다.
+        String[] posterDesc = {
+                "레옹 설명",
+                "주먹왕 랄프2 설명",
+                "타짜 설명",
+                "걸캅스 설명",
+                "도굴 설명",
+                "어벤져스 설명",
+                "엑시트 설명",
+                "캡틴 마블 설명",
+                "봉오동 전투 설명",
+                "본노의 질주 설명"
+        };
+
+        public MyGalleryAdapter(Context c) {
+            context = c;
+        }
+
+        public int getCount() {
+            // TODO Auto-generated method stub
+            return posterID.length;
+        }
+
+        public Object getItem(int arg0) {
+            // TODO Auto-generated method stub
+            return null;
+        }
+
+        public long getItemId(int position) {
+            // TODO Auto-generated method stub
+            return 0;
+        }
+
+        public View getView(int position, View convertView, ViewGroup parent) {
+            ImageView imageview = new ImageView(context);
+            // [수정] 썸네일의 가로와 세로 픽셀 크기다. 그리드 열 수는 화면 XML의 numColumns에서 바꾼다.
+            imageview.setLayoutParams(new Gallery.LayoutParams(200, 300));
+            imageview.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            imageview.setPadding(5, 5, 5, 5);
+            imageview.setImageResource(posterID[position]);
+
+            final int pos = position;
+            // [수정] 터치 방식이다. 클릭으로 바꾸면 setOnClickListener와 onClick(View v)를 쓰고 MotionEvent 검사와 boolean 반환을 뺀다.
+            imageview.setOnTouchListener(new View.OnTouchListener() {
+                public boolean onTouch(View v, MotionEvent event) {
+                    // [유지] 손을 뗄 때 한 번만 처리한다. 누르는 순간에 실행하라는 조건이면 ACTION_DOWN으로 바꾼다.
+                    if (event.getAction() != MotionEvent.ACTION_UP) return true;
+                    ImageView ivPoster = (ImageView) findViewById(R.id.ivPoster);
+                    ivPoster.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                    ivPoster.setImageResource(posterID[pos]);
+                    TextView tvDesc = findViewById(R.id.textView1);
+                    tvDesc.setText(posterDesc[pos]);
+
+                    Toast toast = new Toast(getApplicationContext());
+                    // [연결] 별도로 불러온 XML의 자식은 toastView.findViewById로 찾는다. 본 화면의 같은 ID와 구분한다.
+                    View toastView = (View) View.inflate(
+                            getApplicationContext(), R.layout.toast1102_main, null);
+                    TextView toastText = (TextView) toastView
+                            .findViewById(R.id.textView1);
+                    // [수정] 제목·번호의 순서와 괄호를 바꾼다. 사용자에게 보이는 번호에만 1을 더하고 배열 첨자에는 더하지 않는다.
+                    toastText.setText(posterTitle[pos] + "(Num :" + (position + 1) + ')');
+                    toast.setView(toastView);
+                    toast.show();
+
+                    return true;
+                }
+            });
+
+            return imageview;
+        }
+    }
+
+}
