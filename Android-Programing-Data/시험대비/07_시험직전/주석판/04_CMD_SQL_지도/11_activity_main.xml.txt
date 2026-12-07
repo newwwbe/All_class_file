@@ -1,0 +1,11 @@
+<!-- [안내] 지도 전용 화면이다. 메뉴에 통합할 때는 self1303_main.xml로 저장하고 지도 Java의 setContentView도 바꾼다. -->
+<!-- [수정] 초기 위도·경도와 줌이다. Java의 onMapReady에서도 카메라를 이동하므로 최종 위치는 양쪽을 확인한다. -->
+<fragment xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:map="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/map"
+    android:name="com.google.android.gms.maps.MapFragment"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    map:cameraTargetLat="37.541"
+    map:cameraTargetLng="126.986"
+    map:cameraZoom="13" />

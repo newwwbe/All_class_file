@@ -1,0 +1,112 @@
+// [안내] 그리드의 열 수는 self1101_main.xml, 팝업 모양은 dialog1101_main.xml, 터치 동작은 아래 getView에서 수정한다.
+// [연결] 시험 프로젝트의 MainActivity 첫 줄과 같은 패키지를 쓴다. 모든 문제 Java 파일에 동일하게 적용한다.
+package com.example.finalexam;
+
+import android.app.AlertDialog;
+import android.content.Context;
+import android.os.Bundle;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import android.widget.GridView;
+import android.widget.ImageView;
+
+import android.app.Activity;
+
+// [연결] public class 이름과 실제 .java 파일명이 같아야 한다. 이름을 바꾸면 Manifest와 호출부도 수정한다.
+public class Self1101 extends Activity {
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        // [연결] res/layout/self1101_main.xml을 연다. 아래 findViewById가 찾는 화면의 ID가 여기에 있어야 한다.
+        setContentView(R.layout.self1101_main);
+        // [수정] 상단 제목을 시험지 문구로 교체한다. 버튼 글자는 화면 XML 또는 strings.xml에서 바꾼다.
+        setTitle("그리드뷰 영화 포스터(개선)");
+
+        final GridView gv = (GridView) findViewById(R.id.gridView1);
+        MyGridAdapter gAdapter = new MyGridAdapter(this);
+        gv.setAdapter(gAdapter);
+    }
+
+    // [연결] public class 이름과 실제 .java 파일명이 같아야 한다. 이름을 바꾸면 Manifest와 호출부도 수정한다.
+    public class MyGridAdapter extends BaseAdapter {
+        Context context;
+
+        public MyGridAdapter(Context c) {
+            context = c;
+        }
+
+        public int getCount() {
+            return posterID.length;
+        }
+
+        public Object getItem(int position) {
+            return null;
+        }
+
+        public long getItemId(int position) {
+            return 0;
+        }
+
+        // [수정] 그림은 res/drawable에 둔다. 배열의 각 위치가 제목·설명과 같은 영화인지 확인한다.
+        Integer[] posterID = { R.drawable.mov01, R.drawable.mov02,
+                R.drawable.mov03, R.drawable.mov04, R.drawable.mov05,
+                R.drawable.mov06, R.drawable.mov07, R.drawable.mov08,
+                R.drawable.mov09, R.drawable.mov10, R.drawable.mov01,
+                R.drawable.mov02, R.drawable.mov03, R.drawable.mov04,
+                R.drawable.mov05, R.drawable.mov06, R.drawable.mov07,
+                R.drawable.mov08, R.drawable.mov09, R.drawable.mov10,
+                R.drawable.mov01, R.drawable.mov02, R.drawable.mov03,
+                R.drawable.mov04, R.drawable.mov05, R.drawable.mov06,
+                R.drawable.mov07, R.drawable.mov08, R.drawable.mov09,
+                R.drawable.mov10 };
+
+        // [수정] 제목과 표시 순서를 바꾼다. 그림 배열의 길이와 순서도 맞춘다.
+        String[] posterTitle = { "토이스토리4", "호빗3", "제이슨 본", "반지의 제왕 3","정직한 후보",
+                "나쁜 녀석들", "겨울왕국 2", "알라딘", "극한직업", "스파이더맨",
+                "토이스토리4", "호빗3", "제이슨 본", "반지의 제왕 3","정직한 후보",
+                "나쁜 녀석들", "겨울왕국 2", "알라딘", "극한직업", "스파이더맨",
+                "토이스토리4", "호빗3", "제이슨 본", "반지의 제왕 3","정직한 후보",
+                "나쁜 녀석들", "겨울왕국 2", "알라딘", "극한직업", "스파이더맨"};
+
+        public View getView(int position, View convertView, ViewGroup parent) {
+            ImageView imageview = new ImageView(context);
+            // [수정] 썸네일의 가로와 세로 픽셀 크기다. 그리드 열 수는 화면 XML의 numColumns에서 바꾼다.
+            imageview.setLayoutParams(new GridView.LayoutParams(200, 300));
+            imageview.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            imageview.setPadding(5, 5, 5, 5);
+
+            imageview.setImageResource(posterID[position]);
+
+            final int pos = position;
+            // [수정] 터치 방식이다. 클릭으로 바꾸면 setOnClickListener와 onClick(View v)를 쓰고 MotionEvent 검사와 boolean 반환을 뺀다.
+            imageview.setOnTouchListener(new View.OnTouchListener() {
+                public boolean onTouch(View v, MotionEvent motionEvent) {
+                    // [유지] 손을 뗄 때 한 번만 처리한다. 누르는 순간에 실행하라는 조건이면 ACTION_DOWN으로 바꾼다.
+                    if (motionEvent.getAction() != MotionEvent.ACTION_UP) return true;
+                    // [연결] 별도로 불러온 XML의 자식은 dialogView.findViewById로 찾는다. 본 화면의 같은 ID와 구분한다.
+                    View dialogView = (View) View.inflate(
+                            Self1101.this, R.layout.dialog1101_main, null);
+                    AlertDialog.Builder dlg = new AlertDialog.Builder(
+                            Self1101.this);
+                    ImageView ivPoster = (ImageView) dialogView
+                            .findViewById(R.id.ivPoster);
+                    ivPoster.setImageResource(posterID[pos]);
+                    // [수정] 제목·번호의 순서와 괄호를 바꾼다. 사용자에게 보이는 번호에만 1을 더하고 배열 첨자에는 더하지 않는다.
+                    dlg.setTitle(posterTitle[pos] +  "(Num :" + (position + 1) + ')');
+                    dlg.setIcon(R.drawable.movie_icon);
+                    dlg.setView(dialogView);
+                    dlg.setNegativeButton("닫기", null);
+                    dlg.show();
+                    return true;
+                }
+            });
+
+            return imageview;
+        }
+
+    }
+
+}

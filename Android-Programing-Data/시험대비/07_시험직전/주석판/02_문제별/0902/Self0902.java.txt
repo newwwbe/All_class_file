@@ -1,0 +1,167 @@
+// [안내] 도형을 추가하려면 상수 → 메뉴 번호 → 선택 처리 → onDraw의 case까지 한 세트로 추가한다. 별도 XML은 없다.
+// [연결] 시험 프로젝트의 MainActivity 첫 줄과 같은 패키지를 쓴다. 모든 문제 Java 파일에 동일하게 적용한다.
+package com.example.finalexam;
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.MotionEvent;
+import android.view.SubMenu;
+import android.view.View;
+
+import android.app.Activity;
+
+// [연결] public class 이름과 실제 .java 파일명이 같아야 한다. 이름을 바꾸면 Manifest와 호출부도 수정한다.
+public class Self0902 extends Activity {
+
+    final static int LINE = 1, CIRCLE = 2, RECTANGLE = 3, CUBICTO = 4, RECTANGLEround = 5;
+    static int curShape = LINE;
+    static int curColor = Color.DKGRAY;
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        // [유지] 이 화면은 Java가 직접 그린다. 메뉴의 activity_main을 대신 넣지 않는다.
+        setContentView(new MyGraphicView(this));
+        // [수정] 상단 제목을 시험지 문구로 교체한다. 버튼 글자는 화면 XML 또는 strings.xml에서 바꾼다.
+        setTitle("간단 그림판 (개선)");
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        super.onCreateOptionsMenu(menu);
+        // [연결] 두 번째 숫자가 메뉴 ID다. 문구는 따옴표 안에서 바꾸고 번호는 아래 switch의 case와 맞춘다.
+        menu.add(0, 1, 0, "선 그리기");
+        menu.add(0, 2, 0, "원 그리기");
+        menu.add(0, 3, 0, "사각형 그리기");
+        menu.add(0, 4, 0, "곡선 그리기");
+        menu.add(0, 5, 0, "둥근사각형 그리기");
+
+        SubMenu sMenu = menu.addSubMenu("색상 변경 >>");
+        sMenu.add(0, 6, 0, "빨강");
+        sMenu.add(0, 7, 0, "초록");
+        sMenu.add(0, 8, 0, "파랑");
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        // TODO Auto-generated method stub
+        switch (item.getItemId()) {
+            case 1:
+                curShape = LINE; // 선
+                return true;
+            case 2:
+                curShape = CIRCLE; // 원
+                return true;
+            case 3:
+                curShape = RECTANGLE; // 사각형
+                return true;
+
+            // [연결] 선택된 메뉴 ID의 처리 부분이다. 메뉴에 새 번호를 넣으면 해당 case와 return true도 넣는다.
+            case 4:
+                curShape = CUBICTO; // 곡선
+                return true;
+
+            case 5:
+                curShape = RECTANGLEround; // 둥근사각형
+
+                return true;
+
+            case 6:
+                curColor = Color.RED;
+                return true;
+            case 7:
+                curColor = Color.GREEN;
+                return true;
+            case 8:
+                curColor = Color.BLUE;
+                return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    private static class MyGraphicView extends View {
+        int startX = -1, startY = -1, stopX = -1, stopY = -1;
+
+        public MyGraphicView(Context context) {
+            super(context);
+        }
+
+        @Override
+        public boolean onTouchEvent(MotionEvent event) {
+            switch (event.getAction()) {
+                // [수정] 손가락을 처음 댄 위치다. 드래그가 끝나는 좌표는 MOVE 또는 UP에서 저장한다.
+                case MotionEvent.ACTION_DOWN:
+                    startX = (int) event.getX();
+                    startY = (int) event.getY();
+                    break;
+                // [수정] 드래그 중 미리 그린다. 손을 뗄 때만 그리려면 MOVE의 case 줄을 빼고 UP을 유지한다.
+                case MotionEvent.ACTION_MOVE:
+                case MotionEvent.ACTION_UP:
+                    stopX = (int) event.getX();
+                    stopY = (int) event.getY();
+                    this.invalidate();
+                    break;
+            }
+            return true;
+        }
+
+        protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            Paint paint = new Paint();
+            paint.setAntiAlias(true);
+            // [수정] 선 두께를 픽셀로 지정한다. 숫자가 클수록 굵어진다.
+            paint.setStrokeWidth(5);
+            // [수정] FILL은 내부 채우기, STROKE는 윤곽선이다. 다음 도형도 같은 Paint를 쓰면 다시 설정한다.
+            paint.setStyle(Paint.Style.STROKE);
+            // [수정] 이후 도형의 색이다. 예를 들어 Color.BLUE는 파랑이다. 다음 색 지정 전까지 유지된다.
+            paint.setColor(curColor);
+
+            switch (curShape) {
+                case LINE:
+                    // [수정] 시작 x, y와 끝 x, y 순서다. 오른쪽으로 갈수록 x, 아래로 갈수록 y가 커진다.
+                    canvas.drawLine(startX, startY, stopX, stopY, paint);
+                    break;
+                case CIRCLE:
+                    // [수정] 시작점과 끝점의 거리가 반지름이다. 고정 크기라면 계산식 전체를 지정한 반지름으로 바꾼다.
+                    int radius = (int) Math.sqrt(Math.pow(stopX - startX, 2)
+                            + Math.pow(stopY - startY, 2));
+                    canvas.drawCircle(startX, startY, radius, paint);
+                    break;
+                case RECTANGLE:
+                    Rect rect = new Rect(startX, startY, stopX, stopY);
+                    rect.sort();
+                    canvas.drawRect(rect, paint);
+                    break;
+                case CUBICTO:
+                    android.graphics.Path path = new android.graphics.Path();
+                    path.moveTo(startX, startY);
+                    float controlX1 = startX + (stopX - startX) / 3f;
+                    float controlY1 = Math.min(startY, stopY) - 500f;
+                    float controlX2 = startX + (stopX - startX) * 2 / 3f;
+                    float controlY2 = Math.min(startY, stopY) - 500f;
+
+                    // [수정] 두 제어점과 끝점 순서다. 위의 controlY 값에서 빼는 수를 키우면 곡선이 위로 더 휜다.
+                    path.cubicTo(controlX1, controlY1, controlX2, controlY2, stopX, stopY);
+
+                    canvas.drawPath(path, paint);
+                    break;
+                case RECTANGLEround:
+                    android.graphics.RectF rectF = new android.graphics.RectF(startX, startY, stopX, stopY);
+                    // [수정] FILL은 내부 채우기, STROKE는 윤곽선이다. 다음 도형도 같은 Paint를 쓰면 다시 설정한다.
+                    paint.setStyle(Paint.Style.FILL);
+                    rectF.sort();
+                    // [수정] 두 반지름 값으로 모서리의 가로·세로 둥글기를 조절한다. 0이면 각진 사각형이다.
+                    canvas.drawRoundRect(rectF, 40, 40, paint);
+                    break;
+            }
+        }
+
+    }
+}

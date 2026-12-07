@@ -1,0 +1,64 @@
+<!-- [안내] res/layout/self1003_main.xml에 둔다. ID를 변경하면 이 XML을 사용하는 Java의 R.id도 바꾼다. -->
+<!-- [수정] 자식을 위에서 아래로 쌓는다. 좌우 배치로 바꾸면 자식의 가로 폭과 weight도 조정한다. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:orientation="vertical" >
+
+    <!-- [수정] 숫자 입력은 inputType="number"를 android: 접두사와 함께 추가한다. 소수 허용 시 Java 파싱도 바꾼다. -->
+    <EditText
+        android:id="@+id/edtNum1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" >
+    </EditText>
+
+    <!-- [수정] 숫자 입력은 inputType="number"를 android: 접두사와 함께 추가한다. 소수 허용 시 Java 파싱도 바꾼다. -->
+    <EditText
+        android:id="@+id/edtNum2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <RadioGroup
+        android:id="@+id/rdoGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" >
+
+        <!-- [수정] 표시 이름은 text에서 바꾼다. 기본 선택은 같은 그룹에서 한 항목만 checked="true"로 둔다. 연산이나 목적지도 Java에서 수정한다. -->
+        <RadioButton
+            android:id="@+id/rdoAdd"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="더하기" />
+
+        <!-- [수정] 표시 이름은 text에서 바꾼다. 기본 선택은 같은 그룹에서 한 항목만 checked="true"로 둔다. 연산이나 목적지도 Java에서 수정한다. -->
+        <RadioButton
+            android:id="@+id/rdoSub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="빼기" />
+
+        <!-- [수정] 표시 이름은 text에서 바꾼다. 기본 선택은 같은 그룹에서 한 항목만 checked="true"로 둔다. 연산이나 목적지도 Java에서 수정한다. -->
+        <RadioButton
+            android:id="@+id/rdoMul"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="곱하기" />
+
+        <!-- [수정] 표시 이름은 text에서 바꾼다. 기본 선택은 같은 그룹에서 한 항목만 checked="true"로 둔다. 연산이나 목적지도 Java에서 수정한다. -->
+        <RadioButton
+            android:id="@+id/rdoDiv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="나누기" />
+    </RadioGroup>
+
+    <!-- [수정] btnNewActivity의 표시 문구는 text, 동작은 Java의 클릭 리스너다. 문구만 달라지면 ID는 유지한다. -->
+    <Button
+        android:id="@+id/btnNewActivity"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="계산하기" />
+
+</LinearLayout>

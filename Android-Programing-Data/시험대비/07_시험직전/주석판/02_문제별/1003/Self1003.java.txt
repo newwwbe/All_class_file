@@ -1,0 +1,84 @@
+// [안내] 입력과 결과 표시 담당. 실제 계산은 Second1003.java에서 한다. 실수 문제면 양쪽의 자료형과 Extra 읽기까지 함께 바꾼다.
+// [연결] 시험 프로젝트의 MainActivity 첫 줄과 같은 패키지를 쓴다. 모든 문제 Java 파일에 동일하게 적용한다.
+package com.example.finalexam;
+
+import android.app.Activity;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.RadioGroup;
+import android.widget.Toast;
+
+// [연결] public class 이름과 실제 .java 파일명이 같아야 한다. 이름을 바꾸면 Manifest와 호출부도 수정한다.
+public class Self1003 extends Activity {
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        // [연결] res/layout/self1003_main.xml을 연다. 아래 findViewById가 찾는 화면의 ID가 여기에 있어야 한다.
+        setContentView(R.layout.self1003_main);
+        // [수정] 상단 제목을 시험지 문구로 교체한다. 버튼 글자는 화면 XML 또는 strings.xml에서 바꾼다.
+        setTitle("메인 액티비티");
+
+        final EditText edtNum1 = (EditText) findViewById(R.id.edtNum1);
+        final EditText edtNum2 = (EditText) findViewById(R.id.edtNum2);
+        final RadioGroup rdoGroup = (RadioGroup) findViewById(R.id.rdoGroup);
+
+        Button btnNewActivity = (Button) findViewById(R.id.btnNewActivity);
+        btnNewActivity.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+
+                int a, b;
+                try {
+                    // [수정] 소수 허용 시 두 입력 모두 Double.parseDouble과 double을 쓰고 XML inputType에 numberDecimal을 지정한다.
+                    a = Integer.parseInt(edtNum1.getText().toString().trim());
+                    b = Integer.parseInt(edtNum2.getText().toString().trim());
+                } catch (NumberFormatException e) {
+                    Toast.makeText(Self1003.this, "정수 두 개를 입력하세요", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                // [유지] 연산 미선택과 0 나눗셈을 먼저 차단한다. 나머지 연산을 추가한다면 그때도 0을 막는다.
+                if (rdoGroup.getCheckedRadioButtonId() == -1 ||
+                    (rdoGroup.getCheckedRadioButtonId() == R.id.rdoDiv && b == 0)) {
+                    Toast.makeText(Self1003.this, "연산 선택과 0 나눗셈을 확인하세요", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                Intent intent = new Intent(getApplicationContext(),
+                        Second1003.class);
+
+                if (rdoGroup.getCheckedRadioButtonId()==R.id.rdoAdd)
+                        // [연결] 연산 기호는 Second1003의 calc.equals와 일치해야 한다. 라디오 버튼의 표시 문구와는 별개다.
+                        intent.putExtra("Calc", "+");
+                else if(rdoGroup.getCheckedRadioButtonId()== R.id.rdoSub)
+                        intent.putExtra("Calc", "-");
+                else if(rdoGroup.getCheckedRadioButtonId()== R.id.rdoMul)
+                        intent.putExtra("Calc", "*");
+                else if(rdoGroup.getCheckedRadioButtonId()== R.id.rdoDiv)
+                        intent.putExtra("Calc", "/");
+
+                // [연결] Num1과 Num2의 키와 자료형을 받는 쪽과 맞춘다. double로 보냈다면 getDoubleExtra로 읽는다.
+                intent.putExtra("Num1", a);
+                intent.putExtra("Num2", b);
+                // [연결] 여기서 쓴 요청 번호와 아래 onActivityResult의 requestCode가 같아야 한다.
+                startActivityForResult(intent, 0);
+            }
+        });
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == 0 && resultCode == RESULT_OK && data != null) {
+            // [수정] 결과 키 Hap을 반환 쪽과 맞춘다. 화면에 계속 표시하려면 아래 Toast 대신 결과 TextView에 String.valueOf(hap)을 넣는다.
+            int hap = data.getIntExtra("Hap", 0);
+            Toast.makeText(getApplicationContext(), "결과 :" + hap,
+                    Toast.LENGTH_SHORT).show();
+        }
+    }
+
+}

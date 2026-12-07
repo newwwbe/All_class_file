@@ -1,0 +1,14 @@
+-- [안내] sqlite3 콘솔에서 한 줄씩 사용한다. SQL은 세미콜론으로 끝낸다. 점 명령은 Java SQL문에 넣지 않는다.
+-- [수정] 표 이름·열 이름·타입을 시험지에 맞춘다. 이미 같은 표가 있으면 .schema로 먼저 확인한다.
+CREATE TABLE product (prodName  CHAR(10),  price  INT, mDate  char(8), company  char(10), amount int);
+-- [수정] 값은 테이블의 열 순서대로 쓴다. 문자열은 작은따옴표로 묶고 기본키는 중복하지 않는다.
+INSERT INTO product VALUES('TV',100,'20170722','Samsung',55);
+-- [수정] 값은 테이블의 열 순서대로 쓴다. 문자열은 작은따옴표로 묶고 기본키는 중복하지 않는다.
+INSERT INTO product VALUES('Computer',150,'20190505','LG',7);
+-- [수정] 값은 테이블의 열 순서대로 쓴다. 문자열은 작은따옴표로 묶고 기본키는 중복하지 않는다.
+INSERT INTO product VALUES('Monitor',50,'20210909','Daewoo',33);
+.header  on
+-- [수정] column은 결과 표시 형식이다. 데이터는 바뀌지 않는다.
+.mode  column
+-- [수정] 별표는 전체 열이다. 필요한 열과 WHERE 조건을 지정하고 정렬은 ORDER BY를 쓴다.
+SELECT * FROM product;

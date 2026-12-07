@@ -1,0 +1,5 @@
+# [안내] adb shell에 들어간 뒤 사용한다. com.example.finalexam을 실제 디버그 앱 applicationId로 교체한다. run-as 성공 후에만 다음 줄로 간다.
+run-as com.example.finalexam
+mkdir -p databases
+cd databases
+ls -l

@@ -1,0 +1,32 @@
+<!-- [안내] res/layout/toast1102_main.xml에 둔다. ID를 변경하면 이 XML을 사용하는 Java의 R.id도 바꾼다. -->
+<!-- [수정] 자식을 좌우로 배치한다. 같은 폭으로 나누려면 각 자식의 width를 0dp, weight를 1로 둔다. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#00FF00"
+    android:gravity="center"
+    android:orientation="horizontal" >
+
+    <!-- [수정] 이미지의 폭과 높이는 여기서 바꾼다. Java의 setImageResource가 있으면 실행 중 그 그림으로 교체된다. -->
+    <ImageView
+        android:id="@+id/imageView1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/movie_icon" />
+
+    <!-- [수정] 글자는 text, 글자 크기는 textSize에서 지정한다. 실행 중 setText가 있으면 Java 문구도 수정한다. -->
+    <TextView
+        android:id="@+id/textView1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="TextView" />
+
+    <!-- [수정] 이미지의 폭과 높이는 여기서 바꾼다. Java의 setImageResource가 있으면 실행 중 그 그림으로 교체된다. -->
+    <ImageView
+        android:id="@+id/imageView2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/movie_icon" />
+
+</LinearLayout>

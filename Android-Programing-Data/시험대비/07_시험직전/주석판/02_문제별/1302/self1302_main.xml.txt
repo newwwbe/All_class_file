@@ -1,0 +1,21 @@
+<!-- [안내] res/layout/self1302_main.xml에 둔다. ID를 변경하면 이 XML을 사용하는 Java의 R.id도 바꾼다. -->
+<!-- [수정] 자식을 위에서 아래로 쌓는다. 좌우 배치로 바꾸면 자식의 가로 폭과 weight도 조정한다. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:orientation="vertical" >
+
+    <!-- [수정] 스위치 옆 글자는 text에서 바꾸고 실행할 동작은 Java의 체크 변경 리스너에서 바꾼다. -->
+    <Switch
+        android:id="@+id/switch1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="음악듣기" />
+    <!-- [수정] 진행 표시 영역이다. 드래그하려면 SeekBar가 필요하다. 최대값과 진행값은 Java에서 설정한다. -->
+    <SeekBar
+        android:id="@+id/pbMP3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+</LinearLayout>

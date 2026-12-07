@@ -1,0 +1,16 @@
+REM [안내] 환경에 맞는 묶음만 한 줄씩 실행한다. adb는 PC, cd /data는 기기 셸, .exit는 SQLite에서 쓴다. 아래 안내 문장은 실행하지 않는다.
+REM [CMD] 루트 지원 실습 이미지에서만 CMD로 실행
+adb root
+adb shell
+
+# [셸] 내패키지는 실제 applicationId로 교체한다.
+cd /data/data/내패키지/databases
+
+REM [CMD] 여러 기기 중 선택
+REM 기기번호를 adb devices에 나온 일련번호로 교체한다.
+adb -s 기기번호 shell
+
+-- [SQLite] 종료
+.exit
+# [셸] 종료
+exit

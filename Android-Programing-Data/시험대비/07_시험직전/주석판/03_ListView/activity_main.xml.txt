@@ -1,0 +1,6 @@
+<!-- [안내] 메뉴의 res/layout/activity_main.xml이다. 각 ID는 MainActivity에서 그대로 사용한다. -->
+<!-- [수정] 한 줄의 문구와 개수는 어댑터에 넣는 Java 배열에서 수정한다. ID를 findViewById와 맞춘다. -->
+<ListView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/listView1"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" />

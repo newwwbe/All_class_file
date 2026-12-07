@@ -1,0 +1,4 @@
+REM [안내] Windows CMD용이다. SDK가 다르면 첫 줄을 실제 platform-tools 경로로 바꾼다. devices 목록에서 device 상태를 확인한다.
+cd /d "%LOCALAPPDATA%\Android\Sdk\platform-tools"
+adb devices
+adb shell

@@ -1,0 +1,71 @@
+// [안내] 투표 항목을 늘리면 이 파일의 배열 크기와 ID, 이름, Result1002의 배열, 두 레이아웃을 모두 맞춘다.
+// [연결] 시험 프로젝트의 MainActivity 첫 줄과 같은 패키지를 쓴다. 모든 문제 Java 파일에 동일하게 적용한다.
+package com.example.finalexam;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.Toast;
+
+// [연결] public class 이름과 실제 .java 파일명이 같아야 한다. 이름을 바꾸면 Manifest와 호출부도 수정한다.
+public class Self1002 extends Activity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+
+        super.onCreate(savedInstanceState);
+        // [연결] res/layout/self1002_main.xml을 연다. 아래 findViewById가 찾는 화면의 ID가 여기에 있어야 한다.
+        setContentView(R.layout.self1002_main);
+        // [수정] 상단 제목을 시험지 문구로 교체한다. 버튼 글자는 화면 XML 또는 strings.xml에서 바꾼다.
+        setTitle("명화 선호도 투표 (개선)");
+
+        // [수정] 작품 개수가 바뀌면 여기와 아래 반복문의 9, ImageView 배열 크기, 두 화면의 작품별 배열을 맞춘다.
+        final int voteCount[] = new int[9];
+        for (int i = 0; i < 9; i++)
+            voteCount[i] = 0;
+        // 9개의 이미지 버튼 객체배열
+        ImageView image[] = new ImageView[9];
+        // 9개의 이미지버튼 ID 배열
+        Integer imageId[] = { R.id.iv1, R.id.iv2, R.id.iv3, R.id.iv4, R.id.iv5,
+                R.id.iv6, R.id.iv7, R.id.iv8, R.id.iv9 };
+
+        // [수정] 포스터 이름이다. imageId와 같은 순서로 나열한다.
+        final String imgName[] = { "독서하는 소녀", "꽃장식 모자 소녀", "부채를 든 소녀",
+                "이레느깡 단 베르양", "잠자는 소녀", "테라스의 두 자매", "피아노 레슨", "피아노 앞의 소녀들",
+                "해변에서" };
+
+        for (int i = 0; i < imageId.length; i++) {
+            final int index; // 주의! 꼭 필요함..
+            index = i;
+            image[index] = (ImageView) findViewById(imageId[index]);
+            image[index].setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    // TODO Auto-generated method stub
+                    // 투표수 증가.
+                    // [수정] 한 번에 2표씩이면 voteCount[index] += 2; 로 바꾼다.
+                    voteCount[index]++;
+                    Toast.makeText(getApplicationContext(),
+                            imgName[index] + ": 총 " + voteCount[index] + " 표",
+                            Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
+
+        Button btnFinish = (Button) findViewById(R.id.btnResult);
+        btnFinish.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                Intent intent = new Intent(getApplicationContext(),
+                        Result1002.class);
+                // [연결] VoteCount와 ImageName은 Result1002에서 같은 대소문자와 배열 타입으로 읽어야 한다.
+                intent.putExtra("VoteCount", voteCount);
+                intent.putExtra("ImageName", imgName);
+                startActivity(intent);
+            }
+        });
+
+    }
+
+}

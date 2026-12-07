@@ -1,0 +1,6 @@
+[연결] 아래 태그는 AndroidManifest.xml의 application 안에 넣는다. 동일한 이름은 한 번만 등록한다.
+[수정] 클래스명을 바꾸면 파일명, public class, Intent, 아래 태그를 함께 변경한다. 리소스 이름은 확장자를 제외하고 Java와 XML에 맞춘다.
+9-1  도형 그리기
+MainActivity 목적지 = Self0901.class
+application 안
+        <activity android:name=".Self0901" android:exported="false" />

@@ -1,0 +1,10 @@
+<!-- [안내] res/values/themes.xml에 둔다. Activity와 호환되는 상단 메뉴 테마다. 야간 테마도 확인한다. -->
+<resources>
+    <!-- [수정] 이름을 바꾸면 Manifest의 android:theme도 일치시킨다. 9-2의 메뉴가 필요하면 DarkActionBar를 유지한다. -->
+    <style name="Theme.FinalExam" parent="@android:style/Theme.Material.Light.DarkActionBar">
+        <!-- [수정] 오른쪽 @color/ 뒤의 이름은 colors.xml에 있어야 한다. -->
+        <item name="android:colorPrimary">@color/primary</item>
+        <!-- [수정] 오른쪽 @color/ 뒤의 이름은 colors.xml에 있어야 한다. -->
+        <item name="android:colorAccent">@color/accent</item>
+    </style>
+</resources>
